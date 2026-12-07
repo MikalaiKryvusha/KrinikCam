@@ -15,6 +15,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import com.kriniks.kcam.core.logging.KLog
+import com.kriniks.kcam.feature.streaming.scene.GifOverlay
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.FileOutputStream
@@ -33,18 +34,26 @@ class ImageOverlayStore @Inject constructor(
      * Гарантировать PNG-файл оверлея для слоя [layerId]. Если файл уже есть (непустой) — НЕ переписываем
      * (слой-картинка иммутабельна, автосейв частый). PNG — сохраняем альфу. Возвращает абсолютный путь.
      */
-    fun ensureSaved(layerId: String, bitmap: Bitmap): String {
-        val file = File(dir, "$layerId.png")
+    fun ensureSaved(layerId: String, bitmap: Bitmap): String = saveTo(dir, layerId, bitmap)
+
+    // GIF-слой хранится ИСХОДНЫМ .gif (иначе анимация пропала бы), обычная картинка — PNG с альфой.
+    private fun saveTo(where: File, layerId: String, bitmap: Bitmap): String {
+        val gif = GifOverlay.animationOf(bitmap)
+        val file = File(where, if (gif != null) "$layerId.gif" else "$layerId.png")
         if (file.exists() && file.length() > 0) return file.absolutePath
         runCatching {
-            FileOutputStream(file).use { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) }
+            if (gif != null) file.writeBytes(gif.bytes)
+            else FileOutputStream(file).use { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) }
         }.onFailure { KLog.e(TAG, "ensureSaved($layerId) failed: ${it.message}") }
         return file.absolutePath
     }
 
     /** Загрузить bitmap оверлея по пути (null — файла нет / битый). */
     fun load(path: String): Bitmap? =
-        runCatching { BitmapFactory.decodeFile(path) }.getOrNull()
+        runCatching {
+            if (path.endsWith(".gif", ignoreCase = true)) GifOverlay.decode(File(path).readBytes())
+            else BitmapFactory.decodeFile(path)
+        }.getOrNull()
 
     /**
      * Удалить файлы-сироты: всё в `overlays/` (только top-level ФАЙЛЫ; сабдиры сцен НЕ трогает), чей путь
@@ -67,14 +76,8 @@ class ImageOverlayStore @Inject constructor(
         File(dir, namespace).apply { if (!exists()) mkdirs() }
 
     /** Как [ensureSaved], но в сабдире сцены [namespace] → `overlays/<namespace>/<layerId>.png`. */
-    fun ensureSaved(namespace: String, layerId: String, bitmap: Bitmap): String {
-        val file = File(nsDir(namespace), "$layerId.png")
-        if (file.exists() && file.length() > 0) return file.absolutePath
-        runCatching {
-            FileOutputStream(file).use { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) }
-        }.onFailure { KLog.e(TAG, "ensureSaved($namespace/$layerId) failed: ${it.message}") }
-        return file.absolutePath
-    }
+    fun ensureSaved(namespace: String, layerId: String, bitmap: Bitmap): String =
+        saveTo(nsDir(namespace), layerId, bitmap)
 
     /** Чистка сирот ВНУТРИ сабдира одной сцены (не трогает другие сцены). */
     fun pruneNamespaceExcept(namespace: String, keepPaths: Set<String>) {

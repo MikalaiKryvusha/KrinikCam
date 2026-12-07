@@ -50,6 +50,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.Thermostat
+import androidx.compose.material.icons.filled.HeadsetOff
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -64,6 +69,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kriniks.kcam.feature.capture.DeviceManager
 import com.kriniks.kcam.feature.capture.model.VideoSource
 import com.kriniks.kcam.feature.streaming.scene.Layer
+import com.kriniks.kcam.feature.streaming.audio.AudioInputs
+import com.kriniks.kcam.feature.streaming.audio.AudioMonitor
 import com.kriniks.kcam.feature.streaming.model.OutputPhase
 import com.kriniks.kcam.feature.streaming.model.StreamState
 import com.kriniks.kcam.feature.streaming.model.isActive
@@ -120,6 +127,23 @@ fun MainScreen(
     usbViewModel: UsbViewModel = hiltViewModel(),
     streamViewModel: StreamViewModel = hiltViewModel(),
 ) {
+    // Мониторинг звука: состояние кнопки + жизненный цикл (играет только пока экран на виду).
+    val monitorCtx = LocalContext.current.applicationContext
+    var monitorOn by remember { mutableStateOf(AudioInputs.monitor(monitorCtx)) }
+    var micMuted by remember { mutableStateOf(AudioInputs.muted) }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, monitorOn) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            when (e) {
+                androidx.lifecycle.Lifecycle.Event.ON_START -> AudioMonitor.apply(monitorCtx)
+                androidx.lifecycle.Lifecycle.Event.ON_STOP -> AudioMonitor.stop()
+                else -> {}
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        if (lifecycleOwner.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) AudioMonitor.apply(monitorCtx)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer); AudioMonitor.stop() }
+    }
     val usbState by usbViewModel.uiState.collectAsStateWithLifecycle()
     val streamState by streamViewModel.streamState.collectAsStateWithLifecycle()
     val profiles by streamViewModel.profiles.collectAsStateWithLifecycle()
@@ -208,8 +232,10 @@ fun MainScreen(
             val opener: com.kriniks.kcam.feature.streaming.rtmp.RtmpStreamer.CameraOpener? =
                 when (val cs = layer.source) {
                     is com.kriniks.kcam.feature.streaming.scene.CaptureSource.Uvc -> usbState.activeCamera?.let { cam ->
-                        val w = usbState.activeCameraWidth.takeIf { it > 0 } ?: 1920
-                        val h = usbState.activeCameraHeight.takeIf { it > 0 } ?: 1080
+                        // 1080p MJPEG на этой связке (карта захвата MS2109 + AUSBC) даёт ~2 fps (замер: «FPS: источник=2.0»; 1360x768 — 3, 1920x1080 — 4 fps),
+                        // 720p — ровные 30 fps. Просим 720p; холст композитора остаётся 1080p (масштаб в GL).
+                        val w = 1280
+                        val h = 720
                         UvcCameraOpener(cam, previewWidth = w, previewHeight = h,
                             onAspect = { streamViewModel.setCameraAspect(lid, it) },
                             onOrientation = { d, m -> streamViewModel.setCameraOrientation(lid, d, m) },
@@ -530,13 +556,15 @@ fun MainScreen(
         // него. Поймано judge-проходом: пилюля отказа была написана, но на экране не появлялась.
         // [TESTED: 2026-07-28 · живьём: go-live на «rtmp://badhost» → «Endpoint malformed» →
         //  на экране красная пилюля «ЭФИР НЕ ИДЁТ • Endpoint malformed…» (скриншот)]
-        AnimatedVisibility(
-            visible = streamState.isActive || streamState is StreamState.Error,
-            enter = fadeIn() + slideInHorizontally(),
-            exit = fadeOut() + slideOutHorizontally(),
-            modifier = Modifier.align(Alignment.TopStart).padding(16.dp),
-        ) {
-            StreamStatusWidget(streamState, encoderSummary)
+        Column(Modifier.align(Alignment.TopStart).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            AnimatedVisibility(
+                visible = streamState.isActive || streamState is StreamState.Error,
+                enter = fadeIn() + slideInHorizontally(),
+                exit = fadeOut() + slideOutHorizontally(),
+            ) {
+                StreamStatusWidget(streamState, encoderSummary)
+            }
+            PhoneTempChip() // [NOT-TESTED] температура телефона (батарея) — под статус-пилюлей
         }
 
         // ── Layer 3: Snackbar for stream errors / warnings ───────────
@@ -594,6 +622,37 @@ fun MainScreen(
                 .padding(start = 76.dp, bottom = 16.dp),
         ) {
             Icon(Icons.Default.Movie, contentDescription = stringResource(R.string.main_scenes_desc))
+        }
+
+        // ── Layer 4.7: FAB «Мониторинг звука» (слышать захватываемый звук на динамике телефона) ──
+        // Работает и в превью, и в записи/стриме (AudioMonitor независим от энкодера). Подсвечен = включён.
+        SmallFloatingActionButton(
+            onClick = { monitorOn = !monitorOn; AudioInputs.setMonitor(monitorCtx, monitorOn) },
+            containerColor = if (monitorOn) AcidPink else Color(0xFF232323),
+            contentColor = if (monitorOn) Color.Black else AcidPink,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 136.dp, bottom = 16.dp),
+        ) {
+            Icon(
+                if (monitorOn) Icons.Default.Headphones else Icons.Default.HeadsetOff,
+                contentDescription = stringResource(R.string.main_monitor_desc),
+            )
+        }
+
+        // ── Мьют микрофона/входа звука: энкодер получает тишину. Подсвечен = звук ВЫКЛЮЧЕН. ──
+        SmallFloatingActionButton(
+            onClick = { micMuted = !micMuted; AudioInputs.muted = micMuted },
+            containerColor = if (micMuted) Color(0xFFFF5252) else Color(0xFF232323),
+            contentColor = if (micMuted) Color.White else AcidPink,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 196.dp, bottom = 16.dp),
+        ) {
+            Icon(
+                if (micMuted) Icons.Default.MicOff else Icons.Default.Mic,
+                contentDescription = stringResource(R.string.main_mute_desc),
+            )
         }
     }
 
@@ -965,3 +1024,44 @@ private fun outputPhaseLabel(phase: OutputPhase): String = stringResource(
         OutputPhase.Stopped -> R.string.status_phase_stopped
     },
 )
+
+/**
+ * Температура телефона в левом верхнем углу. Берём температуру БАТАРЕИ (sticky ACTION_BATTERY_CHANGED,
+ * десятые доли °C): прямого доступа к температуре CPU без системных прав у приложения нет, а батарея
+ * греется вместе с SoC при эфире/записи. shortcut: батарея, не CPU — при желании CPU-температуру можно
+ * читать из thermal-зон, но они закрыты SELinux на Android 10+.
+ * [NOT-TESTED]
+ */
+@Composable
+private fun PhoneTempChip() {
+    val ctx = LocalContext.current
+    var tempC by remember { mutableStateOf<Float?>(null) }
+    DisposableEffect(ctx) {
+        val rx = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context, i: android.content.Intent) {
+                val t = i.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
+                if (t != Int.MIN_VALUE) tempC = t / 10f
+            }
+        }
+        // sticky: registerReceiver сразу возвращает последнее значение
+        ctx.registerReceiver(rx, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED))
+            ?.let { rx.onReceive(ctx, it) }
+        onDispose { runCatching { ctx.unregisterReceiver(rx) } }
+    }
+    val t = tempC ?: return
+    val color = when {
+        t >= 45f -> Color(0xFFFF5252)
+        t >= 40f -> Color(0xFFFFB74D)
+        else -> Color.White
+    }
+    Row(
+        modifier = Modifier
+            .background(Color(0x99000000), RoundedCornerShape(50))
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Default.Thermostat, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
+        Spacer(Modifier.width(4.dp))
+        Text("%.1f°C".format(t), color = color, fontSize = 12.sp)
+    }
+}

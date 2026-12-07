@@ -26,6 +26,7 @@ import android.os.SystemClock
 import android.view.Surface
 import com.kriniks.kcam.core.logging.KLog
 // plans/18 Ф2 — тип перехода между сценами (домен сцен того же модуля).
+import com.kriniks.kcam.feature.streaming.scene.GifOverlay
 import com.kriniks.kcam.feature.streaming.scene.NetworkSlateImage
 import com.kriniks.kcam.feature.streaming.scene.SceneTransition
 import com.pedro.library.util.sources.video.VideoSource
@@ -35,6 +36,7 @@ import java.nio.ByteOrder
 private const val TAG = "CompositorVideoSource"
 private const val FPS = 30L
 private const val FRAME_MS = 1000L / FPS
+private const val FRAME_NS = 1_000_000_000L / FPS
 
 // plans/sourses_timeout — заглушка «нет сигнала» как СОСТОЯНИЕ слоя-камеры (Криник: «живёт ВНУТРИ слоя»).
 private const val STANDBY_HOLD_MS = 10_000L   // держим последний кадр до показа заглушки (Криник: до 10с)
@@ -240,6 +242,7 @@ class CompositorVideoSource : VideoSource() {
         // не флаг: на экран идёт ПРЕДПОСЛЕДНИЙ кадр (пинг-понг снапшота), поэтому после ПЕРВОГО кадра
         // видимая текстура ещё чёрная-стартовая. Готовым слой считается с ДВУХ кадров.
         var framesConsumed = 0
+        @Volatile var framesAvailable = 0   // кадров, ДОСТАВЛЕННЫХ продюсером (для диагностики fps источника)
         @Volatile var frozen = false
         var standbyAlpha = 0f
         var standbyPulse = 1f
@@ -250,7 +253,7 @@ class CompositorVideoSource : VideoSource() {
             oesTex = r.createOesTexture()
             val st = SurfaceTexture(oesTex)
             st.setDefaultBufferSize(SCENE_W, SCENE_H)
-            st.setOnFrameAvailableListener { newFrame = true }
+            st.setOnFrameAvailableListener { newFrame = true; framesAvailable++ }
             surfaceTexture = st
             val (ffb, ftx) = r.createFramebuffer(SCENE_W, SCENE_H)
             freezeFbo = ffb; freezeReadTex = ftx
@@ -273,7 +276,7 @@ class CompositorVideoSource : VideoSource() {
             oesTex = r.createOesTexture()
             val st = SurfaceTexture(oesTex)
             st.setDefaultBufferSize(SCENE_W, SCENE_H)
-            st.setOnFrameAvailableListener { newFrame = true }
+            st.setOnFrameAvailableListener { newFrame = true; framesAvailable++ }
             surfaceTexture = st
             newFrame = false; frozen = false
             // plans/18 Ф2 — окно новое: кадры этого продюсера ещё не приходили (снапшот держит СТАРЫЙ кадр,
@@ -849,6 +852,7 @@ class CompositorVideoSource : VideoSource() {
         running = true
         anyLiveCameraFrame = false // #3 — на рестарте нет живого кадра, пока камера не переоткрылась и не отдала
         h.post { initGl(s) }
+        nextFrameNs = SystemClock.uptimeMillis() * 1_000_000L
         h.post(renderLoop)
         KLog.d(TAG, "Compositor started — ${encW}x${encH} @ ${FPS}fps (GL black base, шаг 1)")
     }
@@ -897,6 +901,14 @@ class CompositorVideoSource : VideoSource() {
         }
     }
 
+    // Строгий 30 Гц без дрейфа: раньше postDelayed(33мс) ПОСЛЕ отрисовки давал период = 33 + время кадра
+    // (~28 fps, рваная каденция → дубли/пропуски кадров на записи). Теперь следующий кадр привязан к сетке.
+    private var nextFrameNs = 0L
+    private var fpsLogAtMs = 0L
+    private var fpsLogAvail = 0
+    private var fpsLogUsed = 0
+    private var fpsLogRender = 0
+
     private val renderLoop = object : Runnable {
         override fun run() {
             if (!running) return
@@ -910,7 +922,22 @@ class CompositorVideoSource : VideoSource() {
             } else {
                 drawFrame()
             }
-            handler?.postDelayed(this, FRAME_MS)
+            // Диагностика: раз в 2 с — сколько кадров дала камера / забрали / отрисовали (источник vs рендер).
+            fpsLogRender++
+            val nowMs = SystemClock.uptimeMillis()
+            if (nowMs - fpsLogAtMs >= 2000L) {
+                val avail = cameraSlots.values.sumOf { it.framesAvailable }
+                val used = cameraSlots.values.sumOf { it.framesConsumed }
+                if (fpsLogAtMs != 0L) {
+                    val sec = (nowMs - fpsLogAtMs) / 1000f
+                    KLog.i(TAG, "FPS: источник=%.1f забрано=%.1f рендер=%.1f".format((avail - fpsLogAvail) / sec, (used - fpsLogUsed) / sec, fpsLogRender / sec))
+                }
+                fpsLogAtMs = nowMs; fpsLogAvail = avail; fpsLogUsed = used; fpsLogRender = 0
+            }
+            val nowNs = SystemClock.uptimeMillis() * 1_000_000L
+            nextFrameNs += FRAME_NS
+            if (nextFrameNs < nowNs) nextFrameNs = nowNs   // отстали больше кадра — не догоняем пачкой
+            handler?.postAtTime(this, nextFrameNs / 1_000_000L)
         }
     }
 
@@ -971,7 +998,9 @@ class CompositorVideoSource : VideoSource() {
                     // Картинка — в аспекте своего bitmap (idea 35), без растяга.
                     val imgAspect = if (layer.bitmap.height > 0) layer.bitmap.width.toFloat() / layer.bitmap.height else SCENE_ASPECT
                     layerMatrixOf(layer, imgAspect)
-                    val texId = uploaded.firstOrNull { it.first === layer.bitmap }?.second
+                    // GIF: кадр выбирается по времени (все кадры уже загружены в GL, см. syncOverlayTextures).
+                    val shown = GifOverlay.animationOf(layer.bitmap)?.frameAt(layer.bitmap, SystemClock.uptimeMillis()) ?: layer.bitmap
+                    val texId = uploaded.firstOrNull { it.first === shown }?.second
                     if (texId != null) r.draw(texId, oes = false, posMatrix = finalM, alpha = layer.alpha)
                 }
             }
@@ -1084,7 +1113,7 @@ class CompositorVideoSource : VideoSource() {
             GLES20.glViewport(0, 0, encW, encH)
             GLES20.glClearColor(0f, 0f, 0f, 1f)
             GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT)
-            canvasTexMatrix(canvasRotation)
+            canvasTexMatrix(canvasRotation, encW, encH)
             r.draw(sceneTex, oes = false, texMatrix = canvasTexM, posMatrix = null, alpha = 1f)
 
             // Живучесть, УРОВЕНЬ 4 (plans/21 C2) — ЛЕНТА-ПЛАШКА поверх готового кадра.
@@ -1118,10 +1147,20 @@ class CompositorVideoSource : VideoSource() {
     // Матрица поворота ТЕКСТУРНЫХ координат FBO на [deg]° вокруг центра (0.5,0.5) для прохода 2.
     // FBO — 2D-текстура (в GlQuadRenderer 2D-путь домножает V-flip внутри), поэтому здесь только поворот.
     // Знак ПЛЮС: canvasRotation крутит композит ПО ЧАСОВОЙ (Криник: 90° = по часовой; было -deg → шло CCW).
-    private fun canvasTexMatrix(deg: Int) {
+    // CROP-TO-FILL [NOT-TESTED на устройстве]: если аспект выходного кадра ([encW]/[encH]) не 16:9 (напр. 16:10
+    // под экран ноутбука), берём из FBO ЦЕНТРАЛЬНОЕ окно нужного аспекта вместо растяжки на весь кадр —
+    // без искажения, лишнее по краям срезается. Окно считаем в ориентации ВЫХОДА, до поворота холста.
+    private fun canvasTexMatrix(deg: Int, encW: Int, encH: Int) {
+        val outAspect = if (encH > 0) encW.toFloat() / encH else SCENE_ASPECT
+        val sceneAspect = if (deg == 90 || deg == 270) 1f / SCENE_ASPECT else SCENE_ASPECT
+        var fx = 1f
+        var fy = 1f
+        if (outAspect < sceneAspect - 0.01f) fx = outAspect / sceneAspect       // выход уже сцены → режем бока
+        else if (outAspect > sceneAspect + 0.01f) fy = sceneAspect / outAspect  // выход шире → режем верх/низ
         android.opengl.Matrix.setIdentityM(canvasTexM, 0)
         android.opengl.Matrix.translateM(canvasTexM, 0, 0.5f, 0.5f, 0f)
         android.opengl.Matrix.rotateM(canvasTexM, 0, deg.toFloat(), 0f, 0f, 1f)
+        android.opengl.Matrix.scaleM(canvasTexM, 0, fx, fy, 1f)
         android.opengl.Matrix.translateM(canvasTexM, 0, -0.5f, -0.5f, 0f)
     }
 
@@ -1199,7 +1238,8 @@ class CompositorVideoSource : VideoSource() {
         // plans/20 C10 — во время перехода нужны картинки ОБОИХ наборов (уходящего и входящего), иначе
         // оверлеи уходящей сцены пропадут посреди фейда. Дедуп по ИДЕНТИЧНОСТИ (один и тот же Bitmap в
         // двух сценах не должен дать две записи → двойной deleteTexture).
-        val wantRaw = (sceneLayers + outgoingLayers).filterIsInstance<CompositorLayer.Image>().map { it.bitmap }
+        val wantRaw = (sceneLayers + outgoingLayers).filterIsInstance<CompositorLayer.Image>()
+            .flatMap { GifOverlay.animationOf(it.bitmap)?.allFrames?.invoke(it.bitmap) ?: listOf(it.bitmap) }
         val want = ArrayList<Bitmap>(wantRaw.size)
         for (b in wantRaw) if (want.none { w -> w === b }) want.add(b)
         val it = uploaded.iterator()
