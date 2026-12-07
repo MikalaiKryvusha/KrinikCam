@@ -132,7 +132,8 @@ fun ScenesManagerOverlay(
     // Модалка РЕДАКТИРОВАНИЯ сцены (Криник, plans/18 Ф2): имя + ПЕРЕХОД (тип эффекта и его
     // длительность). Переход принадлежит сцене, на которую переключаются — как в OBS.
     renameTarget?.let { target ->
-        var text by remember(target.id) { mutableStateOf(target.name) }
+        val shownName = sceneDisplayName(target.name)
+        var text by remember(target.id) { mutableStateOf(shownName) }
         var transition by remember(target.id) { mutableStateOf(target.transition) }
         var durationMs by remember(target.id) { mutableIntStateOf(target.transitionDurationMs) }
         AlertDialog(
@@ -207,7 +208,7 @@ fun ScenesManagerOverlay(
             },
             confirmButton = {
                 TextButton(onClick = {
-                    if (text.isNotBlank() && text.trim() != target.name) onRename(target.id, text.trim())
+                    if (text.isNotBlank() && text.trim() != shownName) onRename(target.id, text.trim())
                     if (transition != target.transition || durationMs != target.transitionDurationMs)
                         onSetTransition(target.id, transition, durationMs)
                     renameTarget = null
@@ -224,7 +225,7 @@ fun ScenesManagerOverlay(
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
             title = { Text(stringResource(R.string.scenes_delete_title)) },
-            text = { Text(stringResource(R.string.scenes_delete_confirm, target.name)) },
+            text = { Text(stringResource(R.string.scenes_delete_confirm, sceneDisplayName(target.name))) },
             confirmButton = {
                 TextButton(onClick = {
                     onDelete(target.id)
@@ -273,7 +274,7 @@ private fun SceneRow(
                 )
                 Spacer(Modifier.width(10.dp))
                 Text(
-                    scene.name,
+                    sceneDisplayName(scene.name),
                     color = Color.White,
                     fontSize = 14.sp,
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
@@ -291,4 +292,14 @@ private fun SceneRow(
             }
         }
     }
+}
+
+/**
+ * Имя сцены для UI: авто-имена «Scene N» / «Сцена N» (в БД каноническое «Scene N») показываем на языке
+ * приложения; переименованные пользователем сцены — как есть (bug 65).
+ */
+@Composable
+fun sceneDisplayName(name: String): String {
+    val n = Regex("(?:Scene|Сцена) ([0-9]+)").matchEntire(name.trim())?.groupValues?.get(1)?.toIntOrNull()
+    return if (n != null) stringResource(R.string.scene_default_name, n) else name
 }

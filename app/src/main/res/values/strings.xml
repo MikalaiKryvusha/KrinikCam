@@ -170,4 +170,16 @@
     <string name="duration_seconds_fmt">%.1f s</string>
     <!-- bug 65 Ш4 — имя встроенной камеры, собираемое CMD-приёмником харнеса (MainActivity). -->
     <string name="camera_numbered_fmt">Camera %1$s</string>
+    <string name="settings_audio_input">Audio input</string>
+    <string name="audio_input_phone_mic">Phone microphone</string>
+    <string name="main_mute_desc">Mute microphone</string>
+    <string name="settings_denoise">Mic noise reduction (fan, hum)</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="settings_av_delay">Audio delay (sync with picture)</string>
+    <string name="settings_audio_mix">Mix in second input</string>
+    <string name="audio_mix_none">None</string>
+    <string name="audio_input_none_found">No USB audio device found. Plug in the capture card and reopen.</string>
+    <string name="main_monitor_desc">Monitor audio (hear the captured sound on this phone)</string>
+    <string name="scene_default_name">Scene %1$d</string>
 </resources>

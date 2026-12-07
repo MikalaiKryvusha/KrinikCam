@@ -161,4 +161,16 @@
     </plurals>
     <string name="duration_seconds_fmt">%.1f с</string>
     <string name="camera_numbered_fmt">Камера %1$s</string>
+    <string name="settings_audio_input">Вход звука</string>
+    <string name="audio_input_phone_mic">Микрофон планшета</string>
+    <string name="main_mute_desc">Выключить микрофон</string>
+    <string name="settings_denoise">Шумоподавление микрофона (вентилятор, гул)</string>
+    <string name="on">Вкл</string>
+    <string name="off">Выкл</string>
+    <string name="settings_av_delay">Задержка звука (синхронизация с картинкой)</string>
+    <string name="settings_audio_mix">Подмешать второй вход</string>
+    <string name="audio_mix_none">Нет</string>
+    <string name="audio_input_none_found">USB-аудиоустройство не найдено. Подключите карту захвата и откройте снова.</string>
+    <string name="main_monitor_desc">Мониторинг звука (слышать захваченный звук на телефоне)</string>
+    <string name="scene_default_name">Сцена %1$d</string>
 </resources>

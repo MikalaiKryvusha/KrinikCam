@@ -207,8 +207,10 @@ class SceneProfileRepository @Inject constructor(
 
     companion object {
         private const val TAG = "SceneProfileRepo"
-        private const val SCENE_WORD = "Сцена"
+        // Каноническое имя в БД — английское; UI показывает «Сцена N»/«Scene N» по языку приложения
+        // (sceneDisplayName в :app). Старые записи «Сцена N» узнаём и нумеруем дальше.
+        private const val SCENE_WORD = "Scene"
         private const val FIRST_SCENE_NAME = "$SCENE_WORD 1"
-        private val NAME_N = Regex("$SCENE_WORD (\\d+)")
+        private val NAME_N = Regex("(?:$SCENE_WORD|Сцена) (\\d+)")
     }
 }
