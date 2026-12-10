@@ -30,7 +30,7 @@
 //         (`<!-- archaeology: … → N hits · read: … · prior: … -->`); the refusal prints the READY grep.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
-import { join, resolve, basename, extname } from 'node:path';
+import { join, resolve, basename, extname, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import { PARSER, texts } from './texts.mjs';
 
@@ -59,7 +59,10 @@ export function ownerFromIdentityTable(root) {
   const m = stripBom(readFileSync(p, 'utf8')).match(re);
   if (!m) return null;
   const cell = m[1].replace(/\*\*/g, '').replace(/`/g, '').split(' · ')[0].trim();
-  return cell && !/^<[A-Z_]+>$/.test(cell) ? cell : null; // an unfilled `<AUTHOR>` placeholder is not a name
+  // an unfilled `<AUTHOR>` placeholder is not a name; nor are the neutral words of an anonymous deployment in either script (2.10,
+  // decision №157; the words are data in texts.mjs) — the call would address the owner by the first neutral word
+  const neutral = new RegExp('^(?:' + PARSER.anonymousOwnerWords + ')$', 'iu');
+  return cell && !/^<[A-Z_]+>$/.test(cell) && !neutral.test(cell) ? cell : null;
 }
 
 /**
@@ -84,6 +87,18 @@ export function sessionName(root, env = process.env) {
   try { return readdirSync(resolve(dotGit, 'worktrees')).length > 0 ? 'main' : null; } catch { return null; }
 }
 
+// 2.10 TK10 (a), origin #190: the identity table holds the legal name with an alias («Name Surname (ALIAS)», «Name Surname aka ALIAS») — a
+// voice that reads it whole addresses the owner by a form he never uses (the field owner: «just NIKOLAI» · «without the aka»). The default
+// spoken address is the FIRST word, parenthesised parts and everything from «aka» dropped; `contour.callName` still wins.
+// [TESTED: ≈ 2026-11-06 12:14 · functional — `tools/sandbox/probes/tk10a-call-name.mjs`: a fresh deployment without callName, identity
+//  «Ann Lee (ACE)» → the dry-run call «Ann, the phone needs unlocking», a text opened by «Ann,» — one «Ann»; the origin's own
+//  `review.mjs --call … --dry-run` with its own callName — three forms → the name once (#191); hygiene — selftest «#190 short name» · «#191 name once»;
+//  report testcases/reports/2026-11-06_s97-polygon-scenario-lint.md]
+export function shortName(name) {
+  const bare = String(name || '').replace(/\([^)]*\)/g, ' ').replace(/\s+(?:aka|a\.k\.a\.)\s.*$/i, ' ').trim();
+  return bare.split(/\s+/)[0] || String(name || '').trim();
+}
+
 export function loadContourConfig(root) {
   const marker = readJson(resolve(root, KAIF_JSON)) || {};
   const c = (marker.contour && typeof marker.contour === 'object') ? marker.contour : {};
@@ -93,9 +108,11 @@ export function loadContourConfig(root) {
   const decisionsDir = String(c.decisionsDir || DEFAULT_DECISIONS_DIR).replace(/\\/g, '/').replace(/\/+$/, '');
   return {
     root: resolve(root), language, projectName, ownerName,
-    callName: String(c.callName || ownerName).trim(),        // how the voice addresses the owner
+    callName: String(c.callName || shortName(ownerName)).trim(), // how the voice addresses the owner — a SHORT name by default (#190)
     spokenProjectName: String(c.spokenProjectName || projectName).trim(), // how the voice names the project
     decisionsDir, archiveDir: decisionsDir + '/' + ARCHIVE_SUBDIR,
+    ownerActiveMinutes: Number(c.ownerActiveMinutes) > 0 ? Number(c.ownerActiveMinutes) : null, // TK10 (c), #193: presence lifts the quiet hours
+    noCalls: Array.isArray(c.noCalls) ? c.noCalls : [],                // TK10 (c), #193: the owner's call-free windows — never lifted
     quietFrom: c.quietFrom || null, quietTo: c.quietTo || null, // I6: none by default
     closeQuietMs: Number(c.closeQuietMs) > 0 ? Number(c.closeQuietMs) : null, // LP (2.7, #66): `--close` refuses while the owner typed less than this ago (default in the generator: 180 s)
     markerFound: existsSync(resolve(root, KAIF_JSON)),
@@ -133,6 +150,30 @@ export function inQuietHours(now = new Date(), from = null, to = null) {
   return f <= t ? (n >= f && n < t) : (n >= f || n < t); // second branch — across midnight
 }
 
+// 2.10 TK10 (c), origin #193: the quiet hours yield to the owner's presence — his own chat message younger than `contour.ownerActiveMinutes`
+// (default 60) lifts them; the mark is written by the prompt hook of the refresh-hooks module (`.kaif/owner-presence.json`). The windows
+// the owner himself named call-free (`contour.noCalls`: [{ "from": "HH:MM", "to": "HH:MM" }] — his meetings) are never lifted. Without the
+// mark, a stale mark or no hook — the quiet hours hold as before. Pure: the mark's moment is passed in.
+// [TESTED: ≈ 2026-11-06 12:46 · functional — `tools/sandbox/probes/tk10c-quiet-presence.mjs`: a fresh deployment, quiet hours around now, the
+//  clock hook fed the owner's prompt wrote the mark → a real `--call` in quietEnv printed «Quiet hours (I6) lifted — the owner wrote 0 min
+//  ago»; the mark aged 61 min → «suppressed»; a task notification wrote none; hygiene — selftest cases «quiet + owner 5 min ago → voice» ·
+//  «61 min → off» · «no mark → off» · «owner window stays»; whether the owner HEARS a lifted call — his word only; report testcases/reports/2026-11-06_s97-polygon-scenario-lint.md row 30]
+export const OWNER_ACTIVE_MINUTES = 60;
+export const PRESENCE_FILE = '.kaif/owner-presence.json';
+export function ownerSeenAt(root) {
+  const j = readJson(resolve(root, PRESENCE_FILE));
+  const t = j && Date.parse(j.at);
+  return Number.isFinite(t) ? new Date(t) : null;
+}
+export function quietNow(now, cfg, seenAt) {
+  const hard = (Array.isArray(cfg.noCalls) ? cfg.noCalls : []).some((w) => w && inQuietHours(now, w.from, w.to));
+  if (hard) return { quiet: true, lifted: false, hard: true };
+  if (!inQuietHours(now, cfg.quietFrom, cfg.quietTo)) return { quiet: false, lifted: false };
+  const mins = Number(cfg.ownerActiveMinutes) > 0 ? Number(cfg.ownerActiveMinutes) : OWNER_ACTIVE_MINUTES;
+  const ago = seenAt ? (now - seenAt) / 60000 : Infinity;
+  return ago >= 0 && ago < mins ? { quiet: false, lifted: true, ago: Math.round(ago), mins } : { quiet: true, lifted: false };
+}
+
 // ── Document metadata (name contract): a fenced block at the head of the document ─────────────
 // ```owner-review\n title: … \n kind: … \n artifacts:\n  - id: …\n    target: …\n    format: …\n    body_file: …\n```
 export function parseMetaBlock(md) {
@@ -160,6 +201,15 @@ const STATUS_WAITING_RE = new RegExp(PARSER.statusWaiting, 'iu');
 const STATUS_NEGATION_RE = new RegExp(PARSER.statusNegation, 'iu');
 const STATUS_CLOSED_WORD_RE = new RegExp(PARSER.statusClosedWord, 'iu');   // CP (2.9, #109 · #121 R3)
 const STATUS_PENDING_RE = new RegExp(PARSER.statusPending, 'iu');           // the light re-judge of epic CP, F5
+const STATUS_WAITING_LEAD_RE = new RegExp(PARSER.statusWaitingLead, 'u');  // 2.10, epic TK (#109 comment 1)
+const STATUS_PARTIAL_RE = new RegExp(PARSER.statusPartial, 'iu');          // 2.10, epic TK (#109 twins)
+const STATUS_HEAD_END_RE = /[:;—–.(]/u;                                   // where the head of a status value ends
+const STATUS_COUNT_RE = new RegExp(PARSER.statusCount, 'iu');
+// "partially" (either language) · a count "18 of 27" whose first number is below the second
+function partialHead(head) {
+  const c = head.match(STATUS_COUNT_RE);
+  return STATUS_PARTIAL_RE.test(head) || !!(c && Number(c[1]) < Number(c[2]));
+}
 const WAITING_NEGATED_RE = new RegExp(PARSER.statusWaitingNegation + '\\s+$', 'iu');
 // a waiting marker counts unless a negation stands right before it («no longer awaiting» — the document is closed)
 function waitsUnnegated(line) {
@@ -188,9 +238,14 @@ export function docStatus(md) {
   // an explicit closing word FIRST outranks an explanation after it (#109) — but not an explicit, unnegated WAITING marker or a NOT-YET
   // mark on the same line: a partial status «closed Q1; Q2 awaits an answer / is not yet answered» still waits (the light judges of epic
   // CP, F5 and its re-judge); «closed — no longer awaiting an answer» closes
+  // 2.10, epic TK (origin #109 comment 1): a waiting mark at the head of the value outranks every word after it ("🟡 answered …")
+  if (STATUS_WAITING_LEAD_RE.test(line)) return 'waiting';
   if (STATUS_CLOSED_WORD_RE.test(line)) return waitsUnnegated(line) || STATUS_PENDING_RE.test(line) ? 'waiting' : 'closed';
   if (STATUS_NEGATION_RE.test(line)) return 'waiting';   // negation outranks the tick
-  if (STATUS_CLOSED_RE.test(line)) return 'closed';
+  // a closing mark does not close a PARTIAL head ("🟢 partially: Q1 answered, Q2 awaits an answer", "Answered partially (2 of 5) 🟡");
+  // only the head counts — the value up to its first separator — because a closed line often carries its history ("Before: ⏳ awaiting
+  // an answer", "13:24 — Q2 partially"), and three closed interviews of the origin read "waiting" when the whole line was judged
+  if (STATUS_CLOSED_RE.test(line)) return partialHead(line.split(STATUS_HEAD_END_RE)[0]) ? 'waiting' : 'closed';
   if (STATUS_WAITING_RE.test(line)) return 'waiting';
   return 'none';
 }
@@ -572,6 +627,23 @@ export function referenceProblems(md) {
   return out;
 }
 
+// ── 2.10, epic TK, step TK5 (b) (origin #142): the LENGTH of a live question — a WARNING, never a refusal ──────────────
+// A field owner, rendered from Russian: "you write VERY MUCH, I get tired reading and I am afraid to answer these questions". The 2.9 rule
+// «one fork — one question» is prose; re-written by it, a field interview still carried 952 characters a question, 28 of 33 above the
+// owner's own norm of ~750 (recon researches/38_kaif_2.10_scope_recon/owner-talk.md, #142). Counted as the recon counted: the heading and
+// the lines before the answer field, HTML comments cut. The number is the field's norm — the owner's word revises it.
+export const QUESTION_CHARS_BUDGET = 750;
+export function lengthWarnings(md, budget = QUESTION_CHARS_BUDGET) {
+  const out = [];
+  for (const q of parseQuestions(md)) {
+    if (q.answered || q.freeField) continue;
+    const answerAt = q.answers.length ? q.answers[0].line : q.body.length;
+    const chars = [...[q.title, ...q.body.slice(0, answerAt)].join('\n').replace(/<!--[\s\S]*?-->/g, '').trim()].length;
+    if (chars > budget) out.push({ id: q.id, chars, budget });
+  }
+  return out;
+}
+
 export function preflight(md) {
   const problems = [];
   for (const q of parseQuestions(md)) {
@@ -621,13 +693,47 @@ export function checkForm(md) {
 
 // ── P8 + I24: markdown mini-renderer (escaping is the FIRST action) ───────────────────────────
 export const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// 2.10 TK10 (b), origin #187: a picture in a document reaches the owner AS A PICTURE. A field interview «with pictures» showed each
+// `![caption](path)` as «!caption» text — the options «the upper / the lower picture» pointed at nothing and a review round was lost.
+// The page that renders a document sets a resolver (withImages): a path relative to the document → a data: URI of a local image file
+// (no request leaves the machine); no resolver, a remote address or a missing file → «[caption]» marked as missing, never «!link».
+// A click on the picture toggles its full size.
+// [TESTED: 2026-11-06 12:17 · functional — `tools/sandbox/probes/tk10b-image-functional.mjs`: a fresh project with this contour, an
+//  interview with an existing and a missing picture → `--check` names the missing one, the built page carries the picture as a data: URI,
+//  a headless Edge snapshot read by eye — the picture inside Q1 above the options, the missing one as «[the lower]»; hygiene — selftest
+//  «#187 image» · «#187 missing image warns», mutant `tk10b-image-mutant.mjs` red exactly on «#187 image»; the click-to-full-size toggle
+//  NOT observed (a snapshot does not click); report testcases/reports/2026-11-06_s97-polygon-scenario-lint.md rows 22–23]
+let IMAGE_SRC = null;
+export function withImages(resolver, fn) {
+  const prev = IMAGE_SRC; IMAGE_SRC = resolver;
+  try { return fn(); } finally { IMAGE_SRC = prev; }
+}
+const unescapeHtml = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+function imageHtml(alt, path) {
+  const uri = IMAGE_SRC ? IMAGE_SRC(unescapeHtml(path)) : null;
+  if (!uri) return '<span class="imgmissing">[' + (alt || path) + ']</span>';
+  return '<img class="docimg" src="' + uri + '" alt="' + alt + '" title="' + alt + '" onclick="this.classList.toggle(\'full\')">';
+}
+export const IMAGE_RE = /!\[([^\]]*)\]\(([^)\s]+)\)/g;
+// The pictures a document refers to, outside code fences — for the door's warning about a missing file
+export function imageRefs(md) {
+  const out = []; let fence = false;
+  normalize(md).split('\n').forEach((l, i) => {
+    if (/^\s*```/.test(l)) { fence = !fence; return; }
+    if (fence) return;
+    for (const m of l.replace(/`[^`]*`/g, '').matchAll(IMAGE_RE)) out.push({ alt: m[1], path: m[2], line: i + 1 });
+  });
+  return out;
+}
 function inline(s) {
   return s
     .replace(/`([^`]+)`/g, (_, c) => '<code>' + c + '</code>')
+    // TK10 (b), #187 — before links: «![a](p)» is a picture, not «!» + a link; inside a code span it stays text (judge of session 97)
+    .replace(/(<code>[\s\S]*?<\/code>)|!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, code, alt, p) => (code ? code : imageHtml(alt, p)))
     // a single star INSIDE bold is text ("kaif-*" in a bold phase list — origin #123, interview 018 of the origin): only a pair closes
     .replace(/\*\*((?:[^*]|\*(?!\*))+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*\p{L}\d])\*([^*]+)\*(?!\*)/gu, '$1<em>$2</em>')
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    .replace(/(<code>[\s\S]*?<\/code>)|\[([^\]]+)\]\(([^)\s]+)\)/g, (m, code, txt, href) => (code ? code : '<a href="' + href + '" target="_blank" rel="noopener">' + txt + '</a>'));   // a link quoted in a code span stays text (judge of session 97)
 }
 // 2.9, epic CP (origin #123): the owner's own answer shown on the page keeps its own markup (bold, code) — escaped first, then inline
 export const renderInline = (s) => inline(escapeHtml(s));
@@ -705,11 +811,43 @@ export function splitParagraphs(md) {
 }
 
 // ── C6/I2: the decision is written to THREE places with derived names ─────────────────────────
+// bugs/141 (2.10, origin issue #199): the derived name dropped the document's folder and extension — `a/compare.webp`, `b/compare.webp`
+// and `a/compare.md` shared ONE place-2 record, and the second verdict replaced the owner's first in every reader (queue, debt, page).
+// The namespace stays flat and keeps the bare name for the document that already holds it (no field record moves, no migration); a
+// document whose bare name ANOTHER document holds (the record's `document`, the page lock's `doc`) is named `<stem>--<8 hex of the sha256
+// of its path>` and keeps that name once it has it. A record of another document is never overwritten (refused) and never read as this
+// one's (null) — the field's own remediation, kept as the backstop.
+// [TESTED: 2026-11-18 · functional — tools/sandbox/probes/bugs141-two-mockups-live.mjs: the real contour server and its mock-up page in a
+//  headless Edge, a remark typed and Done pressed for a/compare.png then b/compare.png — «a reads: A answer · b reads: B answer», two
+//  decision files; the HEAD contour — «a reads: B answer»; the real world — 250 accumulated records of 14 projects read the same by both cores
+//  (bugs141-real-records.mjs); hygiene — five selftest cases «bugs/141 #199», mutants N1–N5 red on exactly their cases;
+//  report testcases/reports/2026-11-18_bugs141-142-decision-name-and-alive.md]
 const docBase = (docPath) => basename(docPath).replace(/\.[^.]+$/u, '');
+// the document's identity: its path relative to the project root, forward slashes; Windows paths do not tell case apart
+export const docKeyOf = (root, docPath) => {
+  const rel = relative(resolve(root), resolve(root, String(docPath))).replace(/\\/g, '/');
+  return process.platform === 'win32' ? rel.toLowerCase() : rel;
+};
+export const pathTag = (key) => createHash('sha256').update(String(key)).digest('hex').slice(0, 8);
+// The document a record or a lock in `file` belongs to (normalised by docKeyOf), or null — no file, unreadable, no such field (a record
+// written before the field existed belongs to whoever reads it, as before), or the queue page's own key.
+export function holderOf(root, file, field) {
+  if (!existsSync(file)) return null;
+  const j = readJson(file), v = j && j[field];
+  return typeof v === 'string' && v && v !== '_queue' ? docKeyOf(root, v) : null;
+}
+// The file stem of `docPath` inside `dir` for files `<stem><ext>` that name their document in `field`.
+export function ownedStem(root, dir, docPath, stem, ext, field) {
+  const me = docKeyOf(root, docPath), qualified = stem + '--' + pathTag(me);
+  if (existsSync(join(dir, qualified + ext))) return qualified;          // this document already lives under its qualified name
+  const holder = holderOf(root, join(dir, stem + ext), field);
+  return holder !== null && holder !== me ? qualified : stem;           // the bare name is another document's
+}
 export function decisionPaths(root, docPath, cfg = loadContourConfig(root)) {
-  const base = docBase(docPath);
+  const dir = resolve(root, cfg.decisionsDir);
+  const base = ownedStem(root, dir, docPath, docBase(docPath), '.decision.json', 'document');
   return {
-    decision: resolve(root, cfg.decisionsDir, base + '.decision.json'),
+    decision: resolve(dir, base + '.decision.json'),
     archive: (at) => resolve(root, cfg.archiveDir, base + '--' + at.replace(/[:.]/g, '-') + '.json'),
   };
 }
@@ -737,6 +875,14 @@ export function recordDecision(root, docPath, payload, cfg = loadContourConfig(r
     ...(payload.recovered ? { recovered: true } : {}), // LP (2.7, #66): the answer was saved on the owner's computer while the server was gone and picked up by the agent
     ...(payload.staleRevision ? { staleRevision: true } : {}), // OW6 (2.8): made against an older revision — kept as data, not written into the document
   };
+  const p = decisionPaths(root, docPath, cfg);
+  // bugs/141: place 2 is never written over another document's record — a name that cannot be told apart (a tag collision, a hand-made
+  // file); the owner's recorded answer is untouchable (I2), so the write stops loudly BEFORE the source md is touched
+  const holder = holderOf(root, p.decision, 'document');
+  if (holder !== null && holder !== docKeyOf(root, docPath)) {
+    throw new Error('decision file ' + relative(resolve(root), p.decision).replace(/\\/g, '/') + ' belongs to ' + holder
+      + ', not to ' + docKeyOf(root, docPath) + ' — not overwritten (bugs/141): rename one of the two documents');
+  }
   const isMd = extname(abs).toLowerCase() === '.md' && !payload.staleRevision; // OW6: an older revision's answer never lands by question numbers
   if (isMd) {
     const src = readFileSync(abs, 'utf8');
@@ -799,7 +945,6 @@ export function recordDecision(root, docPath, payload, cfg = loadContourConfig(r
     }
     if (touched) writeFileSync(abs, lines.join(eol), 'utf8');
   }
-  const p = decisionPaths(root, docPath, cfg);
   // OW6 (2.8, the KAIF owner's word — answers are saved ONE AT A TIME in every project): a record from the SAME page — its `rev` is
   // the document revision the previous record left (`revAfter`) — MERGES into the decision; a new revision of the document starts a
   // new decision (old answers never land on renumbered questions). The archive (place 3) keeps every record as it came.
@@ -824,7 +969,8 @@ export function recordDecision(root, docPath, payload, cfg = loadContourConfig(r
 export function readDecision(root, docPath, cfg = loadContourConfig(root)) {
   const p = decisionPaths(root, docPath, cfg).decision;
   if (!existsSync(p)) return null;
-  return readJson(p);
+  const holder = holderOf(root, p, 'document');   // bugs/141: another document's record is never read as this one's
+  return holder !== null && holder !== docKeyOf(root, docPath) ? null : readJson(p);
 }
 
 // ── C7/I4: the sending gate — one function for both sides, never throws ───────────────────────

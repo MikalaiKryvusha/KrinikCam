@@ -1,75 +1,88 @@
 {
-  "from": "2.1",
-  "to": "2.9",
+  "from": "2.9",
+  "to": "2.11-rc2",
   "route": "core-update",
-  "source": "https://github.com/MikalaiKryvusha/KAIF/releases/latest/download",
+  "source": "F:/Temp/KAIF-2.11-RC2-2026-12-10/dist",
   "counters": {
-    "replaced": 13,
-    "mergedModules": 16,
-    "added": 38,
-    "kept": 49
+    "replaced": 16,
+    "mergedModules": 0,
+    "added": 67,
+    "kept": 40
   },
   "diverged": [
     "AGENT_GUIDE.md",
     "PHILOSOPHY.md",
-    "BUG_FIXING_FRAMEWORK.md",
-    ".claude/skills/autoloop/SKILL.md",
-    ".claude/skills/bug-research/SKILL.md",
-    ".claude/skills/check-backlog/SKILL.md",
-    ".claude/skills/dayloop/SKILL.md",
-    ".claude/skills/experience/SKILL.md",
-    ".claude/skills/fix-vision/SKILL.md",
-    ".claude/skills/help-kaif/SKILL.md",
-    ".claude/skills/interview/SKILL.md",
-    ".claude/skills/kaif-fork/SKILL.md",
-    ".claude/skills/kaif-remove/SKILL.md",
-    ".claude/skills/kaif-switch-origin/SKILL.md",
-    ".claude/skills/kaif-update/SKILL.md",
-    ".claude/skills/kaif-version/SKILL.md",
-    ".claude/skills/nightloop/SKILL.md",
-    ".claude/skills/pause/SKILL.md",
-    ".claude/skills/propose-idea/SKILL.md",
-    ".claude/skills/refresh-context/SKILL.md",
-    ".claude/skills/release/SKILL.md",
-    ".claude/skills/report-bug/SKILL.md",
-    ".claude/skills/resume/SKILL.md",
-    ".claude/skills/revision/SKILL.md",
-    ".claude/skills/what-next/SKILL.md"
+    "BUG_FIXING_FRAMEWORK.md"
   ],
   "divergedModules": {
-    "plans/README.md": [
-      "# `plans/` — детальные пошаговые планы"
+    "AGENT_GUIDE.md": [
+      "## 🙏 THE PRAYER BEFORE WORK",
+      "## Before every task — checklist",
+      "### Context refresh — the re-read rule and its witness",
+      "### Task execution discipline — the fable loop",
+      "## Test harness (how the agent observes & drives the software)",
+      "## Git workflow",
+      "### A leading skill word is an order — the first word of the owner's message",
+      "### The owner's word mid-turn — the system signs its author",
+      "### The storefront — text a stranger reads",
+      "## Decisions the agent must NOT make alone — interviews"
     ],
-    "ideas/README.md": [
-      "# `ideas/` — идеи, фичи, предложения по улучшению"
+    "PHILOSOPHY.md": [
+      "## The core idea"
     ],
-    "bugs/README.md": [
-      "# `bugs/` — дефекты, трудности, поломки"
-    ],
-    "researches/README.md": [
-      "# `researches/` — база знаний по масштабным трудным вопросам"
-    ],
-    "homeworks/README.md": [
-      "# `homeworks/` — задания от агента человеку"
-    ],
-    ".claude/skills/owner-reviews/SKILL.md": [
-      "<preamble>",
-      "# /owner-reviews — the owner-review contour",
-      "## The invariants (normative — a contour without them falls apart)",
-      "## Parameters and compatibility"
-    ],
-    ".kaif/_owner-voice-template.md": [
-      "# The Owner's Voice Portrait — <OWNER> (\"the stylistic LoRA\" of krinikcam)"
+    "BUG_FIXING_FRAMEWORK.md": [
+      "## Instrumentation — build a test harness, don't guess"
     ]
   },
   "ownerConvention": [
-    "STATUS.md",
-    "PROJECT_HISTORY.md",
-    "EXPERIENCE.md",
-    "MASTER_PLAN.md",
+    "PROJECT_STRUCTURE_EXTERNAL_MAP.md",
+    "PROJECT_ARCHITECTURE_INTERNAL_MAP.md",
     "KAIF_FRAMEWORK.md"
   ],
-  "date": "2026-10-17",
-  "judgeVerdict": "VERIFIED WITH CAVEATS: clean-context judge — 8/10 claims verified (marker 2.9 + pointer pair, secrets ignored and absent from diff, owner quotes kept, no open-with-owner-words rule, env.mjs, .env signing + DEBUG gate, TESTED markers name an existing linted report, guard+queue clean); refuted 8 (AGENTS.md:31 /end-chat) fixed; refuted 10 (15 shipped SKILL.md descriptions not strict YAML) reported upstream as R6, shipped bytes untouched",
-  "verifiedAt": "2026-10-17T21:18:36+03:00"
+  "verdicts": {
+    "AGENT_GUIDE.md": {
+      "baseFound": 0,
+      "baseN": 31,
+      "ceiling": 4,
+      "outcome": "frozen"
+    },
+    "PHILOSOPHY.md": {
+      "baseFound": 1,
+      "baseN": 22,
+      "ceiling": 3,
+      "outcome": "frozen"
+    },
+    "BUG_FIXING_FRAMEWORK.md": {
+      "baseFound": 0,
+      "baseN": 8,
+      "ceiling": 1,
+      "outcome": "frozen"
+    }
+  },
+  "newModules": {
+    "TESTING_FRAMEWORK.md": [
+      "## Red is a claim too — earn it like green"
+    ],
+    ".kaif/KAIF_REFERENCE.md": [
+      "### Choosing an autonomous run",
+      "### `TESTING_FRAMEWORK.md` → Red is a claim too — earn it like green"
+    ],
+    ".kaif/hooks/README.md": [
+      "### Codex installation and update",
+      "### Work-area knowledge"
+    ]
+  },
+  "translatedFiles": [
+    "AGENT_GUIDE.md",
+    "PHILOSOPHY.md",
+    "BUG_FIXING_FRAMEWORK.md"
+  ],
+  "deprecations": {
+    "retired": 0,
+    "kept": 0
+  },
+  "date": "2026-12-10T15:05:59+03:00",
+  "core": "e3d627b1e2b30dbf53bf89cfcc109b3526789274923fe0765d2f706b47541829",
+  "judgeVerdict": "VERIFIED WITH CAVEATS — Independently confirmed the pinned KAIF 2.11-rc2 deployment, both registered resume commands, the three recorded owner choices, literal named-path preflight, and release rejection and version rollback. Live client hook trust, an autonomous cycle, and an Android APK build or publication were not exercised in this pass.",
+  "verifiedAt": "2026-12-10T15:21:39+03:00"
 }

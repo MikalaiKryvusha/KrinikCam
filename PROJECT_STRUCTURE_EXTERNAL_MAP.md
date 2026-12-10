@@ -45,7 +45,8 @@ KrinikCam/
 ├── .kaif/last-update.json                — квитанция последнего обновления (что во что, каким маршрутом)
 ├── .kaif/spheres/                        — библиотека сфер (у нас активна programming)
 ├── .kaif/tools/                          — опциональные модули: гейт провенанса [AI], линтер канона
-├── .claude/skills/                       — навыки-ритуалы, 37 шт. (/resume, /pause, /end-chat-soft, /end-chat-force, лупы, /plan-*, /kaif-*)
+├── .kaif/skills-canonical/               — канон навыков (/resume, /pause, /end-chat-*, циклы, /plan-*, /kaif-*)
+├── .claude/skills/                       — копии навыков для Claude Code
 ├── tools/                                — Node.js-инструменты автоматизации:
 │   ├── build.mjs / build-ui.mjs          —   сборка APK (+браузерный прогресс-бар)
 │   ├── commit.mjs                        —   bump build → git commit → push
@@ -130,3 +131,6 @@ node tools/kaif.mjs version|check # версия / проверка развёр
 | Новая версия зависимости | `gradle/libs.versions.toml` |
 | CI pipeline | `.github/workflows/build.yml`, `release.yml` |
 | Толстая debug-команда харнеса | CMD-receiver в `app/MainActivity.kt` + ветка в `tools/ui.mjs cmd` |
+
+Уточняй карту в том же ходе, когда новый путь или команда подтверждены. В передаче дел укажи
+запись строкой `KNOWLEDGE:`.

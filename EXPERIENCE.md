@@ -44,6 +44,15 @@
 
 ## Записи
 
+### EXP-0061 · 2026-12-10 · ✅ · #kaif #update #verification
+class: neutral-skill-migration
+mechanized: node .kaif/kaif-core.mjs sync
+**Контекст:** переход с KAIF 2.9 на 2.11-rc2 из локального комплекта.
+**Пробовал / сделал:** после машинного обновления запустил `sync` новым ядром.
+**Результат:** список из 37 старых путей оказался переездом навыков. Новое ядро сохранило местные редакции, добавило их сравнения в задание и обновило клиентские копии.
+**Урок:** инвентарь навыков после переезда сверяй по нейтральному канону. Сравнения показывают, где ещё нужно перенести совместимые правила.
+**Repro:** `node .kaif/kaif-core.mjs check` должен подтвердить файлы и клиентские копии после миграции.
+
 ### EXP-0060 · 2026-10-17 · ❌→✅ · #privacy #git #screenshots #testing #public-repo
 class: private-frames-in-public-repo
 mechanized: tools/hooks/pre-commit.mjs (git core.hooksPath .githooks) + .gitignore testcases/**/*.{png,jpg,webp…}

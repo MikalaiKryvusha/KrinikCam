@@ -124,3 +124,13 @@ testcases/**/*.webp
 testcases/**/*.gif
 testcases/**/*.mp4
 testcases/**/assets/
+.kaif/work-area-knowledge/
+.kaif/subagent-preamble.jsonl
+/FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md
+.kaif/farewell-capture.json
+.kaif/knowledge-moment.json
+.kaif/owner-presence.json
+.kaif/context-window.json
+.kaif/codex-runtime/
+.kaif/test-debt.json
+.kaif/kimi-voice.log

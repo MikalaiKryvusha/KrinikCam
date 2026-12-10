@@ -1,7 +1,7 @@
 {
   "framework": "KAIF",
-  "version": "2.9",
-  "released": "2026-10-16",
+  "version": "2.11-rc2",
+  "released": "2026-12-10",
   "origin": "https://github.com/MikalaiKryvusha/KAIF",
   "tracking": "origin",
   "sphere": "programming",
@@ -25,6 +25,12 @@
       "to": "2.9",
       "route": "core-update",
       "date": "2026-10-17"
+    },
+    {
+      "from": "2.9",
+      "to": "2.11-rc2",
+      "route": "core-update",
+      "date": "2026-12-10T15:05:59+03:00"
     }
   ],
   "contour": {
@@ -34,6 +40,17 @@
     "spokenProjectName": "Криник Кам",
     "decisionsDir": "interviews/decisions",
     "quietFrom": "23:00",
-    "quietTo": "09:00"
-  }
+    "quietTo": "09:00",
+    "noCalls": [
+      {
+        "from": "23:00",
+        "to": "09:00"
+      }
+    ]
+  },
+  "build": "3b5f3ecc4c7e",
+  "prerelease": "2.11",
+  "canonArtifacts": [],
+  "i18n": "translated",
+  "projectName": "KrinikCam"
 }

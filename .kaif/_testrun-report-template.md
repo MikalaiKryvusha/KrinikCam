@@ -42,7 +42,9 @@ Hygiene: <unit N/N · selftest N/N · mutation K red on target — or NONE>
 Functional run: <what was walked · on which contour (stage / production, as the user) · what was READ — or NONE>
 
 <Then what was verified, case by case, with the status `pass` · `fail` · `blocked` · `skipped` and the
-observation named (what was seen). Cite the case ids of the case set where one exists.>
+observation named (what was seen). Cite the case ids of the case set where one exists. A case `blocked` for want of
+test conditions names the stand step the agent takes next (TESTING_FRAMEWORK.md → "The stand is the agent's") —
+never "needs a stand" handed to the owner. The two lines above may stand as list items («- Functional run: …»).>
 
 | Case | Status | Observation |
 |---|---|---|

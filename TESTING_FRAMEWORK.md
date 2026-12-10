@@ -32,7 +32,7 @@ user does, pressing the buttons, reading the lines, looking at the screen and re
 1. **A test is a functional run on the REAL product (stage or production), by the user's path, whose
    result is READ.** The agent derives the scenarios from the functionality under test (the chain
    below), writes the machinery that walks them (a browser driver, a CLI session, a log reader) and runs
-   it as the user would, READING the screen, the lines, the logs; never "the owner will test" — his eye judges taste.
+   it as the user would, READING the screen, the lines, the logs; never "the owner will test", never "may I test it?" — his eye judges taste.
 2. **Hygiene is not a test.** Lint, unit tests, self-tests, mutation proofs, guards — mandatory (gate 5
    stays), never called "testing" in a report, a marker or a handover: they prove the check can fail, not
    that the thing works for a person. Machinery that returns only an exit code is an instrument, not a
@@ -40,6 +40,10 @@ user does, pressing the buttons, reading the lines, looking at the screen and re
 3. **`[NOT-TESTED]` is inadmissible to production.** Marker rule 2 flips on a functional run only; the
    run report carries it SEPARATE from hygiene (`Hygiene:` · `Functional run:` — never summed; `NONE` =
    *fixed, not tested*); a bug's closing status carries the same two lines (`/report-bug`).
+4. **The stand is the agent's.** The test's conditions — data, state, place, actors, inputs, time — the agent builds itself
+   with what the machine it was given allows (cheats, remotes, spawners, fixtures, a scratch copy of the data); a case not
+   yet observed is reported with the stand step that is done NEXT, never as "needs a stand" handed to the owner; the only
+   limits are the project's own — the owner's data that must not change, destructive and outward acts (the house rules).
 
 ## The testing activities — the chain that makes "tested" mean something
 
@@ -47,34 +51,30 @@ The trust contract below says how much to TRUST a result; this section says how 
 is done. Testing a feature is a chain of activities, not one observation — walk it in order, each
 step with its exit condition:
 
-1. **Analyze the test basis.** Name the source of truth for the expected behaviour — a
-   requirement, the owner's word, a spec, the canon map (`REQUIREMENTS_FRAMEWORK.md` shapes
-   these). *Exit:* every claim under test quotes where its expectation comes from; an expectation
-   that is missing or untestable goes back as a requirements defect (principle 3 — cheapest right
-   here). Studying the requirements to derive the test basis IS a testing activity, not somebody
-   else's chapter.
-2. **Design the observation set by named techniques.** Derive the cases with the standard
-   instruments: equivalence partitioning · boundary values · decision tables · state transitions ·
-   pairwise · use-case walk · error guessing. *Exit:* a written case list whose DIMENSIONS are
-   named — which partitions, boundaries and states are covered, and which are consciously not
-   (principle 2: prioritize by risk, and SAY what was left out).
-3. **Write the documentation before executing.** Test documentation lives in files, never in the
-   session's head: a plan (what and why) · a suite / checklist (the ordered set) · cases (steps ·
-   expected · status). Copy the shipped template into the project's test-doc home (default
-   `testcases/`, created on first use; the sphere or the project may name another):
-   `cp .kaif/_testcases-template.md testcases/TC_<feature>_<slug>.md` — an artifact class with no
-   home and no shape does not get written.
+1. **Analyze the test basis.** Name the source of truth for the expected behaviour — a requirement, the owner's word, a spec,
+   the canon map (`REQUIREMENTS_FRAMEWORK.md` shapes these). *Exit:* every claim under test quotes where its expectation
+   comes from; an expectation that is missing or untestable goes back as a requirements defect (principle 3 — cheapest right
+   here). Studying the requirements to derive the test basis IS a testing activity, not somebody else's chapter.
+2. **Design the observation set by named techniques.** Derive the cases with the standard instruments: equivalence
+   partitioning · boundary values · decision tables · state transitions · pairwise · use-case walk · error guessing. *Exit:*
+   a written case list whose DIMENSIONS are named — which partitions, boundaries and states are covered, and which are
+   consciously not (principle 2: prioritize by risk, and SAY what was left out).
+3. **Write the documentation before executing.** Test documentation lives in files, never in the session's head: a plan (what
+   and why) · a suite / checklist (the ordered set) · cases (steps · expected · status). Copy the shipped template into the
+   project's test-doc home (default `testcases/`, created on first use; the sphere or the project may name another): `cp
+   .kaif/_testcases-template.md testcases/TC_<feature>_<slug>.md` — an artifact class with no home and no shape does not get
+   written.
 4. **Execute with bookkeeping.** Every case ends in a status — `pass` · `fail` · `blocked` ·
    `skipped` — with the observation named (what ran, what was seen). *Exit:* no case without a
-   status; coverage is the case list, never an impression.
+   status; coverage is the case list, never an impression. **The positive smoke runs first:** the set's `smoke` rows — the user's
+   main action and its read result — are `pass` before the boundary, negative and localisation rows (origin #173).
 5. **Run the control case before calling the feature working.** Turn the controlling flag off /
    remove the controlling parameter and observe the feature NOT work: a feature check that cannot
    fail proves nothing (gate 5 below, applied at feature level).
-6. **Hunt the reproduction** when a defect or a reported phenomenon does not reproduce on the
-   first attempt: vary it over named axes — data and state · position · timing and races · entry
-   point · fresh vs accumulated account · stage vs production · network — and write every attempt
-   down. *Exit:* the steps reproduce it, or the report says "not reproduced" and lists at least
-   three variants tried, each with its outcome — one attempt is never a verdict.
+6. **Hunt the reproduction** when a defect or a reported phenomenon does not reproduce on the first attempt: vary it over
+   named axes — data and state · position · timing and races · entry point · fresh vs accumulated account · stage vs
+   production · network — and write every attempt down. *Exit:* the steps reproduce it, or the report says "not reproduced"
+   and lists at least three variants tried, each with its outcome — one attempt is never a verdict.
 7. **File defects in the defined shape** — the tester's report a developer reads: **Description ·
    Steps to reproduce · Expected result · Actual result**, plus **Build · Environment · Evidence** and the
    severity/priority the tracker takes; the steps are the user's path in the product, never state assembled
@@ -112,7 +112,8 @@ of the project language:
 7. **A FEATURE marker requires a designed set.** `[TESTED]` on a feature is legal only alongside the
    written case set with its covered dimensions (the activities chain above); a single observation
    flips the marker of a single CASE, never of the feature: "it worked once on the happy path" is a
-   case-level fact.
+   case-level fact. A feature marker and any "done / tested" are illegal while a `smoke` row is not `pass`; a "not verified" line
+   that names the feature's core equals a smoke not run.
 
 Markers are the persistent memory of verification: fable-method's Step 5 verifies *in the moment*; the
 marker preserves that fact **across sessions**, for future agents.
@@ -168,9 +169,8 @@ A run that left no artifact is indistinguishable from a run that never happened.
 
 ## Green tests ≠ working — the observation gates
 
-A green suite is one observation, not the verdict (principle 1): whole classes of defects are invisible
-to every test and obvious to one minute of looking. Before "done" on anything that runs, renders, or
-ships, walk the gates that apply:
+A green suite is one observation, not the verdict (principle 1): whole classes of defects are invisible to every test and obvious
+to one minute of looking. Before "done" on anything that runs, renders, or ships, walk the gates that apply:
 
 1. **Live smoke with your eyes on the log.** Run the real process (not only the tests) and read its
    first working cycle in the log — startup, the key operation, no silent error spam.
@@ -203,11 +203,9 @@ ships, walk the gates that apply:
    The optional tool module `kaif-guard-lint` (`.kaif/tools/`, `check` / `selftest`) reds on a block
    with a missing field or a rejected `DURABLE-AT`; it fires only on explicit `@guard` / `@forensic`
    markers and never guesses what a guard is.
-6. **After a deploy, the gate is production itself, entered as a user.** Sign in by whatever door
-   the product offers, walk the real screens, read the console — only then is "deployed" a fact.
-   A smoke that only walks public surfaces proves the landing page is alive, not the product: if
-   the product has authenticated state, an unauthenticated smoke is NOT evidence about the
-   product.
+6. **After a deploy, the gate is production itself, entered as a user.** Sign in by whatever door the product offers, walk the
+   real screens, read the console — only then is "deployed" a fact. A smoke that only walks public surfaces proves the landing
+   page is alive, not the product: if the product has authenticated state, an unauthenticated smoke is NOT evidence about it.
 7. **Artifact integrity before shipping.** "It built" and "it is one build" are different claims:
    the shipped bundle carries exactly ONE build identity, asserted mechanically before upload. An
    output directory that is not cleaned between builds ships a mixture of two builds — every
@@ -218,13 +216,20 @@ them itself and fails on any red step (where the agent system has hooks, deny th
 And a post-deploy smoke must be able to FAIL on a dead product: prove there was something to measure before
 painting green — a smoke that is greenest when the product is emptiest is worse than no smoke.
 
+## Red is a claim too — earn it like green
+
+A red run is a claim about the THING, and it is earned the way green is (origin #87; the KAIF owner, decision #149: doubt the green
+and the red alike). Before the verdict "broken", print the stand's state — language and locale · the starting state · the data ·
+what changed since the last green. Many reds sharing one condition are the sign of ONE error of measurement: look for the systemic
+cause in the tools and the method first, and call the subject broken only after that cause is ruled out by observation.
+`/fable-judge` hunts a red blamed on the subject with no stand printed (the red-attributed-to-the-subject-unverified hunt).
+
 ## The agent's stand is not the owner's real world — "done" about production comes after the real world
 
-The agent verifies its work on a clean, freshly built stand — a fresh browser, a clean checkout, a
-new user, today's build — and says "done". The owner's world is ACCUMULATED: an old session, a saved
-profile, his own edits in the deployed tree, the cache of the previous build — and there it breaks,
-while every instrument of the agent was green by construction. Before the word "done" about anything
-already in production, the report carries the difference line:
+The agent verifies its work on a clean, freshly built stand — a fresh browser, a clean checkout, a new user, today's build — and
+says "done". The owner's world is ACCUMULATED: an old session, a saved profile, his own edits in the deployed tree, the cache of the
+previous build — and there it breaks, while every instrument of the agent was green by construction. Before the word "done" about
+anything already in production, the report carries the difference line:
 
 ```
 REAL WORLD: accumulated — <what the owner's world already holds: sessions, profiles, data, edits>;
@@ -242,29 +247,24 @@ about production without the difference line (the done-without-the-real-world hu
 
 ## The taste class — when the observer must be human
 
-A subjectively-perceptual acceptance criterion (a perception adjective: beautiful, natural,
-pleasant, "feels right") is still verified by observation — but the OBSERVER is the human, by
-necessity, not the agent. The agent's role is to PREPARE the observation: produce a mock-up on the
-project's own material and hand over an artifact to perceive (`AGENT_GUIDE.md` → "The taste
-class"; the homework doc with its two standing fields). The agent's own "sounds good to me" is not
-a verification and never flips a marker; the owner's recorded verdict is.
+A subjectively-perceptual acceptance criterion (a perception adjective: beautiful, natural, pleasant, "feels right") is still
+verified by observation — but the OBSERVER is the human, by necessity, not the agent. The agent's role is to PREPARE the
+observation: produce a mock-up on the project's own material and hand over an artifact to perceive (`AGENT_GUIDE.md` → "The taste
+class"; the homework doc with its two standing fields). The agent's own "sounds good to me" is not a verification and never flips
+a marker; the owner's recorded verdict is.
 
 ## How this composes with the rest of KAIF
 
-- **`REQUIREMENTS_FRAMEWORK.md`** — shapes what is REQUIRED; this framework verifies what was MADE
-  against it. Principle 3 (early testing) is executed at the requirements stage there; deriving the test
-  basis FROM the requirements is step 1 of the chain here; bugs are born where the two meet (`BUG_FIXING_FRAMEWORK.md`).
-- **fable-method** — Step 5 (verify by observation) is HOW one check is done; this framework says WHAT carries a status.
-- **`/fable-judge`** — treats test-status markers as claims: a `[TESTED]` it cannot reproduce is REFUTED.
-- **Its guards** — optional tool modules in `.kaif/tools/` (`.kaif/KAIF_REFERENCE.md` §14): `kaif-guard-lint` (gate 5's
-  declaration block) and `kaif-testrun-lint` (the run report's seven fields; `bug` — the tester's report); advisory.
-- **`BUG_FIXING_FRAMEWORK.md`** — where testing's findings go (one doc per defect; 3 attempts → research).
-- **Spheres** (`.kaif/spheres/`) — the sphere's evidence, its meaning of "verified by observation", its fraud table (principle 6).
-- **The harness** — invest in tooling that makes verification observable and deterministic
-  (`AGENT_GUIDE.md` → Test harness); eyeballing is not testing.
-- **Why a rule here is the way it is** — the field history of the sections that have one (the ticket that
-  paid for a rule, the owner's word) lives in `.kaif/KAIF_REFERENCE.md` §17, under the same heading; read the
-  entry before changing or dropping a rule.
+- **`REQUIREMENTS_FRAMEWORK.md`** shapes what is REQUIRED, this framework verifies what was MADE against it (principle 3 runs
+  there; the test basis is step 1 of the chain here); bugs are born where the two meet, and **`BUG_FIXING_FRAMEWORK.md`** takes
+  them (one doc per defect; 3 attempts → research). **fable-method** Step 5 is HOW one check is done, this framework says WHAT
+  carries a status; **`/fable-judge`** treats markers as claims — a `[TESTED]` it cannot reproduce is REFUTED.
+- **Its guards** — `kaif-guard-lint` (gate 5's declaration block) and `kaif-testrun-lint` (the run report's seven fields; `bug` —
+  the tester's report), optional modules in `.kaif/tools/` (`.kaif/KAIF_REFERENCE.md` §14), advisory; **spheres** — the fraud table,
+  the evidence and the meaning of "verified by observation" of the project's sphere (`.kaif/spheres/`, principle 6); **the harness**
+  — invest in tooling that makes verification observable and deterministic (`AGENT_GUIDE.md` → Test harness); eyeballing is not testing.
+- **Why a rule here is the way it is** — the field history (the ticket that paid, the owner's word) lives in
+  `.kaif/KAIF_REFERENCE.md` §17 under the same heading; read the entry before changing or dropping a rule.
 
 *Grounding: the seven principles and the activities chain are the ISTQB canon (istqb.org; ru: testbase.ru);
 the run report is the ISO/IEC/IEEE 29119-3 test execution log and test completion report, distilled to seven fields.*

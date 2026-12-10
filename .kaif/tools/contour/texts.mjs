@@ -34,10 +34,20 @@ export const PARSER = {
   // 2.9, epic CP (origin issue #124): a BACKWARD or SIDEWAYS reference that sends the owner out of the question for its own content.
   // Russian: the field project's pattern, its standing rule for six weeks (issue #124, verbatim), with a forward «см. ниже» left
   // legal; English: its mirror. A forward reference ("options below") is legal by the owner's word in the ticket.
-  // The light judges of epic CP, F3 and N2: «выше» / "above" is a REFERENCE unless a comparison follows it — a number or «чем» / "than"
+  // The light judges of epic CP, F3 and N2 (for «выше» superseded in 2.10 by the reference forms below; "above" keeps this rule): «выше» /
+  // "above" is a REFERENCE unless a comparison follows it — a number or «чем» / "than"
   // («нагрузка выше 80%», «B выше, чем A», "above 80%" stay legal; «формула выше», «в таблице выше», "the list above", «как указано выше»
   // refuse); «см. <…> ниже» (forward) and «см. также» / "see also" (a reference NEXT to the content) stay legal.
-  refBack: '(?<!\\p{L})(?:выше(?!\\p{L})(?!\\s*,?\\s*(?:чем(?!\\p{L})|[\\d~≈<>]|на\\s+\\d|в\\s+\\d))|вон\\s+т[оеа]\\p{L}*|в\\s+разделе|в\\s+шапке|см\\.\\s(?!(?:[\\p{L}\\d«»"\'-]+\\s+){0,3}?ниже)(?!также)|above(?!\\p{L})(?!\\s*(?:than(?!\\p{L})|[\\d~<>]|by\\s+\\d))|see\\s+(?:§|the\\s+section|section)|in\\s+the\\s+(?:section|header)|§\\s?\\d)',
+  // 2.10, epic TK, step TK5 (a) (origin #147): Russian «выше» is mostly a COMPARISON («чем выше ум, тем …», «у вора она выше», «цена выше
+  // рыночной») — on a field corpus copy the door refused 22 lines in 16 questions, 19 of them comparisons. So «выше» refuses only in a
+  // REFERENCE form: a document noun or a participle before it («формула выше», «в таблице выше», «как указано выше», «см. выше») or a
+  // participle after it («выше указанный»); recon — researches/38_kaif_2.10_scope_recon/owner-talk.md, #147 (22 → 3 refusals, 23 of 23
+  // synthetic cases, 0 new refusals on 4 427 live lines).
+  // The TK5 judge (researches/38_kaif_2.10_scope_recon/judge-tk5.md, hunt 4) found 15 of 27 backward forms passing the first list — past
+  // verbs («как говорилось выше», «как я писал выше»), «смотри выше», «выше в документе», a sentence opening «Выше — …», nouns «ответ · код ·
+  // цифры · расчёт · картинка · ссылка · п. 3», «вариант A»; they are in. A comparison after the word — «по …» or a genitive adjective
+  // («цена выше указанной», «пример выше среднего») — stays legal.
+  refBack: '(?<!\\p{L})(?:(?:(?:таблиц|формул|списк|список|пример|раздел|пункт|абзац|текст|вопрос|схем|рисун|перечн|шапк|документ|строк|вариант|ответ|код|цифр|расч[её]т|картинк|ссылк|блок|замер|правил|разбор|п\\.)\\p{L}*(?:\\s+(?:\\d+|[A-ZА-Я]))?|(?:указан|приведен|приведён|сказан|описан|перечислен|отмечен|показан|изложен|упомянут|написан|разобран|обсужден|обсуждён|предложен|назван|говорил|писал|упоминал|обсуждал|приводил|отмечал|указывал|описывал|перечислял|показывал|разбирал|называл)\\p{L}*|см\\.|смотр\\p{L}*)\\s+выше(?!\\p{L})(?!\\s*,?\\s*(?:чем(?!\\p{L})|по(?!\\p{L})|[\\d~≈<>]|на\\s+\\d|\\p{L}+(?:ого|его|ой|ей|ых|их)(?!\\p{L})))|выше\\s+(?!\\p{L}+(?:ого|его|ой|ей|ых|их)(?!\\p{L}))(?:указан|приведен|приведён|сказан|описан|перечислен|отмечен|показан|изложен|упомянут|написан|разобран|обсужден|обсуждён|предложен|назван)|выше\\s+в\\s+(?:документ|текст|раздел|таблиц|списк|вопрос|ответ|начал)\\p{L}*|(?<=^\\s*|[.!?…]\\s+)выше\\s*[—–:]|(?<=[(—–]\\s*)выше\\s*[),]|вон\\s+т[оеа]\\p{L}*|в\\s+разделе|в\\s+шапке|см\\.\\s(?!(?:[\\p{L}\\d«»"\'-]+\\s+){0,3}?ниже)(?!также)|above(?!\\p{L})(?!\\s*(?:than(?!\\p{L})|[\\d~<>]|by\\s+\\d))|see\\s+(?:§|the\\s+section|section)|in\\s+the\\s+(?:section|header)|§\\s?\\d)',
   originLabels: 'Origin|Источник|Родитель',
   // the answer field label: `**Answer:**` · `**Ответ:**` · `**Ответ владельца:**`
   answerLabels: 'Answer|Ответ(?:\\s+владельца)?',
@@ -54,13 +64,23 @@ export const PARSER = {
   // 2.9, epic CP (origin #109, #121 R3): an EXPLICIT closing word at the START of the status value (after an optional mark and bold) closes
   // the document even when an explanation after it carries a negation («✅ ЗАКРЫТО — ВОПРОС СНЯТ АГЕНТОМ, А НЕ ОТВЕЧЕН ВЛАДЕЛЬЦЕМ»); the
   // project's own closed words — «перенесено», «СНЯТО», WITHDRAWN — were read as a LIVE document and stood in the owner's queue
-  statusClosedWord: '^\\s*(?:[✅⛔➡🟢]\\uFE0F?\\s*)?\\*{0,2}\\s*(?:CLOSED|WITHDRAWN|MOVED|ЗАКРЫТ[ОАЫ]?|СНЯТ[ОАЫ]?|ПЕРЕНЕС[ЕЁ]Н[ОАЫ]?)(?!\\p{L})',
+  // 2.10, epic TK (origin #109 comment 3): a document FOLDED or MERGED into another («↪️ СВЁРНУТО в сводное интервью #123», "📦 MERGED into
+  // interview #5") is closed too — 22 such documents of one field project stood in the owner's queue as live
+  statusClosedWord: '^\\s*\\*{0,2}\\s*(?:[✅⛔➡🟢↪📦]\\uFE0F?\\s*)?\\*{0,2}\\s*(?:CLOSED|WITHDRAWN|MOVED|MERGED|FOLDED|ЗАКРЫТ[ОАЫ]?|СНЯТ[ОАЫ]?|ПЕРЕНЕС[ЕЁ]Н[ОАЫ]?|СВ[ЕЁ]РНУТ[ОАЫ]?)(?!\\p{L})',
   statusClosed: '✅|🟢|STATUS:\\s*DONE|ANSWERS\\s+RECEIVED|ОТВЕЧЕНО',
-  statusWaiting: '🟡|awaiting|ждёт\\s+ответ|ожидает\\s+ответ',
+  statusWaiting: '🟡|⏳|awaiting|ждёт\\s+ответ|ожидает\\s+ответ',
+  // 2.10, epic TK (origin #109 comment 1): a waiting mark at the HEAD of the status value decides "waiting" before any word after it —
+  // «🟡 отвечено: Q1 = D …; внесение не подтверждено» was read closed by the word «отвечено», and the owner's real decision hid 17 days.
+  // 🟠 is NOT a waiting mark: a field project writes «🟠 ответы получены …» — answers in, nothing awaits the owner (five such documents)
+  statusWaitingLead: '^\\s*\\*{0,2}\\s*(?:🟡|⏳)',
+  // a PARTIAL head is not closed even under a closing mark («🟢 частично: …», "✅ partially answered"); a count «18 из 27» with the first
+  // number below the second is partial too (core.mjs)
+  statusPartial: '(?<!\\p{L})частичн\\p{L}*|\\bpartial(?:ly)?\\b',
+  statusCount: '(\\d+)\\s+(?:из|of)\\s+(\\d+)',
   // (the light re-judge of epic CP, F5) on a line that opens with a closing word the document waits only for an UNNEGATED waiting marker
   // («больше не ждёт ответа», "no longer awaiting" close) or a NOT-YET mark («Q2 — ещё не отвечен»); a bare «не отвечен» still closes —
   // a question withdrawn by the agent is written that way.
-  statusWaitingNegation: '(?:(?<!\\p{L})не|\\bnot|\\bno\\s+longer|\\bno)',
+  statusWaitingNegation: '(?:(?<!\\p{L})не|\\bnot|\\bno\\s+longer|\\bno|\\bnothing(?:\\s+is)?)',
   statusPending: '(?<!\\p{L})(?:ещ[её]|пока)\\s+не(?!\\p{L})|\\bnot\\s+yet\\b|\\bno\\b[^.]{0,40}\\byet\\b',
   // negation outranks the tick (bugs/70): «пока НЕ отвечено», "no answers yet", "not answered"
   statusNegation: '(?<!\\p{L})не\\s*отвечен|неотвечен|(?<!\\p{L})пока\\s+не(?!\\p{L})|(?<!\\p{L})ещё\\s+не(?!\\p{L})|\\bno\\b[^.]{0,40}\\byet\\b|\\bnot\\b[^.]{0,40}\\banswer',
@@ -68,6 +88,9 @@ export const PARSER = {
   freeFieldMarker: '<!--\\s*(?:questions-guard:no-scenario|contour:free-field)\\s+\\S',
   // the owner row of the identity table in AGENT_GUIDE.md — default for `contour.ownerName`
   identityOwnerLabels: 'Author\\s*/\\s*owner|Автор\\s*/\\s*владелец',
+  // the neutral words an anonymous deployment writes into that row instead of a name (2.10, decision №157) — and their translated twin,
+  // since a translated deployment localizes the table; such a cell is not a name (HC judge, finding 7)
+  anonymousOwnerWords: 'the\\s+project\\s+owner|владел\\p{L}*\\s+проекта',
   // headings of the questions section, dropped from the prose render (cards are the only form)
   questionsSectionHeadings: 'QUESTIONS|Вопросы',
   // the CREATION line of the document head (`> Created: …` · `> **Создан:** …`) — the archaeology axis
@@ -132,7 +155,7 @@ const EN = {
     copy: 'Copy', retry: 'Retry saving', approve: '<strong>Approve</strong> — send as is',
     reject: '<strong>Reject</strong> — do not send' },
   art: { goesOut: 'Goes out', missing: (file) => 'File <code>' + file + '</code> not found — nothing to approve. This is a defect, not your choice.',
-    bytes: 'bytes' },
+    bytes: 'bytes', source: 'Source (what goes out, byte for byte)' },
   st: { draft: (n) => 'Draft picked up: ' + n + ' field(s) restored from the browser', saving: 'Saving…',
     saved: (w) => 'Saved: ' + w + '. The window will close by itself…', nothing: 'Nothing to save: no answer, no comment',
     noRemarksWritten: 'no remarks',
@@ -163,13 +186,19 @@ const EN = {
       (nWait ? ': questions without an answer ' + nWait : '') + '. The page is open.',
     proofread: (o, p, title) => o + ', ' + p + ' asks for proofreading: "' + title + '". The page is open.',
     mockup: (o, p, title) => o + ', ' + p + ' asks you to look at a mockup: "' + title + '". The page is open.',
+    permission: (o, p) => o + ', this is ' + p + '. Your permission is needed.',
     from: (s) => 'this is ' + s, // OW4 (2.8, #98): «<owner>, this is <session>. …»
     parts: { docs: (n) => 'documents ' + n, questions: (n) => 'questions without an answer ' + n, notices: (n) => 'unread notices ' + n },
   },
   // OW4 (2.8, #98): how the voice says a session's name — known words and numbers; an unknown word stays as written
   spoken: { words: [], // pairs [written, spoken] — a dictionary, not a schema: the pack's array is taken whole
     ones: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'],
-    tens: ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'] },
+    tens: ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'],
+    // 2.10 TK7 (c), origin #165: how the CALL's phrase reaches the engine — empty here: an English engine reads Latin and digits itself;
+    // a pack whose engine does not (Russian) fills `number` · `percent` · `letters` · `translit`, and `speakable()` in review.mjs uses them
+    // (`percent` — a word, or a function of the number as written that returns the agreeing word; TK7z: `fraction(num, den)` — a fraction
+    // as one value, `unknownNumber` — the word for a numeral of no known value, so the phrase is never empty)
+    number: null, percent: null, letters: null, translit: null, fraction: null, unknownNumber: null },
   // the queue without a browser (`--queue --list`) — read by the agent, quoted by the rituals
   list: { waits: (d) => 'waiting ' + d + ' d', shown: (date, ago, t) => 'shown: ' + date + ' — ' + ago + ' d ago (' + t + ')',
     never: 'NEVER SHOWN — the owner does not know this question exists', empty: "The owner's queue is empty — no waiting documents.",
@@ -204,12 +233,66 @@ const EN = {
       + (ex ? ' (' + ex + ' exempt: declared n/a)' : ''),
     archaeologyOld: (date, since) => 'archaeology: not judged — header date '
       + (date ? date : 'none') + ' is before ' + since + ' (the axis judges forward; old documents stay silent)',
+    long: (id, n, budget) => 'WARNING: ' + id + ' is ' + n + ' characters, above the budget of ' + budget + ' — the owner tires of long questions'
+      + ' (origin #142): cut it to what he chooses by, or split the fork; the page may still open.',
+    image: (path, line) => 'WARNING: line ' + line + ' shows the picture «' + path + '», but the page cannot show it (no such image file in the project, or a remote address) — the owner would see only its caption (origin #187)',
     ok: 'check OK — the page may open; nothing was shown and nobody was called (--check never serves).',
     refused: 'check REFUSED (exit 3) — fix the form before any page opens; nothing was shown and nobody was called.',
     partial: (n) => 'WARNING: ' + n + ' block(s) look like questions but are not recognised — the page opens WITHOUT them (run --check to see which).',
     partialHead: (n) => 'not recognised: ' + n + ' question-like block(s) — not on this page',
   },
 };
+
+// 2.10, epic TK step TK7 (c) (origin #165): a whole number as the Russian voice says it — nominative, thousands feminine
+// («две тысячи двадцать шесть»); 0 … 999 999 999 (millions — TK7b, judge TK7 hunt 5), larger numbers digit by digit. The call's phrase is
+// normalised by `speakable()` in review.mjs before ANY engine — the owner's word in the ticket: the engine gets words, never digits.
+const RU_ONES = ['ноль', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять', 'одиннадцать', 'двенадцать',
+  'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
+const RU_TENS = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
+const RU_HUNDREDS = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'];
+function ruNumber(n) {
+  if (!Number.isFinite(n) || n < 0) return String(n);
+  if (n === 0) return RU_ONES[0];
+  if (n > 999999999) return String(n).split('').map((d) => RU_ONES[Number(d)]).join(' ');
+  const upTo999 = (x, fem) => {
+    const h = Math.floor(x / 100), r = x % 100, out = [];
+    if (h) out.push(RU_HUNDREDS[h]);
+    if (r >= 20) { out.push(RU_TENS[Math.floor(r / 10)]); if (r % 10) out.push(fem && r % 10 < 3 ? ['', 'одна', 'две'][r % 10] : RU_ONES[r % 10]); }
+    else if (r) out.push(fem && r < 3 ? ['', 'одна', 'две'][r] : RU_ONES[r]);
+    return out;
+  };
+  const mil = Math.floor(n / 1000000), th = Math.floor(n / 1000) % 1000, rest = n % 1000, out = [];
+  if (mil) out.push(...upTo999(mil, false), ruForm(mil, ['миллион', 'миллиона', 'миллионов']));
+  if (th) out.push(...upTo999(th, true), ruForm(th, ['тысяча', 'тысячи', 'тысяч']));
+  out.push(...upTo999(rest, false));
+  return out.join(' ');
+}
+// the Russian agreement of a counted word: [one, two–four, five and more] (11–14 take the last)
+function ruForm(n, [one, few, many]) {
+  const l2 = n % 100, l1 = n % 10;
+  return l2 >= 11 && l2 <= 19 ? many : l1 === 1 ? one : l1 >= 2 && l1 <= 4 ? few : many;
+}
+// TK7b (judge TK7, hunt 5 — «один процентов»): the percent word agrees with the number as written; a fraction («2,5») takes «процента»
+function ruPercent(written) {
+  if (!written) return 'процентов';
+  return /[.,]/u.test(written) ? 'процента' : ruForm(Number(written), ['процент', 'процента', 'процентов']);
+}
+// TK7z (judge TK7e · PT1 · TK7g, hunt 3 — «½» said «один два»): a fraction as the Russian voice says it — the numerator feminine, the
+// denominator an ordinal: a numerator ending in one (not eleven) takes the nominative singular («одна вторая», «двадцать одна сотая»),
+// any other the genitive plural («три четвёртых», «ноль третьих»); a denominator past the table is said «три дробь шестнадцать» — the
+// spoken form of a written fraction. [NOT-TESTED]
+const RU_ORDINAL = { 2: ['вторая', 'вторых'], 3: ['третья', 'третьих'], 4: ['четвёртая', 'четвёртых'], 5: ['пятая', 'пятых'],
+  6: ['шестая', 'шестых'], 7: ['седьмая', 'седьмых'], 8: ['восьмая', 'восьмых'], 9: ['девятая', 'девятых'], 10: ['десятая', 'десятых'],
+  100: ['сотая', 'сотых'] };
+// Session 96 (judge of epic PT, hunt 3 — «1½» said «один одна вторая»): a whole part is said before the fraction, feminine, with «целая» /
+// «целых» agreeing with it («одна целая одна вторая», «две целых одна третья»).
+const ruFeminine = (n) => ruNumber(n).replace(/(^|\s)один$/u, '$1одна').replace(/(^|\s)два$/u, '$1две');
+function ruFraction(num, den, whole) {
+  const head = Number.isFinite(whole) ? ruFeminine(whole) + ' ' + ruForm(whole, ['целая', 'целых', 'целых']) + ' ' : '';
+  const ord = RU_ORDINAL[den];
+  if (!ord) return head + ruFeminine(num) + ' дробь ' + ruNumber(den);
+  return head + ruFeminine(num) + ' ' + (num % 10 === 1 && num % 100 !== 11 ? ord[0] : ord[1]);
+}
 
 const RU = {
   lang: 'ru',
@@ -246,7 +329,7 @@ const RU = {
     copy: 'Скопировать', retry: 'Повторить запись', approve: '<strong>Одобряю</strong> — отправить как есть',
     reject: '<strong>Отклоняю</strong> — не отправлять' },
   art: { goesOut: 'Уйдёт наружу', missing: (file) => 'Файл <code>' + file + '</code> не найден — одобрять нечего. Это дефект, а не ваш выбор.',
-    bytes: 'байт' },
+    bytes: 'байт', source: 'Исходник (что уйдёт, байт в байт)' },
   st: { draft: (n) => 'Подхвачен черновик: ' + n + ' полей(я) восстановлено из браузера', saving: 'Записываю…',
     saved: (w) => 'Записано: ' + w + '. Окно закроется само…', nothing: 'Нечего записывать: ни ответа, ни комментария',
     noRemarksWritten: 'замечаний нет',
@@ -272,10 +355,12 @@ const RU = {
   call: {
     notice: (o, p, title) => o + ', сообщение ' + p + ': «' + title + '» — ответа не ждёт, только прочитать. Страница открыта.',
     batch: (o, p, parts) => o + ', накопилось в ' + p + ': ' + parts.join(', ') + '. Страница открыта.',
-    interview: (o, p, kind, title, nWait) => o + ', ' + kind + ' ' + p + ' «' + title + '» ждёт вычитки' +
+    // 2.10 TK7 (c), origin #165 — the owner did not understand «вычитки» in a call: plain words, the customer's language
+    interview: (o, p, kind, title, nWait) => o + ', ' + kind + ' ' + p + ' «' + title + '» ждёт ваших ответов' +
       (nWait ? ': вопросов без ответа ' + nWait : '') + '. Страница открыта.',
-    proofread: (o, p, title) => o + ', ' + p + ' просит вычитку: «' + title + '». Страница открыта.',
+    proofread: (o, p, title) => o + ', ' + p + ' просит прочитать и оставить замечания: «' + title + '». Страница открыта.',
     mockup: (o, p, title) => o + ', ' + p + ' просит отсмотреть макет: «' + title + '». Страница открыта.',
+    permission: (o, p) => o + ', это ' + p + '. Нужно ваше разрешение.',
     from: (s) => 'это ' + s, // OW4 (2.8, #98): «<владелец>, это <сессия>. …»
     parts: { docs: (n) => 'документов ' + n, questions: (n) => 'вопросов без ответа ' + n, notices: (n) => 'сообщений непрочитанных ' + n },
   },
@@ -285,9 +370,21 @@ const RU = {
     ['fix', 'фикс'], ['hotfix', 'хотфикс'], ['ops', 'опс'], ['lead', 'лид'], ['manager', 'менеджер'], ['design', 'дизайн'], ['designer', 'дизайнер'],
     ['ui', 'ю ай'], ['api', 'эй пи ай'], ['backend', 'бэкенд'], ['frontend', 'фронтенд'], ['bug', 'баг'], ['release', 'релиз'], ['team', 'тим'],
     ['agent', 'агент'], ['writer', 'райтер'], ['analyst', 'аналитик']],
-    ones: ['ноль', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять', 'десять', 'одиннадцать', 'двенадцать', 'тринадцать',
-      'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'],
-    tens: ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'] },
+    ones: RU_ONES, tens: RU_TENS,
+    // 2.10 TK7 (c), origin #165 — the owner's rule, verbatim in the ticket: «в голосовой движок всё должно передаваться словами на русском
+    // языке - английские транслитирайией, цифры словами, единицы изменения словами». A number — words; a capitalised Latin abbreviation
+    // (up to five letters) — letter by letter; any other Latin word — transliterated (digraphs first, then letters).
+    number: ruNumber,
+    percent: ruPercent,
+    fraction: ruFraction,      // TK7z: «¾» — «три четвёртых», not two numbers
+    unknownNumber: 'число',    // TK7z: a numeral of no known value («𐄇») is said as this word — never an empty phrase
+    letters: { A: 'эй', B: 'би', C: 'си', D: 'ди', E: 'и', F: 'эф', G: 'джи', H: 'эйч', I: 'ай', J: 'джей', K: 'кей', L: 'эл', M: 'эм',
+      N: 'эн', O: 'оу', P: 'пи', Q: 'кью', R: 'ар', S: 'эс', T: 'ти', U: 'ю', V: 'ви', W: 'дабл-ю', X: 'экс', Y: 'уай', Z: 'зед' },
+    translit: [['shch', 'щ'], ['sch', 'ш'], ['sh', 'ш'], ['ch', 'ч'], ['zh', 'ж'], ['kh', 'х'], ['ts', 'ц'], ['th', 'т'], ['ph', 'ф'],
+      ['ck', 'к'], ['qu', 'кв'], ['ya', 'я'], ['yu', 'ю'], ['yo', 'ё'], ['ee', 'и'], ['oo', 'у'], ['ce', 'се'], ['ci', 'си'], ['cy', 'си'],
+      ['a', 'а'], ['b', 'б'], ['c', 'к'], ['d', 'д'], ['e', 'е'], ['f', 'ф'], ['g', 'г'], ['h', 'х'], ['i', 'и'], ['j', 'дж'], ['k', 'к'],
+      ['l', 'л'], ['m', 'м'], ['n', 'н'], ['o', 'о'], ['p', 'п'], ['q', 'к'], ['r', 'р'], ['s', 'с'], ['t', 'т'], ['u', 'у'], ['v', 'в'],
+      ['w', 'в'], ['x', 'кс'], ['y', 'и'], ['z', 'з']] },
   list: { waits: (d) => 'ждёт ' + d + ' дн.', shown: (date, ago, t) => 'показан: ' + date + ' — ' + ago + ' дн. назад (' + t + ')',
     never: 'НИ РАЗУ НЕ ПОКАЗАН — владелец не знает, что этот вопрос существует', empty: 'Очередь владельца пуста — ждущих документов нет.',
     gate: (n) => 'ГЕЙТ (I42): ни разу не показанных — ' + n + '. Напечатать очередь ≠ донести вопрос; показ — действие агента.',
@@ -317,6 +414,9 @@ const RU = {
       + (ex ? ' (вне оси: ' + ex + ' — объявленное n/a)' : ''),
     archaeologyOld: (date, since) => 'археология: не судится — дата шапки '
       + (date ? date : 'отсутствует') + ' раньше ' + since + ' (ось действует вперёд; старые документы молчат)',
+    long: (id, n, budget) => 'ВНИМАНИЕ: в ' + id + ' ' + n + ' знаков — больше бюджета ' + budget + '; длинные вопросы владельца утомляют'
+      + ' (origin #142): сожми до того, по чему он выбирает, или раздели развилку; страница всё равно откроется.',
+    image: (path, line) => 'ВНИМАНИЕ: строка ' + line + ' показывает картинку «' + path + '», но страница её не покажет (файла картинки в проекте нет, или это адрес в сети) — владелец увидит только подпись (origin #187)',
     ok: 'проверка OK — страницу можно открывать; ничего не показано, никто не позван (--check не поднимает страницу).',
     refused: 'проверка ОТКАЗАЛА (код 3) — поправь форму до открытия страницы; ничего не показано, никто не позван.',
     partial: (n) => 'ВНИМАНИЕ: ' + n + ' блок(ов) похожи на вопрос, но не узнаны — страница открывается БЕЗ них (--check покажет, какие).',

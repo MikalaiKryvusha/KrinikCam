@@ -41,7 +41,9 @@ function projectRoot(cwd) {
   for (let d = resolve(cwd); ;) {
     if (existsSync(join(d, DEPLOYMENT))) return d;
     const up = dirname(d);
-    if (up === d) return cwd;
+    // origin #194 (2.10): no ancestor holds the deployment marker — a SIBLING working folder of the session (Claude Code: additional
+    // working directories) is not the project; the agent system names the project itself (CLAUDE_PROJECT_DIR), then the event's cwd
+    if (up === d) return process.env.CLAUDE_PROJECT_DIR || cwd;
     d = up;
   }
 }
@@ -49,10 +51,11 @@ function projectRoot(cwd) {
 try {
   let cwd = process.cwd();
   let sessionId = 'unknown-session';
+  let input = {};
   try {
     // A leading U+FEFF is dropped before the parse (Windows PowerShell 5.1 puts it in front of any
     // string piped into a native command; RFC 8259 §8.1 lets a parser ignore it) — origin bug 119.
-    const input = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
+    input = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
     if (input.cwd) cwd = String(input.cwd);
     if (input.session_id) sessionId = String(input.session_id);
   } catch { /* unreadable stdin — defaults keep the guard functional */ }
@@ -68,6 +71,11 @@ try {
   if (!existsSync(statusPath)) process.exit(0);   // no STATUS.md — nothing to guard
   const statusAgeH = (Date.now() - statSync(statusPath).mtimeMs) / 3600000;
   if (statusAgeH <= STALE_HOURS) process.exit(0); // STATUS is fresh — silence is the normal state
+  const kimi = process.argv.includes('--kimi') || process.argv.includes('kimi');
+  if (!kimi && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+    const { skipCodexStopGuard } = await import('./codex-window-state.mjs');
+    if (await skipCodexStopGuard(root, input)) process.exit(0);
+  }
 
   // Did this session actually do work? Dirty worktree or a commit within the window.
   // Any git failure (not a repo, git missing) → silent: never redden what we cannot observe.
@@ -83,11 +91,10 @@ try {
   if (!observed) process.exit(0);
 
   writeFileSync(cooldownPath, new Date().toISOString());
-  process.stdout.write(JSON.stringify({
-    decision: 'block',
-    reason: `KAIF STATUS guard (fires once per session): ${observed}, but ${STATUS_FILE} was last ` +
-      `touched ~${Math.round(statusAgeH)} h ago. Update ${statusPath} with the current state — or state explicitly ` +
-      `in the chat why nothing in it changed — then finish.`,
-  }));
+  const reason = `KAIF STATUS guard (fires once per session): ${observed}, but ${STATUS_FILE} was last ` +
+    `touched ~${Math.round(statusAgeH)} h ago. Update ${statusPath} with the current state — or state explicitly ` +
+    `in the chat why nothing in it changed. Then follow the active task's completion conditions.`;
+  if (kimi) { console.error(reason); process.exit(2); }
+  process.stdout.write(JSON.stringify({ decision: 'block', reason }));
 } catch { /* a hook must never take the session down with it */ }
 process.exit(0);

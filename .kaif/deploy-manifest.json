@@ -22,11 +22,115 @@
     "interviews/README.md",
     "homeworks/README.md",
     "reports/README.md",
+    ".kaif/skills-canonical/autoloop/SKILL.md",
+    ".kaif/skills-canonical/autoloop/references/watchdog.md",
+    ".kaif/skills-canonical/bug-research/SKILL.md",
+    ".kaif/skills-canonical/check-backlog/SKILL.md",
+    ".kaif/skills-canonical/code-revision/SKILL.md",
+    ".kaif/skills-canonical/code-revision/references/audit-report-template.md",
+    ".kaif/skills-canonical/dayloop/SKILL.md",
+    ".kaif/skills-canonical/derive-styleguide/SKILL.md",
+    ".kaif/skills-canonical/end-chat-force/SKILL.md",
+    ".kaif/skills-canonical/end-chat-soft/SKILL.md",
+    ".kaif/skills-canonical/experience/SKILL.md",
+    ".kaif/skills-canonical/fable-domain/SKILL.md",
+    ".kaif/skills-canonical/fable-judge/SKILL.md",
+    ".kaif/skills-canonical/fable-loop/SKILL.md",
+    ".kaif/skills-canonical/fable-method/SKILL.md",
+    ".kaif/skills-canonical/fable-method/references/examples.md",
+    ".kaif/skills-canonical/fable-method/references/failure-modes.md",
+    ".kaif/skills-canonical/fable-method/references/flowcharts.md",
+    ".kaif/skills-canonical/fix-vision/SKILL.md",
+    ".kaif/skills-canonical/guarded-loop/SKILL.md",
+    ".kaif/skills-canonical/help-kaif/SKILL.md",
+    ".kaif/skills-canonical/interview/SKILL.md",
+    ".kaif/skills-canonical/kaif-fork/SKILL.md",
+    ".kaif/skills-canonical/kaif-go/SKILL.md",
+    ".kaif/skills-canonical/kaif-remove/SKILL.md",
+    ".kaif/skills-canonical/kaif-switch-origin/SKILL.md",
+    ".kaif/skills-canonical/kaif-update/SKILL.md",
+    ".kaif/skills-canonical/kaif-version/SKILL.md",
+    ".kaif/skills-canonical/nightloop/SKILL.md",
+    ".kaif/skills-canonical/owner-reviews/SKILL.md",
+    ".kaif/skills-canonical/owner-voice/SKILL.md",
+    ".kaif/skills-canonical/pause/SKILL.md",
+    ".kaif/skills-canonical/plan-epic/SKILL.md",
+    ".kaif/skills-canonical/plan-task/SKILL.md",
+    ".kaif/skills-canonical/propose-idea/SKILL.md",
+    ".kaif/skills-canonical/refresh-context/SKILL.md",
+    ".kaif/skills-canonical/release/SKILL.md",
+    ".kaif/skills-canonical/report-bug/SKILL.md",
+    ".kaif/skills-canonical/resume/SKILL.md",
+    ".kaif/skills-canonical/revision/SKILL.md",
+    ".kaif/skills-canonical/russian-writing/SKILL.md",
+    ".kaif/skills-canonical/russian-writing/references/russian-rules.md",
+    ".kaif/skills-canonical/russian-writing/references/russian-writing-guide.md",
+    ".kaif/skills-canonical/sleep-project-consolidation/SKILL.md",
+    ".kaif/skills-canonical/strict-code-review/SKILL.md",
+    ".kaif/skills-canonical/team-deployment/SKILL.md",
+    ".kaif/skills-canonical/team-deployment/references/team-adopt.md",
+    ".kaif/skills-canonical/team-deployment/references/team-ci-template.md",
+    ".kaif/skills-canonical/team-deployment/references/team-constitution-template.md",
+    ".kaif/skills-canonical/team-deployment/references/team-roles-library.md",
+    ".kaif/skills-canonical/team-deployment/references/team-status-board-template.md",
+    ".kaif/skills-canonical/what-next/SKILL.md",
+    ".kaif/spheres/business.md",
+    ".kaif/spheres/design.md",
+    ".kaif/spheres/programming.md",
+    ".kaif/spheres/science.md",
+    ".kaif/spheres/_index.md",
+    ".kaif/spheres/_template.md",
+    ".kaif/tools/contour/core.mjs",
+    ".kaif/tools/contour/review.mjs",
+    ".kaif/tools/contour/texts.mjs",
+    ".kaif/tools/contour/voice-soft.mjs",
+    ".kaif/tools/kaif-attribution-lint.mjs",
+    ".kaif/tools/kaif-canon-lint.mjs",
+    ".kaif/tools/kaif-experience-lint.mjs",
+    ".kaif/tools/kaif-guard-lint.mjs",
+    ".kaif/tools/kaif-provenance.mjs",
+    ".kaif/tools/kaif-ranking-lint.mjs",
+    ".kaif/tools/kaif-requirements-lint.mjs",
+    ".kaif/tools/kaif-scenario-lint.mjs",
+    ".kaif/tools/kaif-testrun-lint.mjs",
+    ".kaif/tools/kaif-voice-lint.mjs",
+    ".kaif/hooks/clock-now.mjs",
+    ".kaif/hooks/codex-context.mjs",
+    ".kaif/hooks/codex-window-state.mjs",
+    ".kaif/hooks/context-window.mjs",
+    ".kaif/hooks/kimi-config-fragment.toml",
+    ".kaif/hooks/kimi-hook.mjs",
+    ".kaif/hooks/kimi-permission-call.mjs",
+    ".kaif/hooks/kimi-stop.mjs",
+    ".kaif/hooks/knowledge-moment.mjs",
+    ".kaif/hooks/prompt-refresh-timer.mjs",
+    ".kaif/hooks/prompt-resume-word.mjs",
+    ".kaif/hooks/README.md",
+    ".kaif/hooks/sample-antigravity-hooks.json",
+    ".kaif/hooks/sample-codex-hooks.json",
+    ".kaif/hooks/sample-copilot-hooks.json",
+    ".kaif/hooks/sample-cursor-hooks.json",
+    ".kaif/hooks/session-start-refresh.mjs",
+    ".kaif/hooks/settings-fragment.json",
+    ".kaif/hooks/stop-farewell-capture.mjs",
+    ".kaif/hooks/stop-status-guard.mjs",
+    ".kaif/hooks/subagent-preamble.mjs",
+    ".kaif/hooks/test-after-code.mjs",
+    ".kaif/hooks/work-area-knowledge.mjs",
+    ".kaif/_owner-voice-template.md",
+    ".kaif/_testcases-template.md",
+    ".kaif/_testrun-report-template.md",
+    ".kaif/_house-rules-template.md",
+    ".kaif/_subagent-brief-template.md",
+    ".kaif/_explain-page-template.html",
+    ".kaif/INTERACTIVE_CONTOUR_SPEC.md"
+  ],
+  "agents": [
+    "AGENTS.md",
     ".claude/skills/autoloop/SKILL.md",
     ".claude/skills/bug-research/SKILL.md",
     ".claude/skills/check-backlog/SKILL.md",
     ".claude/skills/code-revision/SKILL.md",
-    ".claude/skills/code-revision/references/audit-report-template.md",
     ".claude/skills/dayloop/SKILL.md",
     ".claude/skills/derive-styleguide/SKILL.md",
     ".claude/skills/end-chat-force/SKILL.md",
@@ -36,9 +140,6 @@
     ".claude/skills/fable-judge/SKILL.md",
     ".claude/skills/fable-loop/SKILL.md",
     ".claude/skills/fable-method/SKILL.md",
-    ".claude/skills/fable-method/references/examples.md",
-    ".claude/skills/fable-method/references/failure-modes.md",
-    ".claude/skills/fable-method/references/flowcharts.md",
     ".claude/skills/fix-vision/SKILL.md",
     ".claude/skills/guarded-loop/SKILL.md",
     ".claude/skills/help-kaif/SKILL.md",
@@ -61,51 +162,11 @@
     ".claude/skills/report-bug/SKILL.md",
     ".claude/skills/resume/SKILL.md",
     ".claude/skills/revision/SKILL.md",
+    ".claude/skills/russian-writing/SKILL.md",
+    ".claude/skills/sleep-project-consolidation/SKILL.md",
+    ".claude/skills/strict-code-review/SKILL.md",
     ".claude/skills/team-deployment/SKILL.md",
-    ".claude/skills/team-deployment/references/team-adopt.md",
-    ".claude/skills/team-deployment/references/team-ci-template.md",
-    ".claude/skills/team-deployment/references/team-constitution-template.md",
-    ".claude/skills/team-deployment/references/team-roles-library.md",
-    ".claude/skills/team-deployment/references/team-status-board-template.md",
     ".claude/skills/what-next/SKILL.md",
-    ".kaif/spheres/business.md",
-    ".kaif/spheres/design.md",
-    ".kaif/spheres/programming.md",
-    ".kaif/spheres/science.md",
-    ".kaif/spheres/_index.md",
-    ".kaif/spheres/_template.md",
-    ".kaif/tools/contour/core.mjs",
-    ".kaif/tools/contour/review.mjs",
-    ".kaif/tools/contour/texts.mjs",
-    ".kaif/tools/kaif-attribution-lint.mjs",
-    ".kaif/tools/kaif-canon-lint.mjs",
-    ".kaif/tools/kaif-experience-lint.mjs",
-    ".kaif/tools/kaif-guard-lint.mjs",
-    ".kaif/tools/kaif-provenance.mjs",
-    ".kaif/tools/kaif-ranking-lint.mjs",
-    ".kaif/tools/kaif-requirements-lint.mjs",
-    ".kaif/tools/kaif-scenario-lint.mjs",
-    ".kaif/tools/kaif-testrun-lint.mjs",
-    ".kaif/tools/kaif-voice-lint.mjs",
-    ".kaif/hooks/prompt-refresh-timer.mjs",
-    ".kaif/hooks/prompt-resume-word.mjs",
-    ".kaif/hooks/README.md",
-    ".kaif/hooks/sample-antigravity-hooks.json",
-    ".kaif/hooks/sample-codex-hooks.json",
-    ".kaif/hooks/sample-copilot-hooks.json",
-    ".kaif/hooks/sample-cursor-hooks.json",
-    ".kaif/hooks/session-start-refresh.mjs",
-    ".kaif/hooks/settings-fragment.json",
-    ".kaif/hooks/stop-status-guard.mjs",
-    ".kaif/_owner-voice-template.md",
-    ".kaif/_testcases-template.md",
-    ".kaif/_testrun-report-template.md",
-    ".kaif/_house-rules-template.md",
-    ".kaif/_explain-page-template.html",
-    ".kaif/INTERACTIVE_CONTOUR_SPEC.md"
-  ],
-  "agents": [
-    "AGENTS.md",
     ".agents/skills/autoloop/SKILL.md",
     ".agents/skills/bug-research/SKILL.md",
     ".agents/skills/check-backlog/SKILL.md",
@@ -141,6 +202,9 @@
     ".agents/skills/report-bug/SKILL.md",
     ".agents/skills/resume/SKILL.md",
     ".agents/skills/revision/SKILL.md",
+    ".agents/skills/russian-writing/SKILL.md",
+    ".agents/skills/sleep-project-consolidation/SKILL.md",
+    ".agents/skills/strict-code-review/SKILL.md",
     ".agents/skills/team-deployment/SKILL.md",
     ".agents/skills/what-next/SKILL.md",
     ".grok/skills/autoloop/SKILL.md",
@@ -178,6 +242,9 @@
     ".grok/skills/report-bug/SKILL.md",
     ".grok/skills/resume/SKILL.md",
     ".grok/skills/revision/SKILL.md",
+    ".grok/skills/russian-writing/SKILL.md",
+    ".grok/skills/sleep-project-consolidation/SKILL.md",
+    ".grok/skills/strict-code-review/SKILL.md",
     ".grok/skills/team-deployment/SKILL.md",
     ".grok/skills/what-next/SKILL.md",
     ".cline/skills/autoloop/SKILL.md",
@@ -215,6 +282,9 @@
     ".cline/skills/report-bug/SKILL.md",
     ".cline/skills/resume/SKILL.md",
     ".cline/skills/revision/SKILL.md",
+    ".cline/skills/russian-writing/SKILL.md",
+    ".cline/skills/sleep-project-consolidation/SKILL.md",
+    ".cline/skills/strict-code-review/SKILL.md",
     ".cline/skills/team-deployment/SKILL.md",
     ".cline/skills/what-next/SKILL.md",
     ".roo/commands/autoloop.md",
@@ -252,6 +322,9 @@
     ".roo/commands/report-bug.md",
     ".roo/commands/resume.md",
     ".roo/commands/revision.md",
+    ".roo/commands/russian-writing.md",
+    ".roo/commands/sleep-project-consolidation.md",
+    ".roo/commands/strict-code-review.md",
     ".roo/commands/team-deployment.md",
     ".roo/commands/what-next.md",
     ".roo/rules/kaif.md",
@@ -259,20 +332,20 @@
     "CLAUDE.md"
   ],
   "shas": {
-    "AGENT_GUIDE.md": "ab47812c06c618de6ccb936a2584e6f5676d932ece70a0f94f81f0a4089bd7bd",
-    "PHILOSOPHY.md": "1c65a29da77122fc51940add7bb9eca6d2ac6ec34d606315927da3176ba96efb",
-    "BUG_FIXING_FRAMEWORK.md": "0ec52f9725ca85a277f999ba429eb16dbcaec655a1cdd10d418052c46cffbb47",
-    "TESTING_FRAMEWORK.md": "50f7c98cd4b9c1bf532ba3f8220672b0a0b9954c3a6f5d57562bd845595954a0",
+    "AGENT_GUIDE.md": "ceab04138f29d4d2fdf92bc8cb99c77b1ab1481d9dc33f568b7f06573518591a",
+    "PHILOSOPHY.md": "7ef262f4c5b108b110c0e4fb8f1c8b3469dc8d33b7bfbbbe46e860dd6761e6c5",
+    "BUG_FIXING_FRAMEWORK.md": "ffec68323e455cc7e6ef48a46fee547b0a7f09ad81bef87dc9898620aeaa047b",
+    "TESTING_FRAMEWORK.md": "f6abc06def79269ff54c23a0ee31b25a21e8ccb3a7047a602e6f62cd80c27e1c",
     "REQUIREMENTS_FRAMEWORK.md": "d504c819657dbda045fe5c58f7398dfd2f831d4a3725c9e4a21326b4f713ee0a",
-    "STATUS.md": "6a501d144a9e1e8ec04f7e76f41e7e68e0ee2e256149048ecae01bb263f809d7",
+    "STATUS.md": "e6b2b05db3b00ea2225494e223560ab9dcdc1f0e785f4b5aad2c7ac5bbf06124",
     "PROJECT_HISTORY.md": "c0b7f96852f57879fe2ab8eb47d71e016b5f165f2287596ebbf4784a2cdbdd36",
-    "EXPERIENCE.md": "6095d587a4153e83133cf09f69e0564a5f35285534acf4d647eb03a576a5f1cb",
+    "EXPERIENCE.md": "a893e518cdca0721acfe4167c806d23a174a3cb346515f3825e0405ba340cfd1",
     "GOAL.md": "4644a55aaeb7ee2236f49b1a3086bc6f0232edd983874c02c46c4e894824fbdd",
     "MASTER_PLAN.md": "24ac97572227fc9a47f2c208c7400a387f3380ef40c0f07ac4617fa39445136f",
-    "PROJECT_STRUCTURE_EXTERNAL_MAP.md": "a9b7be8343374a10229caa76025a6b98e36b173d6f70c034fa48cd566db3b53f",
-    "PROJECT_ARCHITECTURE_INTERNAL_MAP.md": "5a79f633fe12a0fe19eeb149ed8880de87e8595430680a9b74373ec6aed1ccf3",
-    "KAIF_FRAMEWORK.md": "b4219521d041070989b1cee9091b3ae997a20ba49ad256d33b1b6741878d7c14",
-    ".kaif/KAIF_REFERENCE.md": "068736de87c85b593d9e991d8a870d8fb8f4edb0189e33bde23bf0859f0c1559",
+    "PROJECT_STRUCTURE_EXTERNAL_MAP.md": "06984e508ae512941e24b5b807f7db29aedbda620260714859fbacd5fd6121e5",
+    "PROJECT_ARCHITECTURE_INTERNAL_MAP.md": "db6d391c655b8e201b03273209acf0032dae56b9ca7be7be06e494fdd8d72b72",
+    "KAIF_FRAMEWORK.md": "a76d393694a78cd7300abd396337aec993300ed4c36ec2650cd1d391dabc1fc5",
+    ".kaif/KAIF_REFERENCE.md": "a8221f0c4573ee8488c3505d6485eda7b66cc892b96a2f1576a36cafd9a360d1",
     "plans/README.md": "765f71ba48b84b440f761b838ef2042a3f4bb304067923d74fb6799612837e0b",
     "ideas/README.md": "f72d8b1d39da95e4204700b4471c97de9b31adf40b211a91dac31c69c579f535",
     "bugs/README.md": "85d45263e137e1dbf56e8c274d79094f064c40ace61f5336f7039e97a6b10e24",
@@ -280,61 +353,68 @@
     "interviews/README.md": "606461d8e968fe827c75408d0a2b32a328f562adad826f0537657bcdf465fc44",
     "homeworks/README.md": "e629f14e4bde0af00787819ed7e06a045855942e8be329a51f919c5e3d7457e3",
     "reports/README.md": "bffca1825e907e457858ab601a8b086639c6133fd23259278d53648434a97b90",
-    ".claude/skills/autoloop/SKILL.md": "83be9a859875b6cc926291062a934f481119feb2052c862fa3a283e7cc3ed442",
-    ".claude/skills/bug-research/SKILL.md": "fee36462ee4c22cfc9e52ed93303dc8eabae84b72cf1723be016b8a75413a1f8",
-    ".claude/skills/check-backlog/SKILL.md": "2f3cec3d460837b293ac8423b1f1b20ffaa30cec26e325b6e8933446d9817fc8",
-    ".claude/skills/code-revision/SKILL.md": "2e61d9a70f35c83273c221804d27d4078e5eb80dd274eec82aab03b846c212ea",
-    ".claude/skills/code-revision/references/audit-report-template.md": "4007d106cf442a6495b4bddc7504209d969d45d5780517f0f6eaa649a4838a43",
-    ".claude/skills/dayloop/SKILL.md": "ec660020bb7d68e072375fb2007c582ca5c524734a88f9612d9c8f7346cc404c",
-    ".claude/skills/derive-styleguide/SKILL.md": "5b3d415536346fa4d442416d7b4b7abf37280690892b9d6d6ea2d7a3ac1c408e",
-    ".claude/skills/end-chat-force/SKILL.md": "02ee848e94262447fb13931319e3c4c33829904d5b4161c3743212e206e5ca1b",
-    ".claude/skills/end-chat-soft/SKILL.md": "4936b4149eccdb81d27b92853261c77e88b9a77cd1c6d16ea00b21f73985a46d",
-    ".claude/skills/experience/SKILL.md": "bd4c6a18623cdc226f3d0298e95c07f438b852c592e83f7f2209d886c57f8193",
-    ".claude/skills/fable-domain/SKILL.md": "9dec91f1b41721f464e935a527d7e1aa5de6d978cb206c2e8b8a23d81ae0cfbf",
-    ".claude/skills/fable-judge/SKILL.md": "218f9befa740128352a9ce0b77e800b72ffd87cd30462a2b8f1633d0e7786207",
-    ".claude/skills/fable-loop/SKILL.md": "7f023a9463120b34e9b391d16e61f13c19b0477536021c0671704ddcf1d571d9",
-    ".claude/skills/fable-method/SKILL.md": "c244458b31caa432c09a3785a631a02f4213e2cbaee7996b014925e7f8f26a43",
-    ".claude/skills/fable-method/references/examples.md": "e2972066cbfe5c61446c7c650b5ea05d916a6e464bb9ccb06f7e17b94b76f5a0",
-    ".claude/skills/fable-method/references/failure-modes.md": "bb2ea8a6ed15328d7f0271c9f4e6898d7316763703cbf545528f1a1807dab07b",
-    ".claude/skills/fable-method/references/flowcharts.md": "46adcaabf4e56df8535d0cf36b0456cab352e7b94fa5bda9e71ac1d6b8592952",
-    ".claude/skills/fix-vision/SKILL.md": "72b75a7c077145d52f85753d79a91f3bc9a83f482e87a1c0d5f83c9376f8413b",
-    ".claude/skills/guarded-loop/SKILL.md": "55510986ec164bf9a13a64ddb49651bf78b00e2f2dd0da78dbff6777e89df597",
-    ".claude/skills/help-kaif/SKILL.md": "fddd9dd5efc69a4c95229636475273c845d6c33c68cd65d1f972b8fcaa10c9cb",
-    ".claude/skills/interview/SKILL.md": "c48f25b58b53f3c32796b306f5c71e5527b1db23fa2844ad6cd125c46fbe33dd",
-    ".claude/skills/kaif-fork/SKILL.md": "4941992f03d3bc1e51d95e45c3a5276291630464ae5b6ba1659c9ac3efb69e04",
-    ".claude/skills/kaif-go/SKILL.md": "290b4659b9e5a43e89c5a2a3c2c15c36563192ed66932067df02742c9a18b3c1",
-    ".claude/skills/kaif-remove/SKILL.md": "6072f5ba30918fdd5e5578a613c3633daa3bb98c6f6f16bc5ab0c58f042a8b70",
-    ".claude/skills/kaif-switch-origin/SKILL.md": "83582e37ac4915eafaed1c3dabbb89c7f8a5f209f62ea0785e4a116fc4d53f72",
-    ".claude/skills/kaif-update/SKILL.md": "828ce121d21084e8fcb0f6feeb2bb834fb43b34a7326971478fd3d5819352e72",
-    ".claude/skills/kaif-version/SKILL.md": "3d66f2b39c36ce105390dc1e104574a13d45a7d1de7b4f1beeb4a7c2d571fdd5",
-    ".claude/skills/nightloop/SKILL.md": "aaac0eb29c6e84b34a71e8c0a26ec3b2549a998bf04909a04f533f321306f4e4",
-    ".claude/skills/owner-reviews/SKILL.md": "fa1830fcf261543d714380318b054971b224c96364b94837d666f9067c439d76",
-    ".claude/skills/owner-voice/SKILL.md": "0a1dd838f53e78558876bca07774a5b9685549383ae21aacdc6093f7755942d1",
-    ".claude/skills/pause/SKILL.md": "f796c0332043cfdc8268bc5ce01f3e79bad6b0e314d1eb97d74d84a5e12019c3",
-    ".claude/skills/plan-epic/SKILL.md": "de558f44647c2a5f3ddc955e1d8164c19698596982f56dd55a64319907182ad4",
-    ".claude/skills/plan-task/SKILL.md": "fe62c093467b5c034c9a5cc78f938141977e579232c590b1ac977c3126dbd127",
-    ".claude/skills/propose-idea/SKILL.md": "e7b4061eb9f0e0c8e35095c59ac59689afc7a3c597cfa4c8007a709381e4e49b",
-    ".claude/skills/refresh-context/SKILL.md": "edf40fbfee25846f8143ba56caf7068a59c88af1e6c472c177bb4ab3020c6e2b",
-    ".claude/skills/release/SKILL.md": "98a3c47e41a7d2ba9b2ed8fccf88e9032d8c7462dad6145665eb71da2bca684e",
-    ".claude/skills/report-bug/SKILL.md": "e4ca365f6cfb515eb5d8a4a8a7908e211e22166dd52e57022a0cabb785da4689",
-    ".claude/skills/resume/SKILL.md": "de36e6cf97d8ded813d9ec18a428090b5a6492beef9ed01ec50d6bf828a71c1b",
-    ".claude/skills/revision/SKILL.md": "052a0e71177ec6c12b37ff8cddce3233b7dfd85c5dda794124dc6a3933d48711",
-    ".claude/skills/team-deployment/SKILL.md": "38ad57c8a82b608d19eced4804b31ffa642e66b207b8557bbc33431b544bbb48",
-    ".claude/skills/team-deployment/references/team-adopt.md": "4e32fbc49c205b09b7718fb3a39149c72b707130a39516bac17c2d89f42bf035",
-    ".claude/skills/team-deployment/references/team-ci-template.md": "3b3dea30974719e216fe93a1525dd648dcbddef86258be38a133a507979fd42a",
-    ".claude/skills/team-deployment/references/team-constitution-template.md": "d2be2c4cf1f2e518f4a66278c4cea9c56a807a4592317b0dcc260c6464b0ab0a",
-    ".claude/skills/team-deployment/references/team-roles-library.md": "9195c4e746fb03b0e520422277e9c1a4ee0e2396370690142fbba5d8efca1cab",
-    ".claude/skills/team-deployment/references/team-status-board-template.md": "d89918d120560d9cfcc88c6dce0539cffc2105087e62bb664b223616e2efa645",
-    ".claude/skills/what-next/SKILL.md": "be80193e2e1434d9c7e19ac0f19c846f34f9d777299c516c6b158211d7021128",
+    ".kaif/skills-canonical/autoloop/SKILL.md": "7a1d45afb8855d3194506d646d85d3e9297b33b7f5ef97b148dd333a296d7906",
+    ".kaif/skills-canonical/autoloop/references/watchdog.md": "2cb5c25e0a628ccb5bfb295adf97704f25db9495e2e5c986a845889e2d2b3e1c",
+    ".kaif/skills-canonical/bug-research/SKILL.md": "fee36462ee4c22cfc9e52ed93303dc8eabae84b72cf1723be016b8a75413a1f8",
+    ".kaif/skills-canonical/check-backlog/SKILL.md": "2f3cec3d460837b293ac8423b1f1b20ffaa30cec26e325b6e8933446d9817fc8",
+    ".kaif/skills-canonical/code-revision/SKILL.md": "36ea79558c16017fd4c9941e48303faad928061c59520157c534a437b626c3ab",
+    ".kaif/skills-canonical/code-revision/references/audit-report-template.md": "4007d106cf442a6495b4bddc7504209d969d45d5780517f0f6eaa649a4838a43",
+    ".kaif/skills-canonical/dayloop/SKILL.md": "85156403e47854b7ef3cbdf821ad2572a4f6b199ad2b92eb1dd709cbc001ce27",
+    ".kaif/skills-canonical/derive-styleguide/SKILL.md": "38495ff02d94d94b3ad685277197ab210c12e3e4f9d6faf1fbf0dddf5c718721",
+    ".kaif/skills-canonical/end-chat-force/SKILL.md": "0aae7b76d1785007269d70e942fd20b1c50933057057c8f82a9199ddfab78109",
+    ".kaif/skills-canonical/end-chat-soft/SKILL.md": "8980c68fa3927f094a890ea91b9597a0f6bd73a8091b4cdc36b9048496efeb76",
+    ".kaif/skills-canonical/experience/SKILL.md": "bd4c6a18623cdc226f3d0298e95c07f438b852c592e83f7f2209d886c57f8193",
+    ".kaif/skills-canonical/fable-domain/SKILL.md": "f24ddfa9fb41e9689f78ac3c49b3ca4f4d70cf5f18595cfa182eb4b8f375d8fc",
+    ".kaif/skills-canonical/fable-judge/SKILL.md": "d8e0014b2ad718ee64c3c9d6d8e61f717c2ff0cb8a5617f156db486e20568f2f",
+    ".kaif/skills-canonical/fable-loop/SKILL.md": "601557668bb0511b427949184f425b31774913cd4a46e17154cb6a1b699a81aa",
+    ".kaif/skills-canonical/fable-method/SKILL.md": "7078294c789d5da8c10b638fbe9b6a8e6ed8c4e7d9543adb8a2ac2d5037ca3c7",
+    ".kaif/skills-canonical/fable-method/references/examples.md": "38164477dc5de3b98fb7167e8683c6eb2241b7aa54d802aabbed4154f24f38b3",
+    ".kaif/skills-canonical/fable-method/references/failure-modes.md": "61e2130f7af1a8db4a7e93ac1aa8bfc07aa408baf9fcea2e431a63338d2aada6",
+    ".kaif/skills-canonical/fable-method/references/flowcharts.md": "27f01ed71ea0c4e3bf4c3e453f2205006c4ae5f2ef0d695dc78561f2c49e2122",
+    ".kaif/skills-canonical/fix-vision/SKILL.md": "72b75a7c077145d52f85753d79a91f3bc9a83f482e87a1c0d5f83c9376f8413b",
+    ".kaif/skills-canonical/guarded-loop/SKILL.md": "6001163efbace4bcd833e888198e1a1691ba5ad3fbf63e3053d4f68434bf2890",
+    ".kaif/skills-canonical/help-kaif/SKILL.md": "fddd9dd5efc69a4c95229636475273c845d6c33c68cd65d1f972b8fcaa10c9cb",
+    ".kaif/skills-canonical/interview/SKILL.md": "c48f25b58b53f3c32796b306f5c71e5527b1db23fa2844ad6cd125c46fbe33dd",
+    ".kaif/skills-canonical/kaif-fork/SKILL.md": "4941992f03d3bc1e51d95e45c3a5276291630464ae5b6ba1659c9ac3efb69e04",
+    ".kaif/skills-canonical/kaif-go/SKILL.md": "49a91fef52c835826eca91551e163e4e8d33388fb9cbdcb6066c357dbc285b69",
+    ".kaif/skills-canonical/kaif-remove/SKILL.md": "6072f5ba30918fdd5e5578a613c3633daa3bb98c6f6f16bc5ab0c58f042a8b70",
+    ".kaif/skills-canonical/kaif-switch-origin/SKILL.md": "83582e37ac4915eafaed1c3dabbb89c7f8a5f209f62ea0785e4a116fc4d53f72",
+    ".kaif/skills-canonical/kaif-update/SKILL.md": "bd7d843baa14c5042242405198412130ef1704a1ce92c6ba9496d8bef2f21eaf",
+    ".kaif/skills-canonical/kaif-version/SKILL.md": "3d66f2b39c36ce105390dc1e104574a13d45a7d1de7b4f1beeb4a7c2d571fdd5",
+    ".kaif/skills-canonical/nightloop/SKILL.md": "3b960c2510d829464cd45b9d18f2567d36bbe97e2ce09ace8cd8a123e9c17483",
+    ".kaif/skills-canonical/owner-reviews/SKILL.md": "ad45b02bb525905a720e91188cf10537cd7c35ca3ec7228a996e3c1d9807e6f0",
+    ".kaif/skills-canonical/owner-voice/SKILL.md": "ecc45764494f7a66eb500bed778c856906597e39182134635838354d45f5f795",
+    ".kaif/skills-canonical/pause/SKILL.md": "f796c0332043cfdc8268bc5ce01f3e79bad6b0e314d1eb97d74d84a5e12019c3",
+    ".kaif/skills-canonical/plan-epic/SKILL.md": "7588a298240d3f3e4cdb4ab26b2a2bf8a9bc888493cd70ba4fde23095612f426",
+    ".kaif/skills-canonical/plan-task/SKILL.md": "c4f8ef732c70ff1f73a88adaf7f6b1646f1494c3881a5a1cd3288301bfe38ba2",
+    ".kaif/skills-canonical/propose-idea/SKILL.md": "e7b4061eb9f0e0c8e35095c59ac59689afc7a3c597cfa4c8007a709381e4e49b",
+    ".kaif/skills-canonical/refresh-context/SKILL.md": "edf40fbfee25846f8143ba56caf7068a59c88af1e6c472c177bb4ab3020c6e2b",
+    ".kaif/skills-canonical/release/SKILL.md": "8f564c8a0f827c11b67e2dbd64f296d23fa3422313764c885b7178961bf1e2b7",
+    ".kaif/skills-canonical/report-bug/SKILL.md": "e4ca365f6cfb515eb5d8a4a8a7908e211e22166dd52e57022a0cabb785da4689",
+    ".kaif/skills-canonical/resume/SKILL.md": "2726b6bba658ecc6748e4f45a0e48cc4d5efb0de2be6820823a5ee028b265d80",
+    ".kaif/skills-canonical/revision/SKILL.md": "052a0e71177ec6c12b37ff8cddce3233b7dfd85c5dda794124dc6a3933d48711",
+    ".kaif/skills-canonical/russian-writing/SKILL.md": "fefaa4c28953e551e94570178b17e2d426f03920900fa2d2ca2760be143c0c74",
+    ".kaif/skills-canonical/russian-writing/references/russian-rules.md": "393c74bc9ab503600642b97d7e4a2368486fa67f66789e781c1017ee77ff6e0e",
+    ".kaif/skills-canonical/russian-writing/references/russian-writing-guide.md": "6f24ab153f3ed29b6011efb5e7bb456aaa54ce5af40d08a1227789091bc240a0",
+    ".kaif/skills-canonical/sleep-project-consolidation/SKILL.md": "23fae316baf20bf786239c7a2858e7a8b7a4b82b1984e21d7b4fdfad78b0d04d",
+    ".kaif/skills-canonical/strict-code-review/SKILL.md": "0d0cff7f7ef86c9f0e359e1f8b01e202ae57f3a86977fbaf8172780ab56c97b3",
+    ".kaif/skills-canonical/team-deployment/SKILL.md": "925fca7527930c9dab7b8cabbb549c37f7085003ee96e4b0b5f4ccff52d953e0",
+    ".kaif/skills-canonical/team-deployment/references/team-adopt.md": "4e32fbc49c205b09b7718fb3a39149c72b707130a39516bac17c2d89f42bf035",
+    ".kaif/skills-canonical/team-deployment/references/team-ci-template.md": "3b3dea30974719e216fe93a1525dd648dcbddef86258be38a133a507979fd42a",
+    ".kaif/skills-canonical/team-deployment/references/team-constitution-template.md": "a093ed260c2e5d946bbdf0e2cb139885cb30f948d090d06ae2f6cc0c699de603",
+    ".kaif/skills-canonical/team-deployment/references/team-roles-library.md": "9195c4e746fb03b0e520422277e9c1a4ee0e2396370690142fbba5d8efca1cab",
+    ".kaif/skills-canonical/team-deployment/references/team-status-board-template.md": "d89918d120560d9cfcc88c6dce0539cffc2105087e62bb664b223616e2efa645",
+    ".kaif/skills-canonical/what-next/SKILL.md": "be80193e2e1434d9c7e19ac0f19c846f34f9d777299c516c6b158211d7021128",
     ".kaif/spheres/business.md": "ed7491328f97de48bca8b55664f9e5a0dd1cf4250ed61c2f9333b74e5515297f",
     ".kaif/spheres/design.md": "923c4123a5859537cefd67ef1b8167426d6a68ba96973025a0b376da5c2893b0",
     ".kaif/spheres/programming.md": "5a3b55a4a27ce370717ca01c88713b46da64801b8743fe5b21c9de3e187a602e",
     ".kaif/spheres/science.md": "0611cb72f566d2d1dcbae9b2f23e40937880a52c8a81e4ec30ac1a36a3b4cbaf",
     ".kaif/spheres/_index.md": "4e4a43e793ef10b10512a8670784eab1df25c3c421b357d175d3bd7efd46a32f",
     ".kaif/spheres/_template.md": "5368ed07270c639803ec025ab9161ee5509cd73271f5c2b2e1c382143bd3556c",
-    ".kaif/tools/contour/core.mjs": "438d7749892b63d6e287ff1a7a009fe9ac476802c705aabbe22d051d4e649397",
-    ".kaif/tools/contour/review.mjs": "73c828404934b7e35b979bd3f61271d6081c5ba37a7e6a7b3abbe5e578c80692",
-    ".kaif/tools/contour/texts.mjs": "1976f439c5551f77452faf1e74f33215459d1e937a7aa77c2c3545af407d26c5",
+    ".kaif/tools/contour/core.mjs": "eb8070c2026ab88fbde6f4aa6e2d50a7f5be4ebf0242ba12115c01bebd2024e7",
+    ".kaif/tools/contour/review.mjs": "52d3c22da2c9c66ed4143876d3c4b24f01d47c96e3e1488ff9a2246ed214eb8c",
+    ".kaif/tools/contour/texts.mjs": "fa6868b467d5a9d00b70eaeeee691d8dbe1301de4945ea36cb4e38205fb9843d",
+    ".kaif/tools/contour/voice-soft.mjs": "90542990f8122de00a5f122f20452daf01e5c17464b9fcd0c44a1109898d55ff",
     ".kaif/tools/kaif-attribution-lint.mjs": "4894babf0291357fe5313eb950e9ede528e260be624439700b0b591a3c0ff7a4",
     ".kaif/tools/kaif-canon-lint.mjs": "1c6dbb1b022885f6247a67a5006d88f138eae9ebbe971649647595d812dade4b",
     ".kaif/tools/kaif-experience-lint.mjs": "df7f971692d0598e61b19062ccb8da95488edf66814a9535426169b5db8113db",
@@ -343,192 +423,258 @@
     ".kaif/tools/kaif-ranking-lint.mjs": "b2a64aa624e9ef65e88c72b4d816c31200a8cd46b3616c627b37b069ad95bb73",
     ".kaif/tools/kaif-requirements-lint.mjs": "22ec413b623d0fa0923ee5051c9c293adb8243d06cf24fdc76b8ce1965ab05a4",
     ".kaif/tools/kaif-scenario-lint.mjs": "efb0ea3cb35b89ab56d98738ae4ea79509dc64a65d1295cfa23548f052b43fa4",
-    ".kaif/tools/kaif-testrun-lint.mjs": "02da7262cd314f66e2662ef73cbbb52e8ff10e2022738a89ac6df6703cde3c1e",
-    ".kaif/tools/kaif-voice-lint.mjs": "4922789d70c21790536d0d916e6c135e58c41612ef539e304c38bac29554823f",
-    ".kaif/hooks/prompt-refresh-timer.mjs": "266dbea0970bd9acc814e9832d78d74e2817da2c01d3d7fae001ff8f1b56f23a",
-    ".kaif/hooks/prompt-resume-word.mjs": "f3bbf204f9afaad96f80a8c0f3b3f666d4affe590799c94cba28dc5bc9670e22",
-    ".kaif/hooks/README.md": "b0e672816cfca7937ead3f48d970447af5e195f206426851017c2eac2e12747e",
+    ".kaif/tools/kaif-testrun-lint.mjs": "af1e1870a97a831aa78ecbdb5ff2786177c10b9ca840f2e2f3e4b14712788b69",
+    ".kaif/tools/kaif-voice-lint.mjs": "8dd6e1cfbf9178db751b019733d8d4d3af032b83fe8b2643a27ff7871919b3e5",
+    ".kaif/hooks/clock-now.mjs": "ecaeb4ca12a7d89400aac9410a5b7a5122545cf4937106c9eb11e86fb2c27d37",
+    ".kaif/hooks/codex-context.mjs": "e29740e4756656c09ed5eb3f3ea30b0ef1d790966b51f2e7d05af7e1c9c3c197",
+    ".kaif/hooks/codex-window-state.mjs": "c20bab83b3173986904353f74ab6115215eb8ed002a005c2c0cd6f1641cac7dd",
+    ".kaif/hooks/context-window.mjs": "1d0d7440ee9a68e72775651189cd62bd3382e46bc96fcb0d44b4c3b1bb4a0695",
+    ".kaif/hooks/kimi-config-fragment.toml": "4d9c6e6d949f362c5fd07b1d85c43289adfa17439646234d863b91aa5070b919",
+    ".kaif/hooks/kimi-hook.mjs": "bf142fb8f17003b569948134aa4e3e922ff2a1bcce371aabb8d7fd0bc36f473a",
+    ".kaif/hooks/kimi-permission-call.mjs": "fe65cd2aa81509465271266d1728f3d3fa90b323dae485ff59a574e5d82ffdbb",
+    ".kaif/hooks/kimi-stop.mjs": "c87f15e3203161265c2cd71a16f9957b14c5dc20db7d0f550693144996f8b2d1",
+    ".kaif/hooks/knowledge-moment.mjs": "f1fba8bd57898d7e1195877d11320bea506adb4584d74d7fa5007bbad4c9d627",
+    ".kaif/hooks/prompt-refresh-timer.mjs": "727b93cffb5df18ab9a37a36f5b8b4a04ea02a529e1533e20c8501d855934416",
+    ".kaif/hooks/prompt-resume-word.mjs": "a85b3ad94f575d0b8a481b95fa65847a0bdbba3a530891daa69fcb67915da62e",
+    ".kaif/hooks/README.md": "c2cb3b7bf132757b3fb0fd125c8c59773af3185020f624345d5cb028ef3105f1",
     ".kaif/hooks/sample-antigravity-hooks.json": "d12375900f4c646b74b7dd2961bea068116d6f7b3403a237ee85196aab035450",
-    ".kaif/hooks/sample-codex-hooks.json": "dbb1766c7334b57eb95880f102d2e8d149db8bf59fba008152e2d58062ade24e",
+    ".kaif/hooks/sample-codex-hooks.json": "7ff75f81286d2cab84a6a30cca28439acf19d00917baa7f2d745553578b275f8",
     ".kaif/hooks/sample-copilot-hooks.json": "b4b51ca2ed76584e691f929142ba58342637859390378f71314cf96485068dde",
     ".kaif/hooks/sample-cursor-hooks.json": "b2c05e4f8680f9d4e7756449b2b990efcba5b7277bb439451b074dbe611b6da8",
-    ".kaif/hooks/session-start-refresh.mjs": "841e8f66068ef4f244f9ed8408f0923b3147d8acdb3ca789f27b7b9ba25a36d3",
-    ".kaif/hooks/settings-fragment.json": "2a9fca6c7625cfb87f81a7facd215648bce93f778b7269b3874b171a657db0e9",
-    ".kaif/hooks/stop-status-guard.mjs": "7ad1c74ee78d33b1fb09c72f32c425af3e8bbe44b0269645118851056142b458",
+    ".kaif/hooks/session-start-refresh.mjs": "02615edb95f85921a36fee345bcc324c392363ce3a9312b68fb80003ff8fca54",
+    ".kaif/hooks/settings-fragment.json": "99f97c79f96c07d8a247871927421c9d85e4e9f37bc95b01b7554a0fe6e2c68c",
+    ".kaif/hooks/stop-farewell-capture.mjs": "074c6053ab7ad4869625ccbcaefc34aab8d7377b431abaac512642923a0b9430",
+    ".kaif/hooks/stop-status-guard.mjs": "a55864d0660a21975c56741609ab13d78b2c9f5dd9d59f51a23311a4a094e959",
+    ".kaif/hooks/subagent-preamble.mjs": "273d7066ca7f2c708060604d90c1874713d61add109a62881351f2ce7b4784b1",
+    ".kaif/hooks/test-after-code.mjs": "8306b96345d69af6e55a8648e328aaac88c7674ba162093a97500376ee3984c6",
+    ".kaif/hooks/work-area-knowledge.mjs": "87d3161ea57fd3fd6e0aa27e732b46f615416317b06e36543a0ab285187260b8",
     ".kaif/_owner-voice-template.md": "573cd0d07ec1ea848e4ef60a1b34424965d21db6c9436282d5c86672a4a59d86",
     ".kaif/_testcases-template.md": "5dff0064a26ca6ab8e40bfd5c339a8ea5afd88c2ee1c0487d0e7f6b86d58edfe",
-    ".kaif/_testrun-report-template.md": "baa40abc37ff006d8fd830bc602a2298b8aa52ef54853dee704594a2091a3038",
+    ".kaif/_testrun-report-template.md": "b131750f981cf39bc12d745680fb3d6bd100dce0073c1015e276c60445269938",
     ".kaif/_house-rules-template.md": "fa53752f38c980f5f772ddb547a8dd5ffd247b21164ab5a650666b658b5e2f80",
+    ".kaif/_subagent-brief-template.md": "4d6706d80e796076972f6f19544f25b287e77ccec5774c5f46718b40372f07c0",
     ".kaif/_explain-page-template.html": "39931ddce496641aba11a941df7ceb1d6c0ebf3f74d8ff2da8dfd3b2f8917678",
-    ".kaif/INTERACTIVE_CONTOUR_SPEC.md": "69dcd49da3b5c243a4e864ed12fd7023076f09537eae2a03a25edb3db28bb2d9",
-    "AGENTS.md": "4313200cd176ce9ee134a7b7350cbd54da4f4ed4f6ecfffa0f684a8e649f3fb8",
-    ".agents/skills/autoloop/SKILL.md": "83be9a859875b6cc926291062a934f481119feb2052c862fa3a283e7cc3ed442",
+    ".kaif/INTERACTIVE_CONTOUR_SPEC.md": "c9896391a7b7d4129305e548ac5a6f6f4a786cf59f673ee10025e39ed76d1ebd",
+    "AGENTS.md": "09160556b92b626e4e198853effd4110304ea821b0909c498deab92c026e1a07",
+    ".roo/rules/kaif.md": "3d5da7a78fb9450992caa220d88b9b36a16683a4920e13dca3d6aa1ea01bffcd",
+    ".clinerules/kaif.md": "f1afb852cd6f0c046d8901dd62a84d64b6f5b79e5521c016ccfbf95abd70569e",
+    "CLAUDE.md": "d94c4788946fa20454a22f7ca32dd286c48a4db266bf4620a5d07415975a7df7",
+    ".claude/skills/autoloop/SKILL.md": "7a1d45afb8855d3194506d646d85d3e9297b33b7f5ef97b148dd333a296d7906",
+    ".claude/skills/bug-research/SKILL.md": "fee36462ee4c22cfc9e52ed93303dc8eabae84b72cf1723be016b8a75413a1f8",
+    ".claude/skills/check-backlog/SKILL.md": "2f3cec3d460837b293ac8423b1f1b20ffaa30cec26e325b6e8933446d9817fc8",
+    ".claude/skills/code-revision/SKILL.md": "36ea79558c16017fd4c9941e48303faad928061c59520157c534a437b626c3ab",
+    ".claude/skills/dayloop/SKILL.md": "85156403e47854b7ef3cbdf821ad2572a4f6b199ad2b92eb1dd709cbc001ce27",
+    ".claude/skills/derive-styleguide/SKILL.md": "38495ff02d94d94b3ad685277197ab210c12e3e4f9d6faf1fbf0dddf5c718721",
+    ".claude/skills/end-chat-force/SKILL.md": "0aae7b76d1785007269d70e942fd20b1c50933057057c8f82a9199ddfab78109",
+    ".claude/skills/end-chat-soft/SKILL.md": "8980c68fa3927f094a890ea91b9597a0f6bd73a8091b4cdc36b9048496efeb76",
+    ".claude/skills/experience/SKILL.md": "bd4c6a18623cdc226f3d0298e95c07f438b852c592e83f7f2209d886c57f8193",
+    ".claude/skills/fable-domain/SKILL.md": "f24ddfa9fb41e9689f78ac3c49b3ca4f4d70cf5f18595cfa182eb4b8f375d8fc",
+    ".claude/skills/fable-judge/SKILL.md": "d8e0014b2ad718ee64c3c9d6d8e61f717c2ff0cb8a5617f156db486e20568f2f",
+    ".claude/skills/fable-loop/SKILL.md": "601557668bb0511b427949184f425b31774913cd4a46e17154cb6a1b699a81aa",
+    ".claude/skills/fable-method/SKILL.md": "7078294c789d5da8c10b638fbe9b6a8e6ed8c4e7d9543adb8a2ac2d5037ca3c7",
+    ".claude/skills/fix-vision/SKILL.md": "72b75a7c077145d52f85753d79a91f3bc9a83f482e87a1c0d5f83c9376f8413b",
+    ".claude/skills/guarded-loop/SKILL.md": "6001163efbace4bcd833e888198e1a1691ba5ad3fbf63e3053d4f68434bf2890",
+    ".claude/skills/help-kaif/SKILL.md": "fddd9dd5efc69a4c95229636475273c845d6c33c68cd65d1f972b8fcaa10c9cb",
+    ".claude/skills/interview/SKILL.md": "c48f25b58b53f3c32796b306f5c71e5527b1db23fa2844ad6cd125c46fbe33dd",
+    ".claude/skills/kaif-fork/SKILL.md": "4941992f03d3bc1e51d95e45c3a5276291630464ae5b6ba1659c9ac3efb69e04",
+    ".claude/skills/kaif-go/SKILL.md": "49a91fef52c835826eca91551e163e4e8d33388fb9cbdcb6066c357dbc285b69",
+    ".claude/skills/kaif-remove/SKILL.md": "6072f5ba30918fdd5e5578a613c3633daa3bb98c6f6f16bc5ab0c58f042a8b70",
+    ".claude/skills/kaif-switch-origin/SKILL.md": "83582e37ac4915eafaed1c3dabbb89c7f8a5f209f62ea0785e4a116fc4d53f72",
+    ".claude/skills/kaif-update/SKILL.md": "bd7d843baa14c5042242405198412130ef1704a1ce92c6ba9496d8bef2f21eaf",
+    ".claude/skills/kaif-version/SKILL.md": "3d66f2b39c36ce105390dc1e104574a13d45a7d1de7b4f1beeb4a7c2d571fdd5",
+    ".claude/skills/nightloop/SKILL.md": "3b960c2510d829464cd45b9d18f2567d36bbe97e2ce09ace8cd8a123e9c17483",
+    ".claude/skills/owner-reviews/SKILL.md": "ad45b02bb525905a720e91188cf10537cd7c35ca3ec7228a996e3c1d9807e6f0",
+    ".claude/skills/owner-voice/SKILL.md": "ecc45764494f7a66eb500bed778c856906597e39182134635838354d45f5f795",
+    ".claude/skills/pause/SKILL.md": "f796c0332043cfdc8268bc5ce01f3e79bad6b0e314d1eb97d74d84a5e12019c3",
+    ".claude/skills/plan-epic/SKILL.md": "7588a298240d3f3e4cdb4ab26b2a2bf8a9bc888493cd70ba4fde23095612f426",
+    ".claude/skills/plan-task/SKILL.md": "c4f8ef732c70ff1f73a88adaf7f6b1646f1494c3881a5a1cd3288301bfe38ba2",
+    ".claude/skills/propose-idea/SKILL.md": "e7b4061eb9f0e0c8e35095c59ac59689afc7a3c597cfa4c8007a709381e4e49b",
+    ".claude/skills/refresh-context/SKILL.md": "edf40fbfee25846f8143ba56caf7068a59c88af1e6c472c177bb4ab3020c6e2b",
+    ".claude/skills/release/SKILL.md": "8f564c8a0f827c11b67e2dbd64f296d23fa3422313764c885b7178961bf1e2b7",
+    ".claude/skills/report-bug/SKILL.md": "e4ca365f6cfb515eb5d8a4a8a7908e211e22166dd52e57022a0cabb785da4689",
+    ".claude/skills/resume/SKILL.md": "2726b6bba658ecc6748e4f45a0e48cc4d5efb0de2be6820823a5ee028b265d80",
+    ".claude/skills/revision/SKILL.md": "052a0e71177ec6c12b37ff8cddce3233b7dfd85c5dda794124dc6a3933d48711",
+    ".claude/skills/russian-writing/SKILL.md": "fefaa4c28953e551e94570178b17e2d426f03920900fa2d2ca2760be143c0c74",
+    ".claude/skills/sleep-project-consolidation/SKILL.md": "23fae316baf20bf786239c7a2858e7a8b7a4b82b1984e21d7b4fdfad78b0d04d",
+    ".claude/skills/strict-code-review/SKILL.md": "0d0cff7f7ef86c9f0e359e1f8b01e202ae57f3a86977fbaf8172780ab56c97b3",
+    ".claude/skills/team-deployment/SKILL.md": "925fca7527930c9dab7b8cabbb549c37f7085003ee96e4b0b5f4ccff52d953e0",
+    ".claude/skills/what-next/SKILL.md": "be80193e2e1434d9c7e19ac0f19c846f34f9d777299c516c6b158211d7021128",
+    ".agents/skills/autoloop/SKILL.md": "7a1d45afb8855d3194506d646d85d3e9297b33b7f5ef97b148dd333a296d7906",
     ".agents/skills/bug-research/SKILL.md": "fee36462ee4c22cfc9e52ed93303dc8eabae84b72cf1723be016b8a75413a1f8",
     ".agents/skills/check-backlog/SKILL.md": "2f3cec3d460837b293ac8423b1f1b20ffaa30cec26e325b6e8933446d9817fc8",
-    ".agents/skills/code-revision/SKILL.md": "2e61d9a70f35c83273c221804d27d4078e5eb80dd274eec82aab03b846c212ea",
-    ".agents/skills/dayloop/SKILL.md": "ec660020bb7d68e072375fb2007c582ca5c524734a88f9612d9c8f7346cc404c",
-    ".agents/skills/derive-styleguide/SKILL.md": "5b3d415536346fa4d442416d7b4b7abf37280690892b9d6d6ea2d7a3ac1c408e",
-    ".agents/skills/end-chat-force/SKILL.md": "02ee848e94262447fb13931319e3c4c33829904d5b4161c3743212e206e5ca1b",
-    ".agents/skills/end-chat-soft/SKILL.md": "4936b4149eccdb81d27b92853261c77e88b9a77cd1c6d16ea00b21f73985a46d",
+    ".agents/skills/code-revision/SKILL.md": "02ddefa0dd6324ec0b8e0cfdba0f349cea09846180ea8c53bb1c61eb4835c4a9",
+    ".agents/skills/dayloop/SKILL.md": "85156403e47854b7ef3cbdf821ad2572a4f6b199ad2b92eb1dd709cbc001ce27",
+    ".agents/skills/derive-styleguide/SKILL.md": "38495ff02d94d94b3ad685277197ab210c12e3e4f9d6faf1fbf0dddf5c718721",
+    ".agents/skills/end-chat-force/SKILL.md": "39730080a56476156b74751f964e0ad11990a21a4600ced2cba3e1b02b5065f0",
+    ".agents/skills/end-chat-soft/SKILL.md": "086e8235bdce54924be82e8d141c4544056f785393506e5c79a2986632b148cf",
     ".agents/skills/experience/SKILL.md": "bd4c6a18623cdc226f3d0298e95c07f438b852c592e83f7f2209d886c57f8193",
-    ".agents/skills/fable-domain/SKILL.md": "9dec91f1b41721f464e935a527d7e1aa5de6d978cb206c2e8b8a23d81ae0cfbf",
-    ".agents/skills/fable-judge/SKILL.md": "218f9befa740128352a9ce0b77e800b72ffd87cd30462a2b8f1633d0e7786207",
-    ".agents/skills/fable-loop/SKILL.md": "7f023a9463120b34e9b391d16e61f13c19b0477536021c0671704ddcf1d571d9",
-    ".agents/skills/fable-method/SKILL.md": "c244458b31caa432c09a3785a631a02f4213e2cbaee7996b014925e7f8f26a43",
+    ".agents/skills/fable-domain/SKILL.md": "f24ddfa9fb41e9689f78ac3c49b3ca4f4d70cf5f18595cfa182eb4b8f375d8fc",
+    ".agents/skills/fable-judge/SKILL.md": "d8e0014b2ad718ee64c3c9d6d8e61f717c2ff0cb8a5617f156db486e20568f2f",
+    ".agents/skills/fable-loop/SKILL.md": "601557668bb0511b427949184f425b31774913cd4a46e17154cb6a1b699a81aa",
+    ".agents/skills/fable-method/SKILL.md": "7078294c789d5da8c10b638fbe9b6a8e6ed8c4e7d9543adb8a2ac2d5037ca3c7",
     ".agents/skills/fix-vision/SKILL.md": "72b75a7c077145d52f85753d79a91f3bc9a83f482e87a1c0d5f83c9376f8413b",
-    ".agents/skills/guarded-loop/SKILL.md": "55510986ec164bf9a13a64ddb49651bf78b00e2f2dd0da78dbff6777e89df597",
+    ".agents/skills/guarded-loop/SKILL.md": "6001163efbace4bcd833e888198e1a1691ba5ad3fbf63e3053d4f68434bf2890",
     ".agents/skills/help-kaif/SKILL.md": "fddd9dd5efc69a4c95229636475273c845d6c33c68cd65d1f972b8fcaa10c9cb",
     ".agents/skills/interview/SKILL.md": "c48f25b58b53f3c32796b306f5c71e5527b1db23fa2844ad6cd125c46fbe33dd",
     ".agents/skills/kaif-fork/SKILL.md": "4941992f03d3bc1e51d95e45c3a5276291630464ae5b6ba1659c9ac3efb69e04",
-    ".agents/skills/kaif-go/SKILL.md": "290b4659b9e5a43e89c5a2a3c2c15c36563192ed66932067df02742c9a18b3c1",
+    ".agents/skills/kaif-go/SKILL.md": "d77c3573c16c86f2e9ee34f421aa8dc7ad56b9454d97d45e865a3daae74bbfd3",
     ".agents/skills/kaif-remove/SKILL.md": "6072f5ba30918fdd5e5578a613c3633daa3bb98c6f6f16bc5ab0c58f042a8b70",
     ".agents/skills/kaif-switch-origin/SKILL.md": "83582e37ac4915eafaed1c3dabbb89c7f8a5f209f62ea0785e4a116fc4d53f72",
-    ".agents/skills/kaif-update/SKILL.md": "828ce121d21084e8fcb0f6feeb2bb834fb43b34a7326971478fd3d5819352e72",
+    ".agents/skills/kaif-update/SKILL.md": "bd7d843baa14c5042242405198412130ef1704a1ce92c6ba9496d8bef2f21eaf",
     ".agents/skills/kaif-version/SKILL.md": "3d66f2b39c36ce105390dc1e104574a13d45a7d1de7b4f1beeb4a7c2d571fdd5",
-    ".agents/skills/nightloop/SKILL.md": "aaac0eb29c6e84b34a71e8c0a26ec3b2549a998bf04909a04f533f321306f4e4",
-    ".agents/skills/owner-reviews/SKILL.md": "fa1830fcf261543d714380318b054971b224c96364b94837d666f9067c439d76",
-    ".agents/skills/owner-voice/SKILL.md": "0a1dd838f53e78558876bca07774a5b9685549383ae21aacdc6093f7755942d1",
+    ".agents/skills/nightloop/SKILL.md": "3b960c2510d829464cd45b9d18f2567d36bbe97e2ce09ace8cd8a123e9c17483",
+    ".agents/skills/owner-reviews/SKILL.md": "9c2dcc3ab5d5a4397897e0cc3a9e57bc4f70339910f723ecbdc51c94dd27d35d",
+    ".agents/skills/owner-voice/SKILL.md": "c36f10c25dc217e097392568b4aaa3d97ccd333a707afba5bdaaea6e5aebc510",
     ".agents/skills/pause/SKILL.md": "f796c0332043cfdc8268bc5ce01f3e79bad6b0e314d1eb97d74d84a5e12019c3",
-    ".agents/skills/plan-epic/SKILL.md": "de558f44647c2a5f3ddc955e1d8164c19698596982f56dd55a64319907182ad4",
-    ".agents/skills/plan-task/SKILL.md": "fe62c093467b5c034c9a5cc78f938141977e579232c590b1ac977c3126dbd127",
+    ".agents/skills/plan-epic/SKILL.md": "7588a298240d3f3e4cdb4ab26b2a2bf8a9bc888493cd70ba4fde23095612f426",
+    ".agents/skills/plan-task/SKILL.md": "c4f8ef732c70ff1f73a88adaf7f6b1646f1494c3881a5a1cd3288301bfe38ba2",
     ".agents/skills/propose-idea/SKILL.md": "e7b4061eb9f0e0c8e35095c59ac59689afc7a3c597cfa4c8007a709381e4e49b",
     ".agents/skills/refresh-context/SKILL.md": "edf40fbfee25846f8143ba56caf7068a59c88af1e6c472c177bb4ab3020c6e2b",
-    ".agents/skills/release/SKILL.md": "98a3c47e41a7d2ba9b2ed8fccf88e9032d8c7462dad6145665eb71da2bca684e",
+    ".agents/skills/release/SKILL.md": "8f564c8a0f827c11b67e2dbd64f296d23fa3422313764c885b7178961bf1e2b7",
     ".agents/skills/report-bug/SKILL.md": "e4ca365f6cfb515eb5d8a4a8a7908e211e22166dd52e57022a0cabb785da4689",
-    ".agents/skills/resume/SKILL.md": "de36e6cf97d8ded813d9ec18a428090b5a6492beef9ed01ec50d6bf828a71c1b",
+    ".agents/skills/resume/SKILL.md": "2726b6bba658ecc6748e4f45a0e48cc4d5efb0de2be6820823a5ee028b265d80",
     ".agents/skills/revision/SKILL.md": "052a0e71177ec6c12b37ff8cddce3233b7dfd85c5dda794124dc6a3933d48711",
-    ".agents/skills/team-deployment/SKILL.md": "38ad57c8a82b608d19eced4804b31ffa642e66b207b8557bbc33431b544bbb48",
+    ".agents/skills/russian-writing/SKILL.md": "fefaa4c28953e551e94570178b17e2d426f03920900fa2d2ca2760be143c0c74",
+    ".agents/skills/sleep-project-consolidation/SKILL.md": "23fae316baf20bf786239c7a2858e7a8b7a4b82b1984e21d7b4fdfad78b0d04d",
+    ".agents/skills/strict-code-review/SKILL.md": "0d0cff7f7ef86c9f0e359e1f8b01e202ae57f3a86977fbaf8172780ab56c97b3",
+    ".agents/skills/team-deployment/SKILL.md": "925fca7527930c9dab7b8cabbb549c37f7085003ee96e4b0b5f4ccff52d953e0",
     ".agents/skills/what-next/SKILL.md": "be80193e2e1434d9c7e19ac0f19c846f34f9d777299c516c6b158211d7021128",
-    ".grok/skills/autoloop/SKILL.md": "83be9a859875b6cc926291062a934f481119feb2052c862fa3a283e7cc3ed442",
+    ".grok/skills/autoloop/SKILL.md": "7a1d45afb8855d3194506d646d85d3e9297b33b7f5ef97b148dd333a296d7906",
     ".grok/skills/bug-research/SKILL.md": "fee36462ee4c22cfc9e52ed93303dc8eabae84b72cf1723be016b8a75413a1f8",
     ".grok/skills/check-backlog/SKILL.md": "2f3cec3d460837b293ac8423b1f1b20ffaa30cec26e325b6e8933446d9817fc8",
-    ".grok/skills/code-revision/SKILL.md": "2e61d9a70f35c83273c221804d27d4078e5eb80dd274eec82aab03b846c212ea",
-    ".grok/skills/dayloop/SKILL.md": "ec660020bb7d68e072375fb2007c582ca5c524734a88f9612d9c8f7346cc404c",
-    ".grok/skills/derive-styleguide/SKILL.md": "5b3d415536346fa4d442416d7b4b7abf37280690892b9d6d6ea2d7a3ac1c408e",
-    ".grok/skills/end-chat-force/SKILL.md": "02ee848e94262447fb13931319e3c4c33829904d5b4161c3743212e206e5ca1b",
-    ".grok/skills/end-chat-soft/SKILL.md": "4936b4149eccdb81d27b92853261c77e88b9a77cd1c6d16ea00b21f73985a46d",
+    ".grok/skills/code-revision/SKILL.md": "36ea79558c16017fd4c9941e48303faad928061c59520157c534a437b626c3ab",
+    ".grok/skills/dayloop/SKILL.md": "85156403e47854b7ef3cbdf821ad2572a4f6b199ad2b92eb1dd709cbc001ce27",
+    ".grok/skills/derive-styleguide/SKILL.md": "38495ff02d94d94b3ad685277197ab210c12e3e4f9d6faf1fbf0dddf5c718721",
+    ".grok/skills/end-chat-force/SKILL.md": "0aae7b76d1785007269d70e942fd20b1c50933057057c8f82a9199ddfab78109",
+    ".grok/skills/end-chat-soft/SKILL.md": "8980c68fa3927f094a890ea91b9597a0f6bd73a8091b4cdc36b9048496efeb76",
     ".grok/skills/experience/SKILL.md": "bd4c6a18623cdc226f3d0298e95c07f438b852c592e83f7f2209d886c57f8193",
-    ".grok/skills/fable-domain/SKILL.md": "9dec91f1b41721f464e935a527d7e1aa5de6d978cb206c2e8b8a23d81ae0cfbf",
-    ".grok/skills/fable-judge/SKILL.md": "218f9befa740128352a9ce0b77e800b72ffd87cd30462a2b8f1633d0e7786207",
-    ".grok/skills/fable-loop/SKILL.md": "7f023a9463120b34e9b391d16e61f13c19b0477536021c0671704ddcf1d571d9",
-    ".grok/skills/fable-method/SKILL.md": "c244458b31caa432c09a3785a631a02f4213e2cbaee7996b014925e7f8f26a43",
+    ".grok/skills/fable-domain/SKILL.md": "f24ddfa9fb41e9689f78ac3c49b3ca4f4d70cf5f18595cfa182eb4b8f375d8fc",
+    ".grok/skills/fable-judge/SKILL.md": "d8e0014b2ad718ee64c3c9d6d8e61f717c2ff0cb8a5617f156db486e20568f2f",
+    ".grok/skills/fable-loop/SKILL.md": "601557668bb0511b427949184f425b31774913cd4a46e17154cb6a1b699a81aa",
+    ".grok/skills/fable-method/SKILL.md": "7078294c789d5da8c10b638fbe9b6a8e6ed8c4e7d9543adb8a2ac2d5037ca3c7",
     ".grok/skills/fix-vision/SKILL.md": "72b75a7c077145d52f85753d79a91f3bc9a83f482e87a1c0d5f83c9376f8413b",
-    ".grok/skills/guarded-loop/SKILL.md": "55510986ec164bf9a13a64ddb49651bf78b00e2f2dd0da78dbff6777e89df597",
+    ".grok/skills/guarded-loop/SKILL.md": "6001163efbace4bcd833e888198e1a1691ba5ad3fbf63e3053d4f68434bf2890",
     ".grok/skills/help-kaif/SKILL.md": "fddd9dd5efc69a4c95229636475273c845d6c33c68cd65d1f972b8fcaa10c9cb",
     ".grok/skills/interview/SKILL.md": "c48f25b58b53f3c32796b306f5c71e5527b1db23fa2844ad6cd125c46fbe33dd",
     ".grok/skills/kaif-fork/SKILL.md": "4941992f03d3bc1e51d95e45c3a5276291630464ae5b6ba1659c9ac3efb69e04",
-    ".grok/skills/kaif-go/SKILL.md": "290b4659b9e5a43e89c5a2a3c2c15c36563192ed66932067df02742c9a18b3c1",
+    ".grok/skills/kaif-go/SKILL.md": "49a91fef52c835826eca91551e163e4e8d33388fb9cbdcb6066c357dbc285b69",
     ".grok/skills/kaif-remove/SKILL.md": "6072f5ba30918fdd5e5578a613c3633daa3bb98c6f6f16bc5ab0c58f042a8b70",
     ".grok/skills/kaif-switch-origin/SKILL.md": "83582e37ac4915eafaed1c3dabbb89c7f8a5f209f62ea0785e4a116fc4d53f72",
-    ".grok/skills/kaif-update/SKILL.md": "828ce121d21084e8fcb0f6feeb2bb834fb43b34a7326971478fd3d5819352e72",
+    ".grok/skills/kaif-update/SKILL.md": "bd7d843baa14c5042242405198412130ef1704a1ce92c6ba9496d8bef2f21eaf",
     ".grok/skills/kaif-version/SKILL.md": "3d66f2b39c36ce105390dc1e104574a13d45a7d1de7b4f1beeb4a7c2d571fdd5",
-    ".grok/skills/nightloop/SKILL.md": "aaac0eb29c6e84b34a71e8c0a26ec3b2549a998bf04909a04f533f321306f4e4",
-    ".grok/skills/owner-reviews/SKILL.md": "fa1830fcf261543d714380318b054971b224c96364b94837d666f9067c439d76",
-    ".grok/skills/owner-voice/SKILL.md": "0a1dd838f53e78558876bca07774a5b9685549383ae21aacdc6093f7755942d1",
+    ".grok/skills/nightloop/SKILL.md": "3b960c2510d829464cd45b9d18f2567d36bbe97e2ce09ace8cd8a123e9c17483",
+    ".grok/skills/owner-reviews/SKILL.md": "ad45b02bb525905a720e91188cf10537cd7c35ca3ec7228a996e3c1d9807e6f0",
+    ".grok/skills/owner-voice/SKILL.md": "ecc45764494f7a66eb500bed778c856906597e39182134635838354d45f5f795",
     ".grok/skills/pause/SKILL.md": "f796c0332043cfdc8268bc5ce01f3e79bad6b0e314d1eb97d74d84a5e12019c3",
-    ".grok/skills/plan-epic/SKILL.md": "de558f44647c2a5f3ddc955e1d8164c19698596982f56dd55a64319907182ad4",
-    ".grok/skills/plan-task/SKILL.md": "fe62c093467b5c034c9a5cc78f938141977e579232c590b1ac977c3126dbd127",
+    ".grok/skills/plan-epic/SKILL.md": "7588a298240d3f3e4cdb4ab26b2a2bf8a9bc888493cd70ba4fde23095612f426",
+    ".grok/skills/plan-task/SKILL.md": "c4f8ef732c70ff1f73a88adaf7f6b1646f1494c3881a5a1cd3288301bfe38ba2",
     ".grok/skills/propose-idea/SKILL.md": "e7b4061eb9f0e0c8e35095c59ac59689afc7a3c597cfa4c8007a709381e4e49b",
     ".grok/skills/refresh-context/SKILL.md": "edf40fbfee25846f8143ba56caf7068a59c88af1e6c472c177bb4ab3020c6e2b",
-    ".grok/skills/release/SKILL.md": "98a3c47e41a7d2ba9b2ed8fccf88e9032d8c7462dad6145665eb71da2bca684e",
+    ".grok/skills/release/SKILL.md": "8f564c8a0f827c11b67e2dbd64f296d23fa3422313764c885b7178961bf1e2b7",
     ".grok/skills/report-bug/SKILL.md": "e4ca365f6cfb515eb5d8a4a8a7908e211e22166dd52e57022a0cabb785da4689",
-    ".grok/skills/resume/SKILL.md": "de36e6cf97d8ded813d9ec18a428090b5a6492beef9ed01ec50d6bf828a71c1b",
+    ".grok/skills/resume/SKILL.md": "2726b6bba658ecc6748e4f45a0e48cc4d5efb0de2be6820823a5ee028b265d80",
     ".grok/skills/revision/SKILL.md": "052a0e71177ec6c12b37ff8cddce3233b7dfd85c5dda794124dc6a3933d48711",
-    ".grok/skills/team-deployment/SKILL.md": "38ad57c8a82b608d19eced4804b31ffa642e66b207b8557bbc33431b544bbb48",
+    ".grok/skills/russian-writing/SKILL.md": "fefaa4c28953e551e94570178b17e2d426f03920900fa2d2ca2760be143c0c74",
+    ".grok/skills/sleep-project-consolidation/SKILL.md": "23fae316baf20bf786239c7a2858e7a8b7a4b82b1984e21d7b4fdfad78b0d04d",
+    ".grok/skills/strict-code-review/SKILL.md": "0d0cff7f7ef86c9f0e359e1f8b01e202ae57f3a86977fbaf8172780ab56c97b3",
+    ".grok/skills/team-deployment/SKILL.md": "925fca7527930c9dab7b8cabbb549c37f7085003ee96e4b0b5f4ccff52d953e0",
     ".grok/skills/what-next/SKILL.md": "be80193e2e1434d9c7e19ac0f19c846f34f9d777299c516c6b158211d7021128",
-    ".cline/skills/autoloop/SKILL.md": "83be9a859875b6cc926291062a934f481119feb2052c862fa3a283e7cc3ed442",
+    ".cline/skills/autoloop/SKILL.md": "7a1d45afb8855d3194506d646d85d3e9297b33b7f5ef97b148dd333a296d7906",
     ".cline/skills/bug-research/SKILL.md": "fee36462ee4c22cfc9e52ed93303dc8eabae84b72cf1723be016b8a75413a1f8",
     ".cline/skills/check-backlog/SKILL.md": "2f3cec3d460837b293ac8423b1f1b20ffaa30cec26e325b6e8933446d9817fc8",
-    ".cline/skills/code-revision/SKILL.md": "2e61d9a70f35c83273c221804d27d4078e5eb80dd274eec82aab03b846c212ea",
-    ".cline/skills/dayloop/SKILL.md": "ec660020bb7d68e072375fb2007c582ca5c524734a88f9612d9c8f7346cc404c",
-    ".cline/skills/derive-styleguide/SKILL.md": "5b3d415536346fa4d442416d7b4b7abf37280690892b9d6d6ea2d7a3ac1c408e",
-    ".cline/skills/end-chat-force/SKILL.md": "02ee848e94262447fb13931319e3c4c33829904d5b4161c3743212e206e5ca1b",
-    ".cline/skills/end-chat-soft/SKILL.md": "4936b4149eccdb81d27b92853261c77e88b9a77cd1c6d16ea00b21f73985a46d",
+    ".cline/skills/code-revision/SKILL.md": "36ea79558c16017fd4c9941e48303faad928061c59520157c534a437b626c3ab",
+    ".cline/skills/dayloop/SKILL.md": "85156403e47854b7ef3cbdf821ad2572a4f6b199ad2b92eb1dd709cbc001ce27",
+    ".cline/skills/derive-styleguide/SKILL.md": "38495ff02d94d94b3ad685277197ab210c12e3e4f9d6faf1fbf0dddf5c718721",
+    ".cline/skills/end-chat-force/SKILL.md": "0aae7b76d1785007269d70e942fd20b1c50933057057c8f82a9199ddfab78109",
+    ".cline/skills/end-chat-soft/SKILL.md": "8980c68fa3927f094a890ea91b9597a0f6bd73a8091b4cdc36b9048496efeb76",
     ".cline/skills/experience/SKILL.md": "bd4c6a18623cdc226f3d0298e95c07f438b852c592e83f7f2209d886c57f8193",
-    ".cline/skills/fable-domain/SKILL.md": "9dec91f1b41721f464e935a527d7e1aa5de6d978cb206c2e8b8a23d81ae0cfbf",
-    ".cline/skills/fable-judge/SKILL.md": "218f9befa740128352a9ce0b77e800b72ffd87cd30462a2b8f1633d0e7786207",
-    ".cline/skills/fable-loop/SKILL.md": "7f023a9463120b34e9b391d16e61f13c19b0477536021c0671704ddcf1d571d9",
-    ".cline/skills/fable-method/SKILL.md": "c244458b31caa432c09a3785a631a02f4213e2cbaee7996b014925e7f8f26a43",
+    ".cline/skills/fable-domain/SKILL.md": "f24ddfa9fb41e9689f78ac3c49b3ca4f4d70cf5f18595cfa182eb4b8f375d8fc",
+    ".cline/skills/fable-judge/SKILL.md": "d8e0014b2ad718ee64c3c9d6d8e61f717c2ff0cb8a5617f156db486e20568f2f",
+    ".cline/skills/fable-loop/SKILL.md": "601557668bb0511b427949184f425b31774913cd4a46e17154cb6a1b699a81aa",
+    ".cline/skills/fable-method/SKILL.md": "7078294c789d5da8c10b638fbe9b6a8e6ed8c4e7d9543adb8a2ac2d5037ca3c7",
     ".cline/skills/fix-vision/SKILL.md": "72b75a7c077145d52f85753d79a91f3bc9a83f482e87a1c0d5f83c9376f8413b",
-    ".cline/skills/guarded-loop/SKILL.md": "55510986ec164bf9a13a64ddb49651bf78b00e2f2dd0da78dbff6777e89df597",
+    ".cline/skills/guarded-loop/SKILL.md": "6001163efbace4bcd833e888198e1a1691ba5ad3fbf63e3053d4f68434bf2890",
     ".cline/skills/help-kaif/SKILL.md": "fddd9dd5efc69a4c95229636475273c845d6c33c68cd65d1f972b8fcaa10c9cb",
     ".cline/skills/interview/SKILL.md": "c48f25b58b53f3c32796b306f5c71e5527b1db23fa2844ad6cd125c46fbe33dd",
     ".cline/skills/kaif-fork/SKILL.md": "4941992f03d3bc1e51d95e45c3a5276291630464ae5b6ba1659c9ac3efb69e04",
-    ".cline/skills/kaif-go/SKILL.md": "290b4659b9e5a43e89c5a2a3c2c15c36563192ed66932067df02742c9a18b3c1",
+    ".cline/skills/kaif-go/SKILL.md": "49a91fef52c835826eca91551e163e4e8d33388fb9cbdcb6066c357dbc285b69",
     ".cline/skills/kaif-remove/SKILL.md": "6072f5ba30918fdd5e5578a613c3633daa3bb98c6f6f16bc5ab0c58f042a8b70",
     ".cline/skills/kaif-switch-origin/SKILL.md": "83582e37ac4915eafaed1c3dabbb89c7f8a5f209f62ea0785e4a116fc4d53f72",
-    ".cline/skills/kaif-update/SKILL.md": "828ce121d21084e8fcb0f6feeb2bb834fb43b34a7326971478fd3d5819352e72",
+    ".cline/skills/kaif-update/SKILL.md": "bd7d843baa14c5042242405198412130ef1704a1ce92c6ba9496d8bef2f21eaf",
     ".cline/skills/kaif-version/SKILL.md": "3d66f2b39c36ce105390dc1e104574a13d45a7d1de7b4f1beeb4a7c2d571fdd5",
-    ".cline/skills/nightloop/SKILL.md": "aaac0eb29c6e84b34a71e8c0a26ec3b2549a998bf04909a04f533f321306f4e4",
-    ".cline/skills/owner-reviews/SKILL.md": "fa1830fcf261543d714380318b054971b224c96364b94837d666f9067c439d76",
-    ".cline/skills/owner-voice/SKILL.md": "0a1dd838f53e78558876bca07774a5b9685549383ae21aacdc6093f7755942d1",
+    ".cline/skills/nightloop/SKILL.md": "3b960c2510d829464cd45b9d18f2567d36bbe97e2ce09ace8cd8a123e9c17483",
+    ".cline/skills/owner-reviews/SKILL.md": "ad45b02bb525905a720e91188cf10537cd7c35ca3ec7228a996e3c1d9807e6f0",
+    ".cline/skills/owner-voice/SKILL.md": "ecc45764494f7a66eb500bed778c856906597e39182134635838354d45f5f795",
     ".cline/skills/pause/SKILL.md": "f796c0332043cfdc8268bc5ce01f3e79bad6b0e314d1eb97d74d84a5e12019c3",
-    ".cline/skills/plan-epic/SKILL.md": "de558f44647c2a5f3ddc955e1d8164c19698596982f56dd55a64319907182ad4",
-    ".cline/skills/plan-task/SKILL.md": "fe62c093467b5c034c9a5cc78f938141977e579232c590b1ac977c3126dbd127",
+    ".cline/skills/plan-epic/SKILL.md": "7588a298240d3f3e4cdb4ab26b2a2bf8a9bc888493cd70ba4fde23095612f426",
+    ".cline/skills/plan-task/SKILL.md": "c4f8ef732c70ff1f73a88adaf7f6b1646f1494c3881a5a1cd3288301bfe38ba2",
     ".cline/skills/propose-idea/SKILL.md": "e7b4061eb9f0e0c8e35095c59ac59689afc7a3c597cfa4c8007a709381e4e49b",
     ".cline/skills/refresh-context/SKILL.md": "edf40fbfee25846f8143ba56caf7068a59c88af1e6c472c177bb4ab3020c6e2b",
-    ".cline/skills/release/SKILL.md": "98a3c47e41a7d2ba9b2ed8fccf88e9032d8c7462dad6145665eb71da2bca684e",
+    ".cline/skills/release/SKILL.md": "8f564c8a0f827c11b67e2dbd64f296d23fa3422313764c885b7178961bf1e2b7",
     ".cline/skills/report-bug/SKILL.md": "e4ca365f6cfb515eb5d8a4a8a7908e211e22166dd52e57022a0cabb785da4689",
-    ".cline/skills/resume/SKILL.md": "de36e6cf97d8ded813d9ec18a428090b5a6492beef9ed01ec50d6bf828a71c1b",
+    ".cline/skills/resume/SKILL.md": "2726b6bba658ecc6748e4f45a0e48cc4d5efb0de2be6820823a5ee028b265d80",
     ".cline/skills/revision/SKILL.md": "052a0e71177ec6c12b37ff8cddce3233b7dfd85c5dda794124dc6a3933d48711",
-    ".cline/skills/team-deployment/SKILL.md": "38ad57c8a82b608d19eced4804b31ffa642e66b207b8557bbc33431b544bbb48",
+    ".cline/skills/russian-writing/SKILL.md": "fefaa4c28953e551e94570178b17e2d426f03920900fa2d2ca2760be143c0c74",
+    ".cline/skills/sleep-project-consolidation/SKILL.md": "23fae316baf20bf786239c7a2858e7a8b7a4b82b1984e21d7b4fdfad78b0d04d",
+    ".cline/skills/strict-code-review/SKILL.md": "0d0cff7f7ef86c9f0e359e1f8b01e202ae57f3a86977fbaf8172780ab56c97b3",
+    ".cline/skills/team-deployment/SKILL.md": "925fca7527930c9dab7b8cabbb549c37f7085003ee96e4b0b5f4ccff52d953e0",
     ".cline/skills/what-next/SKILL.md": "be80193e2e1434d9c7e19ac0f19c846f34f9d777299c516c6b158211d7021128",
-    ".roo/commands/autoloop.md": "feb48a24e559146674b9cde31ef1ab0dcae7cfd2d728e78d764ff82f04c12165",
+    ".roo/commands/autoloop.md": "b202bbc87d99499462fe28ad6a13d77ab7935a76576f60235273688c2249babf",
     ".roo/commands/bug-research.md": "7eb5e97eb320175f5c14790142a030a73e7d3f7806d36c60cf83a14066f60ce8",
     ".roo/commands/check-backlog.md": "d43aa2cc1851fd58ada7caef3080c7255ad8b65e6bf7ac7a46e199af5ac173a0",
-    ".roo/commands/code-revision.md": "01b18a043fd6dfaefebe6993d615adce874ae5900c296e7c93ab6348d15aed0c",
-    ".roo/commands/dayloop.md": "c5f574ed3a8bab053fc08bfe5ae2cbd15e3158097b51a5ef3a18e29177478fef",
-    ".roo/commands/derive-styleguide.md": "30017b4a38d9deafbc0bf8c2cc7d80e43895fdfa997482fe3d8066eb9942c8eb",
-    ".roo/commands/end-chat-force.md": "bea06a83731c820c52f43a93edba1943425213328762b87d67aa7803d38a27cc",
-    ".roo/commands/end-chat-soft.md": "b43c3d6d753e9be63cb741f185f6dbe49baad5153a4cca1150de797d2ae8e38c",
+    ".roo/commands/code-revision.md": "664f9e37880a5a061fa4ebf802f5aa11c01d6bbca17d798c7c8bc8fbd54c957c",
+    ".roo/commands/dayloop.md": "0ede5189ecfa568228ae6eac68092810b77dc4aaea88764600dc66f56b3baf46",
+    ".roo/commands/derive-styleguide.md": "0d85544db525b2926855d5d7795b45b5c7d0a215afedae539184cb6b33e5a4ad",
+    ".roo/commands/end-chat-force.md": "4d062e9b0a0c1e6fdaac7745558063ae635a767fde1bd08f05dffd4cd1f216c8",
+    ".roo/commands/end-chat-soft.md": "2b5911165731e0cc8c7c08cc3390b7129d8314f9ed07b4d08867b916699497ea",
     ".roo/commands/experience.md": "dca95c0a8d16ed31ea82601c1855648d8cf9f7031e185990907fadbbf4480b70",
-    ".roo/commands/fable-domain.md": "13349bfd690c8422780c4482906c82857afc548b223053684e733dccd7d25cfc",
-    ".roo/commands/fable-judge.md": "12e38e824c67b3a15f83465cd36861eafd57d976a0750bce7b1ae0e7193cc423",
-    ".roo/commands/fable-loop.md": "a9897070e172c09bc87cffb25ab01a21ba1b9b256330f92443ddbf6b69341d7f",
-    ".roo/commands/fable-method.md": "4a198d3f8cfda84a84d70d92fdc1edc9fe6d5ee105d3fbfba30aaeed21e51b8b",
+    ".roo/commands/fable-domain.md": "3e21e02bd80438f5e534b4be9bfa67b6b384050b2ac2467735b0bd89f9cb712e",
+    ".roo/commands/fable-judge.md": "f0e7bee57950f788f7217ac63d95d2f313886b764005f7504b7213bb2d7b4053",
+    ".roo/commands/fable-loop.md": "8151737335e82c29bdef878f9ec7ff9a568eb27546995b537f21aea00587dd22",
+    ".roo/commands/fable-method.md": "e93161fac9d30ebaf58cdf1412c7dbd87b6d1d659e583480e0ec8feda44ef53e",
     ".roo/commands/fix-vision.md": "c7ab89b35d5f75b3f8f6e6b9c334d1a3934db6e3192ca12d68639e0354003155",
-    ".roo/commands/guarded-loop.md": "9d164a968c460ac03616b60dd0ae06a567ed17469e63a84406662993166bf018",
+    ".roo/commands/guarded-loop.md": "8eed6b82bab9e5cc3b2123b20c8c49a9398975064c289031e7de63de5d24f532",
     ".roo/commands/help-kaif.md": "8690910ccb8f5020b3a51f20f7365760b94099f55a2c836b5137b2e179965c53",
     ".roo/commands/interview.md": "628cdf83f8f6cd4ca1818c7b67cabd913b21ec3e887b9f43da7fdb8c0a2ffaed",
     ".roo/commands/kaif-fork.md": "7c7703524759c89dc2234389ac321130a8a4a1047041268ede0c2683bba1c7ae",
-    ".roo/commands/kaif-go.md": "76f773c172a7b01a03fb5ce95bec1975340753801e7444a9dffd0b0ae3030e02",
+    ".roo/commands/kaif-go.md": "08056d2a088294890f59e5af747c99810f8b741bbf8700096594bd4d2b857800",
     ".roo/commands/kaif-remove.md": "8a7489682c35ca2e9f50c175a472430d10c275caefefb5ddecb26213ac7a4565",
     ".roo/commands/kaif-switch-origin.md": "ada0eaba04331a9c71696b294720c93b5d702c52444e3d8e8302105a794a2a9e",
-    ".roo/commands/kaif-update.md": "c3c7fccacc0cddf9c32260ce06432f0918b5e926ef492511d80d23217caac4f5",
+    ".roo/commands/kaif-update.md": "1142cf9eea8db63a0c8889b578016636c66fe94fe57f3640019c4678a7710f53",
     ".roo/commands/kaif-version.md": "ed581600bde869b62f2996fc4b4eca1203fa8d48e5b29530401c11aed03195e0",
-    ".roo/commands/nightloop.md": "24b0dd6deda3001376e71f89b1704ea811ed7d7bffd73ed9947d5323915baaaa",
-    ".roo/commands/owner-reviews.md": "4a22975d85be5aa5546310d5c043cdb76936f21a792c9ab4cb40d0bf61d2e16a",
-    ".roo/commands/owner-voice.md": "702c141d94d168019236d4865837de4a750a173b116e7b2e3d9367909d761401",
+    ".roo/commands/nightloop.md": "7d2ae5e677c1628a9fcf4edfcd42415d5b75ccc3d590cdf817f2196edce3ad17",
+    ".roo/commands/owner-reviews.md": "d3d2c3c06e12e834b20f5a8a1d9a5a4096fdebd722cc14d0dfdc986f1c1dd460",
+    ".roo/commands/owner-voice.md": "fcd26f9dca699e9b89bb5b7072a7d04942d6b9243bca74fe7d424c05a8971c62",
     ".roo/commands/pause.md": "c872e379b1a86984eb7d5ce059ad74d86e6c52aa4eacdb207b3f8e828de56ba6",
-    ".roo/commands/plan-epic.md": "192f108bcbcdc2a9f66918315ebb372e03e21bb9483ba5a5bdeb4d64a61fb088",
-    ".roo/commands/plan-task.md": "be177244c9a014f8d2e8c7ad228b07fb138a9b64979ab58e682fd37e6573338c",
+    ".roo/commands/plan-epic.md": "b68d927631ece230682f015aa798bff9435e67b7eb945557dedb780485cf1829",
+    ".roo/commands/plan-task.md": "00db34ce548b34a18074369c2398257ef8ae51714657f0fe6ff88657930397d2",
     ".roo/commands/propose-idea.md": "8a60f3b3764928755e20fbc3b8b13f7866d7277298054d75d2f7867608475659",
     ".roo/commands/refresh-context.md": "482676710d4ca2088d410235c3e6c5a74ceb88884ebe0f9fa10f255d98ee5675",
-    ".roo/commands/release.md": "1122b24b1fb9fd17927376a8cf2175a254e6479e9a2e80317d52ac9f8917b801",
+    ".roo/commands/release.md": "ec6b2f142eca03e1726bbeea9f2c90ac1109249683aa30eaec2225d0c0aa7170",
     ".roo/commands/report-bug.md": "e60ffbbe1aa15adb766bb028bc25bbd12c205ba631843c212616f2f3fd765e47",
-    ".roo/commands/resume.md": "bcf25e33f68d9ff0e34dc65b5b86718cc46589912e1d54fcf5285dfe7c3e20ec",
+    ".roo/commands/resume.md": "b353bdae834843da1402947c91f38a88fb092677b82cfef383f1c1c140ef7bbf",
     ".roo/commands/revision.md": "2d435669f784bd69847dc6ce7deefa67c9c8753c2d1ba896899c65a1bb92a9dd",
-    ".roo/commands/team-deployment.md": "433ca8b89aff4d3d62d43e6a46b6d57613c5e4c748133ec1bdc7f857c484e7a4",
-    ".roo/commands/what-next.md": "672667a45a3d96be290536a51e68e485f99a27173f52841eb799e9c2ff3a525e",
-    ".roo/rules/kaif.md": "3d5da7a78fb9450992caa220d88b9b36a16683a4920e13dca3d6aa1ea01bffcd",
-    ".clinerules/kaif.md": "f1afb852cd6f0c046d8901dd62a84d64b6f5b79e5521c016ccfbf95abd70569e",
-    "CLAUDE.md": "7ee45f5136ba1093a08ed6d9c57dbd168af956ff1e03584dbb2a572b63657981"
+    ".roo/commands/russian-writing.md": "eac61bbdead5d8ff0b1ade310ad650b399b26f4c1cc18c3dd354b9deb8156b1d",
+    ".roo/commands/sleep-project-consolidation.md": "642ca58bde77fecac8f46be208dca403563a2841013ea82f725ff8a80d1ba7bc",
+    ".roo/commands/strict-code-review.md": "2a459b83f5edd5bfdfa252be436faf7de6a1915fdcf2aa711fe26d80c25ecbc9",
+    ".roo/commands/team-deployment.md": "2b52f3023e942b8d257fbe75530a8c6d4f5dfab4365239b43c6fbcf99c8dc64b",
+    ".roo/commands/what-next.md": "672667a45a3d96be290536a51e68e485f99a27173f52841eb799e9c2ff3a525e"
   },
   "templateShas": {
-    "AGENT_GUIDE.md": "e9f7eb15e78866252c754af2fa3dd1069274befb1d4ea4e4e779db27a7d37f8b",
-    "PHILOSOPHY.md": "e4e6be997c8dd9bb38a33e6d145d8d73b4a36fb570e2789d8958c7db204e9550",
-    "BUG_FIXING_FRAMEWORK.md": "1a1f5cb05490565acf8e0b44e2de668285a97105bfe0c58a9612dccb8dc7a21a",
-    "TESTING_FRAMEWORK.md": "50f7c98cd4b9c1bf532ba3f8220672b0a0b9954c3a6f5d57562bd845595954a0",
+    "AGENT_GUIDE.md": "5afd7440ccb466df67f90f7efc930901755de5e29b117bdf23a64b87fa4bef62",
+    "PHILOSOPHY.md": "3cdedc756fd3dad6f863fbe1976b59e7087dfd6c97a26a2a2c333fb91fc0b5f6",
+    "BUG_FIXING_FRAMEWORK.md": "225d74b26033e03ba87759cf0978302790a57b1f94c610c215fe30bd2b3835fa",
+    "TESTING_FRAMEWORK.md": "f6abc06def79269ff54c23a0ee31b25a21e8ccb3a7047a602e6f62cd80c27e1c",
     "REQUIREMENTS_FRAMEWORK.md": "d504c819657dbda045fe5c58f7398dfd2f831d4a3725c9e4a21326b4f713ee0a",
     "STATUS.md": "16a396bc9584f121f17e5a86029f1cd7b0cdb920d436e8da7ad48bcedb49ba45",
     "PROJECT_HISTORY.md": "5e2bd579bb2cb688f5c2d708c0dc3a4ee6a7c8d70b889bc767df73058f441bdb",
     "EXPERIENCE.md": "0d978257ab4316c47c68300662c477f36105a737f69fc0f365b21ffc613ae387",
     "GOAL.md": "99a8d8ece9e8aa0221f2b6b8e72ba9ed9b9b86ea2dc75368aea83b830e6c7fb9",
     "MASTER_PLAN.md": "7ff64daae7ca6b67b08b273b3399b7d08803707d03cc318a7f1322e6c50914b1",
-    "PROJECT_STRUCTURE_EXTERNAL_MAP.md": "9b573a87933929fcb98b868fbe719de8ad5de9649d12546ee57d70c763688270",
-    "PROJECT_ARCHITECTURE_INTERNAL_MAP.md": "39b78b09acca43efe04ca23a39075eafe0a88a8c02bc56f227cc6b70fa26f73f",
-    "KAIF_FRAMEWORK.md": "cab1925b4e3bbe9c513424ff96dc9055d081360c1b1261733694e0897142b7a9",
-    ".kaif/KAIF_REFERENCE.md": "068736de87c85b593d9e991d8a870d8fb8f4edb0189e33bde23bf0859f0c1559",
+    "PROJECT_STRUCTURE_EXTERNAL_MAP.md": "7214917463a0cd3872a3864d4ea672a71ee0366b160b99e4c8e93159970db609",
+    "PROJECT_ARCHITECTURE_INTERNAL_MAP.md": "04a0a155e8a5ce8fa6ca520b527082707902e0b5d4e419ce9948b74bb61fb753",
+    "KAIF_FRAMEWORK.md": "131c97d88898845e270ae519e64089b5fe58fbb70038b58e33afedbe5f561246",
+    ".kaif/KAIF_REFERENCE.md": "32e3b48484a1c3340a38f42a41fc3a68957c34cebe803cc55bdba3a1bf1dd325",
     "plans/README.md": "3762a91299483bab753477a78c3a1b06858a15ad59a416195dd33d4157b33093",
     "ideas/README.md": "3b347bdae725aa12b8c6b7583a098a3f17086d09ad79575d6105eb72387d6298",
     "bugs/README.md": "5ab0d5535b1821cbdb3e9151dc5d76ae2baad9fda6f31f1a81ed9ee7904e1759",
@@ -536,61 +682,68 @@
     "interviews/README.md": "9824c90f7bd44a87b7a6b3b75c2b30212dbdc751527450968ba857eee96c5269",
     "homeworks/README.md": "d80a4ea909fbe9882b7ca01fd16388b70b6feb535d98ab6f3fe51307334984cd",
     "reports/README.md": "bffca1825e907e457858ab601a8b086639c6133fd23259278d53648434a97b90",
-    ".claude/skills/autoloop/SKILL.md": "c0d221d8195b12651c66c47b5075740d67299f7fbc2666f8c7f461fbd07c9f91",
-    ".claude/skills/bug-research/SKILL.md": "711cefbda345cda85c7d434a8579e962cb59d454ee0d8cb20d70fdc6c8adac33",
-    ".claude/skills/check-backlog/SKILL.md": "57f398d307887c209bf742ce9f33241b1c719b30895502cfc7fd458bbd5a5463",
-    ".claude/skills/code-revision/SKILL.md": "2e61d9a70f35c83273c221804d27d4078e5eb80dd274eec82aab03b846c212ea",
-    ".claude/skills/code-revision/references/audit-report-template.md": "4007d106cf442a6495b4bddc7504209d969d45d5780517f0f6eaa649a4838a43",
-    ".claude/skills/dayloop/SKILL.md": "81e06d148e1627353fef37a533b9abef0ae2eb99920f75b10d4c7d3c972b328c",
-    ".claude/skills/derive-styleguide/SKILL.md": "53abfdea26673258e5845d9479bbfe631a67416aa437c1946dfa5e757680b27f",
-    ".claude/skills/end-chat-force/SKILL.md": "d644ecb3b7285ee099fb11a620b3792285e60cabba797108cb2d76dd53cc7472",
-    ".claude/skills/end-chat-soft/SKILL.md": "95aa52fc650197c11d41eb72b3bfe8ca32f7f860e469a60c6171aadc21221381",
-    ".claude/skills/experience/SKILL.md": "0407e839d52529873fd89a3fd881adcc116bbb584f37d1b27ef00cdfa7619ea1",
-    ".claude/skills/fable-domain/SKILL.md": "2e91bd86140fc039fdd536b057bcb24e87827e50372d6de2a0952ca038d221bc",
-    ".claude/skills/fable-judge/SKILL.md": "218f9befa740128352a9ce0b77e800b72ffd87cd30462a2b8f1633d0e7786207",
-    ".claude/skills/fable-loop/SKILL.md": "e67ea3e3138e2e72431809d62be4f8a25dfdf34e49a1d4493ff35ee92e2e2e8b",
-    ".claude/skills/fable-method/SKILL.md": "c244458b31caa432c09a3785a631a02f4213e2cbaee7996b014925e7f8f26a43",
-    ".claude/skills/fable-method/references/examples.md": "38164477dc5de3b98fb7167e8683c6eb2241b7aa54d802aabbed4154f24f38b3",
-    ".claude/skills/fable-method/references/failure-modes.md": "61e2130f7af1a8db4a7e93ac1aa8bfc07aa408baf9fcea2e431a63338d2aada6",
-    ".claude/skills/fable-method/references/flowcharts.md": "27f01ed71ea0c4e3bf4c3e453f2205006c4ae5f2ef0d695dc78561f2c49e2122",
-    ".claude/skills/fix-vision/SKILL.md": "3f7ae36d6a11d496e2b13a22fd85515f34f51f25f9e3b92bc602593ccc9b1fe8",
-    ".claude/skills/guarded-loop/SKILL.md": "55510986ec164bf9a13a64ddb49651bf78b00e2f2dd0da78dbff6777e89df597",
-    ".claude/skills/help-kaif/SKILL.md": "fd952fe9dbcc451bc59f44bc0ba151c82f04c19436ca78d195829912c75ec508",
-    ".claude/skills/interview/SKILL.md": "e40eb513e5cd5c6704199e8ac7f1530b34aeff193d983ca655f2d526d88460b3",
-    ".claude/skills/kaif-fork/SKILL.md": "61823f1f02109ee9bde41d0194ada5a531577b636283d1e0fd3665fbff857268",
-    ".claude/skills/kaif-go/SKILL.md": "290b4659b9e5a43e89c5a2a3c2c15c36563192ed66932067df02742c9a18b3c1",
-    ".claude/skills/kaif-remove/SKILL.md": "e99761fee6319d5958f30f2d3e3154bb406b3d07a9126b1fa85c554bdfd8de97",
-    ".claude/skills/kaif-switch-origin/SKILL.md": "7f11eceb3cfdba7d80a2b3603453445d8dca4d66e8f522fac6cbd1c6f820e629",
-    ".claude/skills/kaif-update/SKILL.md": "671f74e7b4d39efa3d813dbdabb525045a8457f6bbb452c6bf6138d72f0916ba",
-    ".claude/skills/kaif-version/SKILL.md": "cad4b700ac7b09ca42a2b49ff3d20ca266d104f5247aca8e4f01eccbcbd73cda",
-    ".claude/skills/nightloop/SKILL.md": "0b4828dcdf2014d8872f3fe8a6d10430963cd1d10e661f52f7ad95cf33ee2f84",
-    ".claude/skills/owner-reviews/SKILL.md": "fa1830fcf261543d714380318b054971b224c96364b94837d666f9067c439d76",
-    ".claude/skills/owner-voice/SKILL.md": "0a1dd838f53e78558876bca07774a5b9685549383ae21aacdc6093f7755942d1",
-    ".claude/skills/pause/SKILL.md": "92878a5fb9bf46a682635d64feec8af9250d8b60339bc008e8f8342b65a2b696",
-    ".claude/skills/plan-epic/SKILL.md": "de558f44647c2a5f3ddc955e1d8164c19698596982f56dd55a64319907182ad4",
-    ".claude/skills/plan-task/SKILL.md": "fe62c093467b5c034c9a5cc78f938141977e579232c590b1ac977c3126dbd127",
-    ".claude/skills/propose-idea/SKILL.md": "53f0cdc91dd05d96516cc52a65c10d015eb336d75adc490a6762634d5d45c055",
-    ".claude/skills/refresh-context/SKILL.md": "5024fb893e5e8669b9c3bf594c80c75a8bc9227afcb489b764527a56354c4d51",
-    ".claude/skills/release/SKILL.md": "31b473942d5a1f5d160c4768ea008204377e42e12b5cd11c48a84027b78b328f",
-    ".claude/skills/report-bug/SKILL.md": "1b7b552264a2405c97d7bb7eec90bcdd0d7534d542ddb50e8d4271dd083f7d9c",
-    ".claude/skills/resume/SKILL.md": "42c2bd4dd233ba30bf4a45fe8eb76fa875d91608edfd141364d525c808ac9b05",
-    ".claude/skills/revision/SKILL.md": "7b1a378e823786c31c52d2e8f62ebdc7314e9d0981639c923729e3b1705b1913",
-    ".claude/skills/team-deployment/SKILL.md": "38ad57c8a82b608d19eced4804b31ffa642e66b207b8557bbc33431b544bbb48",
-    ".claude/skills/team-deployment/references/team-adopt.md": "4e32fbc49c205b09b7718fb3a39149c72b707130a39516bac17c2d89f42bf035",
-    ".claude/skills/team-deployment/references/team-ci-template.md": "3b3dea30974719e216fe93a1525dd648dcbddef86258be38a133a507979fd42a",
-    ".claude/skills/team-deployment/references/team-constitution-template.md": "d2be2c4cf1f2e518f4a66278c4cea9c56a807a4592317b0dcc260c6464b0ab0a",
-    ".claude/skills/team-deployment/references/team-roles-library.md": "9195c4e746fb03b0e520422277e9c1a4ee0e2396370690142fbba5d8efca1cab",
-    ".claude/skills/team-deployment/references/team-status-board-template.md": "d89918d120560d9cfcc88c6dce0539cffc2105087e62bb664b223616e2efa645",
-    ".claude/skills/what-next/SKILL.md": "c2301cdf04e8e9333831011cf140f5290b140375f2145659ba977a2000d26417",
+    ".kaif/skills-canonical/autoloop/SKILL.md": "974464b8cc0d1e500e0d1e4d863343c2fc8bf3770f13f872658dd9177e6f1dc5",
+    ".kaif/skills-canonical/autoloop/references/watchdog.md": "2cb5c25e0a628ccb5bfb295adf97704f25db9495e2e5c986a845889e2d2b3e1c",
+    ".kaif/skills-canonical/bug-research/SKILL.md": "1cb71dd55ea05d39d824d2eebd4a482b64dfd653b51b337da732de06d1653868",
+    ".kaif/skills-canonical/check-backlog/SKILL.md": "7dcdd449324993f54ed996c5bce786c9e7c38c537277bcb91d72e5735e072d29",
+    ".kaif/skills-canonical/code-revision/SKILL.md": "36ea79558c16017fd4c9941e48303faad928061c59520157c534a437b626c3ab",
+    ".kaif/skills-canonical/code-revision/references/audit-report-template.md": "4007d106cf442a6495b4bddc7504209d969d45d5780517f0f6eaa649a4838a43",
+    ".kaif/skills-canonical/dayloop/SKILL.md": "e98ab25b1b73f397932a1a37715dec7229d527aeb05caf705d78e809d30466e8",
+    ".kaif/skills-canonical/derive-styleguide/SKILL.md": "38495ff02d94d94b3ad685277197ab210c12e3e4f9d6faf1fbf0dddf5c718721",
+    ".kaif/skills-canonical/end-chat-force/SKILL.md": "b7f5365ee6b3286ad762b5f2ad41c353d98fc553e464dd9751d6d8ff9920ca96",
+    ".kaif/skills-canonical/end-chat-soft/SKILL.md": "1a577147d574d66b42026608e32f7feae2b6e564aea2c74f862a08a7fddb1044",
+    ".kaif/skills-canonical/experience/SKILL.md": "4510b66d3608dade480680398eab3b2c0689dba3e59e9fed3c6a99dc7416dcf1",
+    ".kaif/skills-canonical/fable-domain/SKILL.md": "f24ddfa9fb41e9689f78ac3c49b3ca4f4d70cf5f18595cfa182eb4b8f375d8fc",
+    ".kaif/skills-canonical/fable-judge/SKILL.md": "d8e0014b2ad718ee64c3c9d6d8e61f717c2ff0cb8a5617f156db486e20568f2f",
+    ".kaif/skills-canonical/fable-loop/SKILL.md": "601557668bb0511b427949184f425b31774913cd4a46e17154cb6a1b699a81aa",
+    ".kaif/skills-canonical/fable-method/SKILL.md": "7078294c789d5da8c10b638fbe9b6a8e6ed8c4e7d9543adb8a2ac2d5037ca3c7",
+    ".kaif/skills-canonical/fable-method/references/examples.md": "38164477dc5de3b98fb7167e8683c6eb2241b7aa54d802aabbed4154f24f38b3",
+    ".kaif/skills-canonical/fable-method/references/failure-modes.md": "61e2130f7af1a8db4a7e93ac1aa8bfc07aa408baf9fcea2e431a63338d2aada6",
+    ".kaif/skills-canonical/fable-method/references/flowcharts.md": "27f01ed71ea0c4e3bf4c3e453f2205006c4ae5f2ef0d695dc78561f2c49e2122",
+    ".kaif/skills-canonical/fix-vision/SKILL.md": "8a129b08d201e501271b99f1d62c333fac6395160d8aaea11c250f658fcde9a6",
+    ".kaif/skills-canonical/guarded-loop/SKILL.md": "b4e2e9943a63dabeb8214adbd7967a618e8ec0243092a5a652f3094231bbcfc8",
+    ".kaif/skills-canonical/help-kaif/SKILL.md": "9c38a37f9856a88988f76e0fb6ff1095b5f7f840bffc00fcbee86038cc18e323",
+    ".kaif/skills-canonical/interview/SKILL.md": "dd5eed3de0134440f90c6dc5e70e2b572248b5f50c8f4710da6c9f2f970204e9",
+    ".kaif/skills-canonical/kaif-fork/SKILL.md": "622e1399cc06c840030d6b96d114b46f2f150cf606fc2c8045f06fd662e3708b",
+    ".kaif/skills-canonical/kaif-go/SKILL.md": "49a91fef52c835826eca91551e163e4e8d33388fb9cbdcb6066c357dbc285b69",
+    ".kaif/skills-canonical/kaif-remove/SKILL.md": "5ddc3141d4dc2bad80b2c5657def0fee5bf2f7fc9aa88af95c38461a88dc5c3d",
+    ".kaif/skills-canonical/kaif-switch-origin/SKILL.md": "2138d1b1482dfe95f7a7d6e2f93a80853af3f58f22aa5f2a25f0c904bd55d4dc",
+    ".kaif/skills-canonical/kaif-update/SKILL.md": "1e24882c2a3234977c7f8ae9e026ba1dad7b9b7f4ba4799aeecdd24dc131bdff",
+    ".kaif/skills-canonical/kaif-version/SKILL.md": "e8a79827da83969c83a40506152a82a3f59df6a078fad3e352e34ee027b0aa79",
+    ".kaif/skills-canonical/nightloop/SKILL.md": "f50c2b3e3de9fa126e59283249f308318bac4ea9ccf280b50ad099f1a57b7c8b",
+    ".kaif/skills-canonical/owner-reviews/SKILL.md": "ad45b02bb525905a720e91188cf10537cd7c35ca3ec7228a996e3c1d9807e6f0",
+    ".kaif/skills-canonical/owner-voice/SKILL.md": "ecc45764494f7a66eb500bed778c856906597e39182134635838354d45f5f795",
+    ".kaif/skills-canonical/pause/SKILL.md": "76e597fed3d097d5422aeafa761bf169847c488f7377dcd6c464583e66e973e4",
+    ".kaif/skills-canonical/plan-epic/SKILL.md": "7588a298240d3f3e4cdb4ab26b2a2bf8a9bc888493cd70ba4fde23095612f426",
+    ".kaif/skills-canonical/plan-task/SKILL.md": "c4f8ef732c70ff1f73a88adaf7f6b1646f1494c3881a5a1cd3288301bfe38ba2",
+    ".kaif/skills-canonical/propose-idea/SKILL.md": "b90fb5ada47d6dcbd25b390f49cdf64f6751f518616359a4a9f095582fe5305c",
+    ".kaif/skills-canonical/refresh-context/SKILL.md": "c313b43b6d1770ebb98a56576f968f390484842acb949c1f8adeb46d008ae469",
+    ".kaif/skills-canonical/release/SKILL.md": "529d94da9fcb84d9960ff12a259e37ebb1bc2e145ab938a4abcce02bd0e5ee2d",
+    ".kaif/skills-canonical/report-bug/SKILL.md": "f1d8f963959da03dcd8a2811ae488776a664f54dca74b44758d46ec24164f10a",
+    ".kaif/skills-canonical/resume/SKILL.md": "75d091b4fee1e489c29708c3f38a683a69acc396cf9b87fe24377676ce0a9f7c",
+    ".kaif/skills-canonical/revision/SKILL.md": "bcadf491c693b54ab823382acb2364bd32b1ac191648899160eec01e08b575f8",
+    ".kaif/skills-canonical/russian-writing/SKILL.md": "fefaa4c28953e551e94570178b17e2d426f03920900fa2d2ca2760be143c0c74",
+    ".kaif/skills-canonical/russian-writing/references/russian-rules.md": "393c74bc9ab503600642b97d7e4a2368486fa67f66789e781c1017ee77ff6e0e",
+    ".kaif/skills-canonical/russian-writing/references/russian-writing-guide.md": "6f24ab153f3ed29b6011efb5e7bb456aaa54ce5af40d08a1227789091bc240a0",
+    ".kaif/skills-canonical/sleep-project-consolidation/SKILL.md": "23fae316baf20bf786239c7a2858e7a8b7a4b82b1984e21d7b4fdfad78b0d04d",
+    ".kaif/skills-canonical/strict-code-review/SKILL.md": "0d0cff7f7ef86c9f0e359e1f8b01e202ae57f3a86977fbaf8172780ab56c97b3",
+    ".kaif/skills-canonical/team-deployment/SKILL.md": "925fca7527930c9dab7b8cabbb549c37f7085003ee96e4b0b5f4ccff52d953e0",
+    ".kaif/skills-canonical/team-deployment/references/team-adopt.md": "4e32fbc49c205b09b7718fb3a39149c72b707130a39516bac17c2d89f42bf035",
+    ".kaif/skills-canonical/team-deployment/references/team-ci-template.md": "3b3dea30974719e216fe93a1525dd648dcbddef86258be38a133a507979fd42a",
+    ".kaif/skills-canonical/team-deployment/references/team-constitution-template.md": "a093ed260c2e5d946bbdf0e2cb139885cb30f948d090d06ae2f6cc0c699de603",
+    ".kaif/skills-canonical/team-deployment/references/team-roles-library.md": "9195c4e746fb03b0e520422277e9c1a4ee0e2396370690142fbba5d8efca1cab",
+    ".kaif/skills-canonical/team-deployment/references/team-status-board-template.md": "d89918d120560d9cfcc88c6dce0539cffc2105087e62bb664b223616e2efa645",
+    ".kaif/skills-canonical/what-next/SKILL.md": "f4c613783b385700c6a2f8f7a42a1055decfd461de4da6d03f33731fee1e2a80",
     ".kaif/spheres/business.md": "ce5c298fb0e8011ab80dbe75ed0f8a9e23db90733d6a2705a5b57caf3ee0d883",
     ".kaif/spheres/design.md": "4add89c1c99ba8ebbd9c1563c4df568f635943d8e4694d83a64e7f8d7fe89350",
     ".kaif/spheres/programming.md": "bb81f032c559c0e4862b0e59ae279f9a341ccc317cfa81393283504267a02f59",
     ".kaif/spheres/science.md": "3503ce14dc18bf411796ff5eedd99e6c3357ba3e87157d9a5a771ffe8a2b91a7",
     ".kaif/spheres/_index.md": "4e4a43e793ef10b10512a8670784eab1df25c3c421b357d175d3bd7efd46a32f",
     ".kaif/spheres/_template.md": "5368ed07270c639803ec025ab9161ee5509cd73271f5c2b2e1c382143bd3556c",
-    ".kaif/tools/contour/core.mjs": "438d7749892b63d6e287ff1a7a009fe9ac476802c705aabbe22d051d4e649397",
-    ".kaif/tools/contour/review.mjs": "73c828404934b7e35b979bd3f61271d6081c5ba37a7e6a7b3abbe5e578c80692",
-    ".kaif/tools/contour/texts.mjs": "1976f439c5551f77452faf1e74f33215459d1e937a7aa77c2c3545af407d26c5",
+    ".kaif/tools/contour/core.mjs": "eb8070c2026ab88fbde6f4aa6e2d50a7f5be4ebf0242ba12115c01bebd2024e7",
+    ".kaif/tools/contour/review.mjs": "52d3c22da2c9c66ed4143876d3c4b24f01d47c96e3e1488ff9a2246ed214eb8c",
+    ".kaif/tools/contour/texts.mjs": "fa6868b467d5a9d00b70eaeeee691d8dbe1301de4945ea36cb4e38205fb9843d",
+    ".kaif/tools/contour/voice-soft.mjs": "90542990f8122de00a5f122f20452daf01e5c17464b9fcd0c44a1109898d55ff",
     ".kaif/tools/kaif-attribution-lint.mjs": "4894babf0291357fe5313eb950e9ede528e260be624439700b0b591a3c0ff7a4",
     ".kaif/tools/kaif-canon-lint.mjs": "1c6dbb1b022885f6247a67a5006d88f138eae9ebbe971649647595d812dade4b",
     ".kaif/tools/kaif-experience-lint.mjs": "df7f971692d0598e61b19062ccb8da95488edf66814a9535426169b5db8113db",
@@ -599,24 +752,38 @@
     ".kaif/tools/kaif-ranking-lint.mjs": "b2a64aa624e9ef65e88c72b4d816c31200a8cd46b3616c627b37b069ad95bb73",
     ".kaif/tools/kaif-requirements-lint.mjs": "22ec413b623d0fa0923ee5051c9c293adb8243d06cf24fdc76b8ce1965ab05a4",
     ".kaif/tools/kaif-scenario-lint.mjs": "efb0ea3cb35b89ab56d98738ae4ea79509dc64a65d1295cfa23548f052b43fa4",
-    ".kaif/tools/kaif-testrun-lint.mjs": "02da7262cd314f66e2662ef73cbbb52e8ff10e2022738a89ac6df6703cde3c1e",
-    ".kaif/tools/kaif-voice-lint.mjs": "4922789d70c21790536d0d916e6c135e58c41612ef539e304c38bac29554823f",
-    ".kaif/hooks/prompt-refresh-timer.mjs": "266dbea0970bd9acc814e9832d78d74e2817da2c01d3d7fae001ff8f1b56f23a",
-    ".kaif/hooks/prompt-resume-word.mjs": "f3bbf204f9afaad96f80a8c0f3b3f666d4affe590799c94cba28dc5bc9670e22",
-    ".kaif/hooks/README.md": "b0e672816cfca7937ead3f48d970447af5e195f206426851017c2eac2e12747e",
+    ".kaif/tools/kaif-testrun-lint.mjs": "af1e1870a97a831aa78ecbdb5ff2786177c10b9ca840f2e2f3e4b14712788b69",
+    ".kaif/tools/kaif-voice-lint.mjs": "8dd6e1cfbf9178db751b019733d8d4d3af032b83fe8b2643a27ff7871919b3e5",
+    ".kaif/hooks/clock-now.mjs": "ecaeb4ca12a7d89400aac9410a5b7a5122545cf4937106c9eb11e86fb2c27d37",
+    ".kaif/hooks/codex-context.mjs": "e29740e4756656c09ed5eb3f3ea30b0ef1d790966b51f2e7d05af7e1c9c3c197",
+    ".kaif/hooks/codex-window-state.mjs": "c20bab83b3173986904353f74ab6115215eb8ed002a005c2c0cd6f1641cac7dd",
+    ".kaif/hooks/context-window.mjs": "1d0d7440ee9a68e72775651189cd62bd3382e46bc96fcb0d44b4c3b1bb4a0695",
+    ".kaif/hooks/kimi-config-fragment.toml": "4d9c6e6d949f362c5fd07b1d85c43289adfa17439646234d863b91aa5070b919",
+    ".kaif/hooks/kimi-hook.mjs": "bf142fb8f17003b569948134aa4e3e922ff2a1bcce371aabb8d7fd0bc36f473a",
+    ".kaif/hooks/kimi-permission-call.mjs": "fe65cd2aa81509465271266d1728f3d3fa90b323dae485ff59a574e5d82ffdbb",
+    ".kaif/hooks/kimi-stop.mjs": "c87f15e3203161265c2cd71a16f9957b14c5dc20db7d0f550693144996f8b2d1",
+    ".kaif/hooks/knowledge-moment.mjs": "f1fba8bd57898d7e1195877d11320bea506adb4584d74d7fa5007bbad4c9d627",
+    ".kaif/hooks/prompt-refresh-timer.mjs": "727b93cffb5df18ab9a37a36f5b8b4a04ea02a529e1533e20c8501d855934416",
+    ".kaif/hooks/prompt-resume-word.mjs": "a85b3ad94f575d0b8a481b95fa65847a0bdbba3a530891daa69fcb67915da62e",
+    ".kaif/hooks/README.md": "c2cb3b7bf132757b3fb0fd125c8c59773af3185020f624345d5cb028ef3105f1",
     ".kaif/hooks/sample-antigravity-hooks.json": "d12375900f4c646b74b7dd2961bea068116d6f7b3403a237ee85196aab035450",
-    ".kaif/hooks/sample-codex-hooks.json": "dbb1766c7334b57eb95880f102d2e8d149db8bf59fba008152e2d58062ade24e",
+    ".kaif/hooks/sample-codex-hooks.json": "7ff75f81286d2cab84a6a30cca28439acf19d00917baa7f2d745553578b275f8",
     ".kaif/hooks/sample-copilot-hooks.json": "b4b51ca2ed76584e691f929142ba58342637859390378f71314cf96485068dde",
     ".kaif/hooks/sample-cursor-hooks.json": "b2c05e4f8680f9d4e7756449b2b990efcba5b7277bb439451b074dbe611b6da8",
-    ".kaif/hooks/session-start-refresh.mjs": "841e8f66068ef4f244f9ed8408f0923b3147d8acdb3ca789f27b7b9ba25a36d3",
-    ".kaif/hooks/settings-fragment.json": "2a9fca6c7625cfb87f81a7facd215648bce93f778b7269b3874b171a657db0e9",
-    ".kaif/hooks/stop-status-guard.mjs": "7ad1c74ee78d33b1fb09c72f32c425af3e8bbe44b0269645118851056142b458",
+    ".kaif/hooks/session-start-refresh.mjs": "02615edb95f85921a36fee345bcc324c392363ce3a9312b68fb80003ff8fca54",
+    ".kaif/hooks/settings-fragment.json": "99f97c79f96c07d8a247871927421c9d85e4e9f37bc95b01b7554a0fe6e2c68c",
+    ".kaif/hooks/stop-farewell-capture.mjs": "074c6053ab7ad4869625ccbcaefc34aab8d7377b431abaac512642923a0b9430",
+    ".kaif/hooks/stop-status-guard.mjs": "a55864d0660a21975c56741609ab13d78b2c9f5dd9d59f51a23311a4a094e959",
+    ".kaif/hooks/subagent-preamble.mjs": "273d7066ca7f2c708060604d90c1874713d61add109a62881351f2ce7b4784b1",
+    ".kaif/hooks/test-after-code.mjs": "8306b96345d69af6e55a8648e328aaac88c7674ba162093a97500376ee3984c6",
+    ".kaif/hooks/work-area-knowledge.mjs": "87d3161ea57fd3fd6e0aa27e732b46f615416317b06e36543a0ab285187260b8",
     ".kaif/_owner-voice-template.md": "573cd0d07ec1ea848e4ef60a1b34424965d21db6c9436282d5c86672a4a59d86",
     ".kaif/_testcases-template.md": "5dff0064a26ca6ab8e40bfd5c339a8ea5afd88c2ee1c0487d0e7f6b86d58edfe",
-    ".kaif/_testrun-report-template.md": "baa40abc37ff006d8fd830bc602a2298b8aa52ef54853dee704594a2091a3038",
+    ".kaif/_testrun-report-template.md": "b131750f981cf39bc12d745680fb3d6bd100dce0073c1015e276c60445269938",
     ".kaif/_house-rules-template.md": "fa53752f38c980f5f772ddb547a8dd5ffd247b21164ab5a650666b658b5e2f80",
+    ".kaif/_subagent-brief-template.md": "4d6706d80e796076972f6f19544f25b287e77ccec5774c5f46718b40372f07c0",
     ".kaif/_explain-page-template.html": "39931ddce496641aba11a941df7ceb1d6c0ebf3f74d8ff2da8dfd3b2f8917678",
-    ".kaif/INTERACTIVE_CONTOUR_SPEC.md": "69dcd49da3b5c243a4e864ed12fd7023076f09537eae2a03a25edb3db28bb2d9"
+    ".kaif/INTERACTIVE_CONTOUR_SPEC.md": "c9896391a7b7d4129305e548ac5a6f6f4a786cf59f673ee10025e39ed76d1ebd"
   },
   "moduleShas": {
     "AGENT_GUIDE.md": [
@@ -628,12 +795,12 @@
       {
         "signature": "## 🙏 THE PRAYER BEFORE WORK",
         "class": "static",
-        "sha256": "6acdb3e07c1889f6898382b428dbadbd3c715570f5cbaba662f1ccda0bf61ecc"
+        "sha256": "35de45c0efc16ad3589111f22429c34c67812197e0af14ea8054fea99e7ab60d"
       },
       {
         "signature": "## Before every task — checklist",
         "class": "adaptive",
-        "sha256": "2de77080765e8982f0a84b8c78befd5f85e5d9dd00a71107d2f564466e5619fa"
+        "sha256": "efcb7e2eeb28385f9076005d9251bae1ff17000898940803cb1d66a9763754fc"
       },
       {
         "signature": "### Context router (progressive loading) — read only the slice you need",
@@ -648,7 +815,7 @@
       {
         "signature": "### Context refresh — the re-read rule and its witness",
         "class": "static",
-        "sha256": "c107de37182f232e1931ecde11797ea0d257a84d48e5d264a04fb18df85cec81"
+        "sha256": "48f158ebbc58fc33817c32c0a3320b6236a4d1db92875ea334d98ff90a197c51"
       },
       {
         "signature": "### Environment dossier — the agent knows its machine from its own notes",
@@ -673,7 +840,7 @@
       {
         "signature": "### Task execution discipline — the fable loop",
         "class": "static",
-        "sha256": "bc6e05ff5537371e88a00e1add6d7e3277f1556d3e34298a195811f591feec1d"
+        "sha256": "e3996811882f9c9788acf31cc2786b589cc079910ffa260c282e2530357f1fdc"
       },
       {
         "signature": "### Planning discipline — the task ladder (`/plan-task` · `/plan-epic`)",
@@ -713,12 +880,12 @@
       {
         "signature": "## Test harness (how the agent observes & drives the software)",
         "class": "static",
-        "sha256": "bbd30123b55ea4a5c29e985999dbd2ceb0d0404407127462405f1cbb9f9640c1"
+        "sha256": "fe18d2ae0714c37d512150fb235586e922d971901afb41466977b5f1bba43008"
       },
       {
         "signature": "## Git workflow",
         "class": "static",
-        "sha256": "22262f042accc859208b34c34ab1f2fc5321e64db8bb9d8ecd228c71ec77ad9f"
+        "sha256": "2aa4009201ec3cf4a89c1ae9d3433afcf35e857923c07e442a0bbdd13eee91cc"
       },
       {
         "signature": "## Commits",
@@ -738,17 +905,17 @@
       {
         "signature": "### A leading skill word is an order — the first word of the owner's message",
         "class": "static",
-        "sha256": "6ee470ca25b4f21d44835d8964397c4e81d0bef89bd572d787802ebcab9fa031"
+        "sha256": "a99dcd993e22f595d51b2006a3c17fb104bea91b5b3e4c6e106dfae2e820f387"
       },
       {
         "signature": "### The owner's word mid-turn — the system signs its author",
         "class": "static",
-        "sha256": "bc76daf8f68758a87b67655b02b11c56332966f1993cfb60271069f4120f52e3"
+        "sha256": "c45a1bda06284d57c881577d15375749ecebecd48e1ee945c8321777708795a7"
       },
       {
         "signature": "### The storefront — text a stranger reads",
         "class": "static",
-        "sha256": "ad6abe9241f5b0bd3afc2c505a5616359fb215a78732599bb3f42d7500f57031"
+        "sha256": "7c85b0b7dcfff1cf8f26090215e68ae9587b2dd55b34db0c45e7e76ab8a5b329"
       },
       {
         "signature": "## Push / GitHub authentication",
@@ -768,7 +935,7 @@
       {
         "signature": "## Decisions the agent must NOT make alone — interviews",
         "class": "static",
-        "sha256": "45906ab1220123ee48e76cdff6d5094672f2fdfee7c323a1930b73469ca82b6a"
+        "sha256": "8a9839bd14c49dfc169a6e7f846214d746ccbdcca8aee7bd7757fd31fe3f557c"
       },
       {
         "signature": "## Code style",
@@ -790,7 +957,7 @@
       {
         "signature": "## The core idea",
         "class": "static",
-        "sha256": "8e570792b21abadfb1098764753893aca5f14eccf5895906cc877c875652a030"
+        "sha256": "bc43d0720ff8d4d445c422b9a8a65a5958e15f3ffe780b9c49b191e618beb6cb"
       },
       {
         "signature": "## Occam's Razor",
@@ -917,7 +1084,7 @@
       {
         "signature": "## Instrumentation — build a test harness, don't guess",
         "class": "static",
-        "sha256": "fd01e1cd2411cbdf9c47393252cb31c97c0668c961dd2c8ed102be6554994aec"
+        "sha256": "e5f1d083e303477977940368e640bc53236c338cb193ec128c076293bd6ce619"
       },
       {
         "signature": "## Guards — every fix births a check, and the check itself is checked",
@@ -959,17 +1126,17 @@
       {
         "signature": "## What the word \"test\" means — a functional run on the real product, by the user's path",
         "class": "static",
-        "sha256": "071ed8fb58f8c21c49104f04f4646d06cd704239f8a4c709bd2c939b446d4e37"
+        "sha256": "9b52fd374c0c6a70eba05d2ebb65fc96eda2c563710f13516380d0be378593a1"
       },
       {
         "signature": "## The testing activities — the chain that makes \"tested\" mean something",
         "class": "static",
-        "sha256": "28541472d47c725f2aade340240d53a63d045cea4d9de8e92398098cef9253b6"
+        "sha256": "a0b2b1f85b4a8bc361e10ad8aea3978d6809fb76fccaf742c54108513226caee"
       },
       {
         "signature": "## Test-status markers — the trust contract",
         "class": "static",
-        "sha256": "dafe75ef2a65809e0e8e54a1235d85ed87ea0ffac734dc44bd81838ff0c4a7a8"
+        "sha256": "f09220bfed36c5c5c91d59d0746ebb1d4c5e47d6be9a6c2b7743332df39b6f09"
       },
       {
         "signature": "## The work produces its own means of checking",
@@ -984,22 +1151,27 @@
       {
         "signature": "## Green tests ≠ working — the observation gates",
         "class": "static",
-        "sha256": "957dc18756e31a76b916d97bcdaedfa14a5bc8f7cf367e0034a4685bb281f474"
+        "sha256": "d46ad78d79510749888203a9255eec4327ad8e0031d568edfc2a34bc90f6e3e8"
+      },
+      {
+        "signature": "## Red is a claim too — earn it like green",
+        "class": "static",
+        "sha256": "b1a41eed6c8660eec11e59c95c274a679248b013806443c12eb02b153be1974f"
       },
       {
         "signature": "## The agent's stand is not the owner's real world — \"done\" about production comes after the real world",
         "class": "static",
-        "sha256": "892562f7c7c1a4739ed79a6c5242be280bc7e5b0f950b140370f0a3a43aa282f"
+        "sha256": "20508b580749df0c27e51c820ccddf7d2cb5ddd3d3b804f9da7da4595b615124"
       },
       {
         "signature": "## The taste class — when the observer must be human",
         "class": "static",
-        "sha256": "e22be2ed284056a7f46c6c74f9bfa66e5576d38d76c43049a5460c23808ebe99"
+        "sha256": "4cc0726bdd004786af1c1c22afe205280c0ad57d645d24ea5aa05d1baad62556"
       },
       {
         "signature": "## How this composes with the rest of KAIF",
         "class": "static",
-        "sha256": "bd4cd41d3d9d56edd0bd6b5988a56d7e056caa4344ebf717935ce3acd00826d2"
+        "sha256": "a4acc9485d67a6c629ecd0a8b6c4492c51596fe554f5c4c1518574647a8e19e7"
       }
     ],
     "REQUIREMENTS_FRAMEWORK.md": [
@@ -1223,7 +1395,7 @@
       {
         "signature": "## Entry points",
         "class": "owner",
-        "sha256": "b79766498fc4ea2c563ff7060357a05857f0a55e24591b445f19cec6a5e86416"
+        "sha256": "590a3f255c525dd3fa9e2e9b7fb3d738094923fd986051dd0be6494f553f7984"
       }
     ],
     "PROJECT_ARCHITECTURE_INTERNAL_MAP.md": [
@@ -1250,14 +1422,14 @@
       {
         "signature": "## Key decisions embedded in the architecture",
         "class": "owner",
-        "sha256": "ba6aa2cc9653d1a7f5a35d8044e1901360ba55d6746c81e1ebffbbee3ebf64df"
+        "sha256": "a8ddbef9f18b3240bb8541b84414477b6840c8ceef9f0a54ca51fb729dc68984"
       }
     ],
     "KAIF_FRAMEWORK.md": [
       {
-        "signature": "# KAIF в krinikcam — фреймворк, развёрнутый здесь",
+        "signature": "# KAIF в krinikcam — развёрнутый фреймворк",
         "class": "owner",
-        "sha256": "7d015d993c373721c41077a5215c877faa17817a2aa645ed2221c274723c6a74"
+        "sha256": "967dba4c64c473854052cd8ea235138a55d5efe3123e03bc00f0e9610d536477"
       },
       {
         "signature": "## Что такое KAIF",
@@ -1265,14 +1437,14 @@
         "sha256": "f177aeab510adc4334e4713509a10194db986a316bc3f90c4e0b636dd0a146bb"
       },
       {
-        "signature": "## Зачем он здесь — что он даёт проекту",
+        "signature": "## Что KAIF даёт проекту",
         "class": "owner",
-        "sha256": "b95e4a1c0ad0c5fcab02e2610571a104fe97d7c69b9d1d2aed9ee497c682f014"
+        "sha256": "b8d3499d428a6a3d10ec6595e2741637b92bdbd6650aa1e6f5b154953c0fb0e5"
       },
       {
-        "signature": "## Как это работает здесь — движущиеся части",
+        "signature": "## Устройство KAIF в этом проекте",
         "class": "owner",
-        "sha256": "1587835c71670d1bfb85fca2fa2e6df1278a984ca0727f77479e657159c7a324"
+        "sha256": "1280166b8acd97d3a1252651887e8bead7042ad8fb9df38034f4203e74bc7fda"
       },
       {
         "signature": "## Запись о развёртывании",
@@ -1319,12 +1491,17 @@
       {
         "signature": "## 5. The document system",
         "class": "static",
-        "sha256": "757aa214044cd4d7fb1c517c6f10236236ecbe108b117776d2d96e919e054b71"
+        "sha256": "452fbe144252e68d77a9d190bca3552b6d87d2059b384a2b525f91bfc4b1bf8c"
       },
       {
         "signature": "## 6. The skill system",
         "class": "static",
-        "sha256": "665d0d99ef87637d6bd3adddcf26ed4a95467366719e15385076394a090be2bb"
+        "sha256": "f22fb3a6e9317cd99db243b0a48c4e17d39d7631d28669002886e8bab2e960ff"
+      },
+      {
+        "signature": "### Choosing an autonomous run",
+        "class": "static",
+        "sha256": "40eabfa45e7472f3811934993dab92adb24129d102e58547acfad41a080962cc"
       },
       {
         "signature": "## 7. Installation",
@@ -1344,7 +1521,7 @@
       {
         "signature": "### 7.3 Agent systems",
         "class": "static",
-        "sha256": "ecf66ec956e4700a97c14e67fd661d3f3ad3ba6c994439e1a0d75395f3fdcd1c"
+        "sha256": "4b8e94ece63b146c71e27fe892f637937fb26a5fe7023d20c153db197fbe1b68"
       },
       {
         "signature": "### 7.4 Languages",
@@ -1409,7 +1586,7 @@
       {
         "signature": "### 10.3 The update task",
         "class": "static",
-        "sha256": "74fc292f61bb7eb16f27c4b6bd5f087c13431fd806bc18a36f24e2a4c90f5954"
+        "sha256": "579ae1687345a8338f58550c5eb6de3ec31c292c0681078f5a9075250418f3c8"
       },
       {
         "signature": "### 10.4 Legacy and anonymous roads",
@@ -1429,7 +1606,7 @@
       {
         "signature": "### 10.7 Commands",
         "class": "static",
-        "sha256": "e88c2a115365d74aa806ead4307332de8e1e3322e515ebacef6853999a719827"
+        "sha256": "19aa71bc5c714358579e6fd001edfefac7d6dfd1486a243dc7629563bbe4c043"
       },
       {
         "signature": "### 10.8 Predicting a pass",
@@ -1454,7 +1631,7 @@
       {
         "signature": "### 11.3 Install mode: origin by default, anonymity on request",
         "class": "static",
-        "sha256": "8debd5a1abab165b5f2c6b6ba8e64954415fafd9cb15d95154ef535a7e8672e6"
+        "sha256": "4542acbe06b9a90c402e3df4aca97eae7ceb0021a0780edf8b3082937f5d7f10"
       },
       {
         "signature": "## 12. Schemas",
@@ -1489,7 +1666,7 @@
       {
         "signature": "## 14. Optional tool modules",
         "class": "static",
-        "sha256": "bf8ba4ee5d951829abda1f5a941a7877b2e5e234e1329a05bab224cd5b14e1c3"
+        "sha256": "21bc98063adcfd258a1fc6c01a35a0463b25fe6f20204d3e7ac5432df9508649"
       },
       {
         "signature": "## 15. Lifecycle",
@@ -1509,7 +1686,7 @@
       {
         "signature": "### `TESTING_FRAMEWORK.md` → What the word \"test\" means — a functional run on the real product, by the user's path",
         "class": "static",
-        "sha256": "f1eb8b5d60d8e38a8e60b31792c2ced224d501b19b99f62b87776329103acbc0"
+        "sha256": "ccae91808afe9d34c7f973a2aa277261ccabc3f3719f3edd8c7abf7befed68d3"
       },
       {
         "signature": "### `TESTING_FRAMEWORK.md` → The testing activities — the chain that makes \"tested\" mean something",
@@ -1537,6 +1714,11 @@
         "sha256": "f72d4db874c50f6139cf6ba4173a868ed48c33f933bc5692a5f5b495b94953bc"
       },
       {
+        "signature": "### `TESTING_FRAMEWORK.md` → Red is a claim too — earn it like green",
+        "class": "static",
+        "sha256": "2b681b6c64836963e93dce4e6e93a20d0ba1b54b6b165b9d734f82725f558e28"
+      },
+      {
         "signature": "### `TESTING_FRAMEWORK.md` → The agent's stand is not the owner's real world — \"done\" about production comes after the real world",
         "class": "static",
         "sha256": "826946b97cc4b1cfe8b0436ef94df455e5f4fd36a1a47631942879c479647aaf"
@@ -1554,12 +1736,12 @@
       {
         "signature": "### `AGENT_GUIDE.md` → Document taxonomy — the five tiers",
         "class": "static",
-        "sha256": "1d6c9d864f839f77a25d160c64894f35bc8d0301f32360b99dce13f54cc1d287"
+        "sha256": "31bf32d35a32fc77fc73fc9ec9ccbfe308463ade853aee439008fdf23dd9bcf0"
       },
       {
         "signature": "### `AGENT_GUIDE.md` → Context refresh — the re-read rule and its witness",
         "class": "static",
-        "sha256": "c1515f210fed3042b01d558d2e8c80b9b697a3f267b2e2bb4bbb1c22394e7a64"
+        "sha256": "2c022a7d34595642eba779dee292adfe9c33b59c1a22257d890236b0618601a7"
       },
       {
         "signature": "### `AGENT_GUIDE.md` → Languages — routed by AUDIENCE, never by directory",
@@ -1579,7 +1761,7 @@
       {
         "signature": "### `AGENT_GUIDE.md` → The owner's word mid-turn — the system signs its author",
         "class": "static",
-        "sha256": "eae00218c3717259eaed36995477652329bc6e318b77d404aeff1c067f9f0084"
+        "sha256": "bbec52047f81840075f57f1bc71267543b664b776ea3c7dbf59b28774f3760d1"
       },
       {
         "signature": "### `AGENT_GUIDE.md` → The storefront — text a stranger reads",
@@ -1681,58 +1863,65 @@
         "sha256": "bffca1825e907e457858ab601a8b086639c6133fd23259278d53648434a97b90"
       }
     ],
-    ".claude/skills/autoloop/SKILL.md": [
+    ".kaif/skills-canonical/autoloop/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "ff0bfbaf0c362ea557362a9204384ab8efbe2fc20c715a0d2c72c9beb36dc64a"
+        "class": "static",
+        "sha256": "e2cf6ac34d394e547998a606028a638189e975d81e37a0cb23051c90882cad5c"
       },
       {
-        "signature": "# /autoloop — long autonomous work over a task pool",
+        "signature": "# /autoloop — autonomous work",
         "class": "static",
-        "sha256": "1a9572c2f03ce2c75c0cbcbf44a28152e82c557277038d57c75bc453da9f81a6"
+        "sha256": "7cf683717defa65ab2829eee8c00c6e0a276e828e3100641524704ce1b515db9"
       },
       {
         "signature": "## 🔁 Self-invoke and self-restart (the agent starts itself)",
         "class": "static",
-        "sha256": "5ef35c9652f5904ece0576a73e15864f0b0c2907e90f2f62df29e70d7278a347"
+        "sha256": "6e8ce4f8a45056c20f7b9136d0a9312df564c9c76bb2dfc2264117a851aebad8"
       },
       {
         "signature": "## The autonomy boundary (hard limit)",
         "class": "static",
-        "sha256": "0e7c448b2331e311fc7eb69bad1b5a5f1951abcc91a33f0de3a9f860fb80f55a"
+        "sha256": "35931348bdd152e692b0e6dd49c5d31582e56a89653cbd3eec213198f2e5c572"
       },
       {
         "signature": "## Step 0. Setup (once at the start)",
         "class": "static",
-        "sha256": "7e04aa55bb588855eeaa6cf6ca2c3d761a925387b9011b75c4daa4c75d7982e8"
+        "sha256": "47a6ec9e0b8777e91c7a20cc6b4f69494d0fd4d2fb113cbe9010166f77ab666a"
       },
       {
         "signature": "## The cycle (repeat per task)",
         "class": "adaptive",
-        "sha256": "db18f76aa4460447a0a3b06b246d825037210e60124988a03b7cfc53eb1ed146"
+        "sha256": "4d5869bb6adde43090ee7988d247f80f5d509c359b552b7513e16ca3df63543e"
       },
       {
         "signature": "## Self-pacing (so the loop runs LONG)",
         "class": "static",
-        "sha256": "e4363185f797a77214bfcb5efcb89c2a59bd2e4d40e021aeaac65df6736aaaa8"
+        "sha256": "ffbec87b297afbf3e144b9492fd8d3e93e6215f1f2c594a9156beb37766b06f9"
       },
       {
         "signature": "## When to STOP the loop (and report to the human)",
         "class": "static",
-        "sha256": "20e8ccecf0e86d74092e4ea77bac826b8bb092d0d7fce074e50f1fa10606ae7a"
+        "sha256": "b3dbd5c77093c85edfac8f11ec82c8d5037a4db74bbd76e3072845c4e7185775"
       },
       {
         "signature": "## Notes",
         "class": "static",
-        "sha256": "87bda388e31713aabde191182d235803d83f9f074edf721a85a597d881daaa4b"
+        "sha256": "6b008aa70477febdd54c0d5ce560515b2f27442d78cf43e6e7fd304202c37380"
       }
     ],
-    ".claude/skills/bug-research/SKILL.md": [
+    ".kaif/skills-canonical/autoloop/references/watchdog.md": [
+      {
+        "signature": "# External recovery for an autonomous run",
+        "class": "static",
+        "sha256": "2cb5c25e0a628ccb5bfb295adf97704f25db9495e2e5c986a845889e2d2b3e1c"
+      }
+    ],
+    ".kaif/skills-canonical/bug-research/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "7412a602194562cf24ba1c8fbd2cba5191a24d98e64e7461fda3eb323bc9916c"
+        "class": "static",
+        "sha256": "1051a5fff5d9695deb97db2267068ff3054e7e422834a0a654d3ce11e6c33bef"
       },
       {
         "signature": "# /bug-research — deep bug investigation without coding",
@@ -1770,11 +1959,11 @@
         "sha256": "f1042383c924ffb291d5325ce3b7dca5959c485ff532b57e3216a2d3461c74c8"
       }
     ],
-    ".claude/skills/check-backlog/SKILL.md": [
+    ".kaif/skills-canonical/check-backlog/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "3ce1e9bb7f7d982e4f6a5d78a1165fc9b16700f84a673c3fbaa9013f53684024"
+        "class": "static",
+        "sha256": "41da81655311393ad5fa297fdc18efeda0477cffc0ef4f2ebafd9b08f4b71a22"
       },
       {
         "signature": "# /check-backlog — backlog revision (bugs/ and plans/) and DONE tagging",
@@ -1792,11 +1981,11 @@
         "sha256": "b5297c91ff49a4e6f95fe7e183e79a6f337da88652dc6c13a5998b19a85d57c3"
       }
     ],
-    ".claude/skills/code-revision/SKILL.md": [
+    ".kaif/skills-canonical/code-revision/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "377c98b2a9e9bfbc465829cd0a3df4cab0a3bbba296520aeb312ef7940b51eee"
+        "class": "static",
+        "sha256": "bf1df91446caa8c1821bd62a770f3c9541ddbcd5f7c56885d26ad5e39ef1b356"
       },
       {
         "signature": "# /code-revision — the periodic reading revision",
@@ -1806,7 +1995,7 @@
       {
         "signature": "## Step 0 — baseline, scope, budget, and the ground before the hunt",
         "class": "static",
-        "sha256": "556e6ebc48b9d88d94c6381dd2b3afb5349f5964d70439935b7020dda162c7cc"
+        "sha256": "0b4ce6d6fd72f6bfdac89598f48cf3bb63641f096b40bb6f39c028c5df64211d"
       },
       {
         "signature": "## Step 1 — zone and arm the reviewers",
@@ -1839,7 +2028,7 @@
         "sha256": "0e6b39fdaac0ee3ac99390b9dd434753c39eeeb879002fb750adb2a2b998b033"
       }
     ],
-    ".claude/skills/code-revision/references/audit-report-template.md": [
+    ".kaif/skills-canonical/code-revision/references/audit-report-template.md": [
       {
         "signature": "# The audit report — the output contract of `/code-revision`",
         "class": "static",
@@ -1886,53 +2075,23 @@
         "sha256": "2e36afa37bfe27622efaa29da689263b71af9dafdcea267e2980a5d216b4380a"
       }
     ],
-    ".claude/skills/dayloop/SKILL.md": [
+    ".kaif/skills-canonical/dayloop/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "d21044240937b3f86c2e20325fcdd40dfcdd92a403b2bec7d36f8f78ba8da9e2"
-      },
-      {
-        "signature": "# /dayloop — daytime autonomous work while the human is busy",
         "class": "static",
-        "sha256": "3d3ff35785797c12c1ace25b1acff532ebff29a43be827e807c940c5e22bfff9"
+        "sha256": "1ca2a499f27b631ab4347502a8bfcb438fa6119a352b9c7d807bc4ea7d0be323"
       },
       {
-        "signature": "## 🛑 STOP CONDITIONS (check at the START of each iteration)",
+        "signature": "# /dayloop — compatibility entry for /autoloop",
         "class": "static",
-        "sha256": "98827962d184af92a0f58c84d8715fe50ea91f2310569cb4d976020a8bd5c508"
-      },
-      {
-        "signature": "## 🔁 The cycle (one iteration)",
-        "class": "adaptive",
-        "sha256": "57345d79ac17b0d06fcbb4d2d12082fad401921b2900d1fb5899204bb868cbe3"
-      },
-      {
-        "signature": "## ⚙️ Practice",
-        "class": "static",
-        "sha256": "4d561d78fcb038a14b2aa34126c4cc053217933d29f913c3e347274471745bff"
-      },
-      {
-        "signature": "## Backlog empty / nothing to do",
-        "class": "static",
-        "sha256": "2c1b12bb4f58080298152c09640b0a7e3a274a31ed8a167460db9c96a178b1be"
-      },
-      {
-        "signature": "## Finishing (when a stop condition fired)",
-        "class": "static",
-        "sha256": "084a3df287ba22df0e5d06fa911c980799575e07b7b760f2223cd289b0e81c4a"
-      },
-      {
-        "signature": "## Notes",
-        "class": "static",
-        "sha256": "6e2435a3ebd3b775f57ed0b5a2c254a4313419ee7634dd44605103553ff85060"
+        "sha256": "252640880bba3feb40c47067bae69ef3538f2bc73f6a21ba8e81b12857147a6c"
       }
     ],
-    ".claude/skills/derive-styleguide/SKILL.md": [
+    ".kaif/skills-canonical/derive-styleguide/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "ae0bbb95c9334ba496adfa90e7c7da6aaaaec2333c362c5f872cd61456de6516"
+        "class": "static",
+        "sha256": "ba0e02077bf8fe9b7635b61cc5816e3c80d7b28588752dfdf25ba1962a8e1349"
       },
       {
         "signature": "# /derive-styleguide — the owner's style, extracted from evidence",
@@ -1965,36 +2124,36 @@
         "sha256": "c799586103b50d8155a805122745e770b112ae44cd84403b56a0f4d9ea9b43eb"
       }
     ],
-    ".claude/skills/end-chat-force/SKILL.md": [
+    ".kaif/skills-canonical/end-chat-force/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "f13cfa327f3df6d037d6cafa7e433cacaac6a8b64169394cdbefeb01a31028c7"
+        "class": "static",
+        "sha256": "504cda248ff8ffef3481a61f810516c16c3c10f7007feaaf15c636cf05762d73"
       },
       {
         "signature": "# /end-chat-force — the urgent closure: save what must not be lost, and go",
         "class": "static",
-        "sha256": "68f6c908dd4eedcd4af7f8f125a563c6c33976663dacd20cd8dc5a877fca8e1a"
+        "sha256": "43726db87948949944c79ec803a5fc0d9547ab48328cf660c62194496308e182"
       },
       {
         "signature": "## Step 1. The handover — only what must not be lost",
         "class": "static",
-        "sha256": "a037b6b175afa0e970e8c204c7ce1a497a3dd5b8291d3642e98a20e7b4db1c2b"
+        "sha256": "33362e1b3ea8e14613c277b260adfa86e14c4f26bad9cb78fc29c8b43b3ca245"
       },
       {
         "signature": "## Step 2. Commit and push",
         "class": "static",
-        "sha256": "7594a4a59edb861292332a5ac9a2c9d1f94673762047ad28371816f3415303ae"
+        "sha256": "610605c363efc1e634348a6e7ca5a1baff397a0bbca730647d96a7e97b75b586"
       },
       {
         "signature": "## Step 3. The one-line farewell",
         "class": "static",
-        "sha256": "8e6b9c8752aff9d7d8747839657e4efea4a2153f0dfd6d5bacf90f699dc08225"
+        "sha256": "e993aac9c92eac840556e230fd86d6bc5b713e12a93e65404a62cfc170401175"
       },
       {
         "signature": "## What this skill refuses to skip",
         "class": "static",
-        "sha256": "89d0106b2f868f1034ced6324e7220eda1df9837e067fc79601b16ce83fe7b29"
+        "sha256": "f1c5ade6edd4a479c50bf1f8aac32e6463a7c7b9a6b7fb14478c62cc97730350"
       },
       {
         "signature": "## Notes",
@@ -2002,16 +2161,21 @@
         "sha256": "d460cddf3c9477ef17f7b8ecd535bc20de3df7a8c51a226ead43be898506ca8f"
       }
     ],
-    ".claude/skills/end-chat-soft/SKILL.md": [
+    ".kaif/skills-canonical/end-chat-soft/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "2bcaf42424c40d3799f14125521aba3252b632fab0da56748a26068039188002"
+        "class": "static",
+        "sha256": "e58d9a0a4db5ce9619289c02582f5586e094d5174d92d00cc12822f41dd7fa60"
       },
       {
         "signature": "# /end-chat-soft — the soft closure: finish properly, then say goodbye",
         "class": "static",
         "sha256": "0bce828ceda66166cbaa44f6f9f2b01c5a86488e844a909a395eb43d712e3a90"
+      },
+      {
+        "signature": "## Step 0. Who closes — the owner's word or a MEASURED window",
+        "class": "static",
+        "sha256": "7c3fda9e4fc83f17754ae8e0277dabb815e7356256512995220c5751175e9a7b"
       },
       {
         "signature": "## Phase A. The advance order — keep working to a natural cut",
@@ -2026,7 +2190,7 @@
       {
         "signature": "### Step 1. Record status & the handover in STATUS.md",
         "class": "static",
-        "sha256": "c79d87ff8fe163809a346c92ef2aa5bc52ffb4a98625562b8d0c4984f3ac3402"
+        "sha256": "7b10e907713f30ebe5c3eef8ef43cc1b08c40f350e30df878d7bcf01e24fcbf7"
       },
       {
         "signature": "### Step 2. Refresh README (when reality moved)",
@@ -2036,29 +2200,29 @@
       {
         "signature": "### Step 3. (Re)build / regenerate artifacts",
         "class": "static",
-        "sha256": "c249136cd205896996db62b65d8aebc72f20c4c30b820c864d7cd2d721986329"
+        "sha256": "d6a4e5b14a166eab1e079a8b651ce7d4d3238dbfaf96c43a3ed0f1d44b6294ef"
       },
       {
         "signature": "### Step 4. Commit and push (judge first)",
         "class": "adaptive",
-        "sha256": "6ea677b93aa18f56528e9b4778063f053a61e2b407611d33f5d5909350da5de7"
+        "sha256": "b10fbfd5b04cc6366c6475bee1fe1f25436ab81eab643ac909ee0dff453145fd"
       },
       {
         "signature": "### Step 5. The farewell report",
         "class": "static",
-        "sha256": "943f7ab63a9afcef7c3e5e15fe619275a1051a24e4619e5fb8a80e89b155b309"
+        "sha256": "0c804b7621610f2abb78da821377d00b9af5cea4f7dea1319b4fc3054a31f5ca"
       },
       {
         "signature": "## Notes",
         "class": "static",
-        "sha256": "18b2f1a2f80788a20798895b9080090c3d01bdce0905a7c888de1488e543b437"
+        "sha256": "8c506516d21fac4a2e22a2043ea602691caaf5b73e20329462d9a9cf777bd193"
       }
     ],
-    ".claude/skills/experience/SKILL.md": [
+    ".kaif/skills-canonical/experience/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "a1611aa03aa9532d60b13386efe664e0fa52080062f8cd1f6651c42ec1d277ae"
+        "class": "static",
+        "sha256": "3d20b20a452b04825a5143c4b52bf42b9216817aca5c5734793b4ba931c9df6e"
       },
       {
         "signature": "# /experience — the agent's accumulated experience (EXPERIENCE.md)",
@@ -2081,11 +2245,11 @@
         "sha256": "ad84029c18e96905edb2e4974aef873753140099a8d9e0399d54802a32c2f9b0"
       }
     ],
-    ".claude/skills/fable-domain/SKILL.md": [
+    ".kaif/skills-canonical/fable-domain/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "eb074093fd6980feb988ea60e999b96b8950d83317a449aa5aa8046b95c5292b"
+        "class": "static",
+        "sha256": "3d00c74ca6b1515d3c1b3f4830177f915af3d29e0aa02e284010a3e5bc41c0d6"
       },
       {
         "signature": "# fable-domain",
@@ -2123,11 +2287,11 @@
         "sha256": "4864eab15b0ccb5655addef8a25687e810eac64893497d788fdd9a63760c70db"
       }
     ],
-    ".claude/skills/fable-judge/SKILL.md": [
+    ".kaif/skills-canonical/fable-judge/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "5f8623b3d981eed38025f44c4d1d89ae509e8f27f2cab908072a53da57827baf"
+        "class": "static",
+        "sha256": "3c3fb58306ddf7f980df3560ddaddf702408e0839d37ac0f9ee4bfc308dfa7e1"
       },
       {
         "signature": "# fable-judge",
@@ -2137,7 +2301,7 @@
       {
         "signature": "## Default mode: judge the work",
         "class": "static",
-        "sha256": "2fdb55a2f9259aca0e9d4f1169b4cf4f86870806cf87831f4e614d887ddb5de6"
+        "sha256": "f76d40538baf156e65e69db01b425f1836cce5e90ed162d07528eca66f58b9e9"
       },
       {
         "signature": "## suite mode: judge a skill or a model",
@@ -2145,16 +2309,16 @@
         "sha256": "f876b26ca5fd1ff851d5f6b33eb446ab1b024115b33fa00ee98d880dcfcd40e7"
       }
     ],
-    ".claude/skills/fable-loop/SKILL.md": [
+    ".kaif/skills-canonical/fable-loop/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "2099cb52cdf360860fa41df67f2b0c9a6cc4fe65b255e4faba19cffb8c177c07"
+        "class": "static",
+        "sha256": "b97881099575d91353c7cc36349ac5b8ff713688826c5d332380fb99b931702a"
       },
       {
         "signature": "# The Fable Loop",
         "class": "static",
-        "sha256": "dd847188156c81da7f9aeff171c8ba8ed252178474e297d2b4695c2fb8d35a95"
+        "sha256": "839a9f9ae052706abdf319b15291001bda56afb9fa110d8c13a0f82e1493422d"
       },
       {
         "signature": "## Stage 1 - PLAN (the first bookend)",
@@ -2187,11 +2351,11 @@
         "sha256": "968ddc9b37e605b657a05c825b583b45384e83f1101e3a118f8970c3866a7ebf"
       }
     ],
-    ".claude/skills/fable-method/SKILL.md": [
+    ".kaif/skills-canonical/fable-method/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "ff9c4a5e036cea354e1b7017e77f8e9105d1601eb0fa3ab3e45ca6c42a23f0a8"
+        "class": "static",
+        "sha256": "1a94f43ff5ad598230761b8daa04f4cc2bee7ab79ca145c8864956fde61b88e0"
       },
       {
         "signature": "# The Fable Method",
@@ -2249,7 +2413,7 @@
         "sha256": "a8fad7585686ac4e29c6804ed00e31857c89334341158d28ef7623ed225c0294"
       }
     ],
-    ".claude/skills/fable-method/references/examples.md": [
+    ".kaif/skills-canonical/fable-method/references/examples.md": [
       {
         "signature": "# Worked examples: one per ask shape",
         "class": "static",
@@ -2276,7 +2440,7 @@
         "sha256": "04b3dd12e16ac811867f99e6ebeb8a5d6dc7e69608381d4acbfdb6ad033dbb44"
       }
     ],
-    ".claude/skills/fable-method/references/failure-modes.md": [
+    ".kaif/skills-canonical/fable-method/references/failure-modes.md": [
       {
         "signature": "# Failure modes: symptom → step",
         "class": "static",
@@ -2288,7 +2452,7 @@
         "sha256": "fe627b35ae401f8e202ce7cb42403411d45a3ffbb22980a07576b1dd4d876623"
       }
     ],
-    ".claude/skills/fable-method/references/flowcharts.md": [
+    ".kaif/skills-canonical/fable-method/references/flowcharts.md": [
       {
         "signature": "# The workflow, drawn",
         "class": "static",
@@ -2345,11 +2509,11 @@
         "sha256": "de08eb360d44778e491e58e4c18dda228957733547e479e2423cbfec41f123f8"
       }
     ],
-    ".claude/skills/fix-vision/SKILL.md": [
+    ".kaif/skills-canonical/fix-vision/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "4be943497d2867d700a2f7cc8cb3edf666bb9e1e3be9bd5ac34f6c34cf925249"
+        "class": "static",
+        "sha256": "8bccfa516be7bf7bdd02e73e62bc7d3357ade703364cddb39efb8abfb6021d55"
       },
       {
         "signature": "# /fix-vision — fix the owner's vision from the chat into the docs",
@@ -2387,58 +2551,23 @@
         "sha256": "3adec9f683098f89ffd1c2f2bf1ad43472a9f350c5209dacd2d0c33887edab42"
       }
     ],
-    ".claude/skills/guarded-loop/SKILL.md": [
+    ".kaif/skills-canonical/guarded-loop/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "d2040783843d5dc484ec850af1d3ec0ecb30b21598c876ceebc00a2795b093cf"
+        "class": "static",
+        "sha256": "69a8538f6aae9bd2672ab7b3bc050cf7f3248b5fb554a0d4399c0726db412c32"
       },
       {
-        "signature": "# /guarded-loop — an autonomous loop that survives a hang",
+        "signature": "# /guarded-loop — compatibility entry for /autoloop",
         "class": "static",
-        "sha256": "3058152e0e2128005b76b76e17d1926f7ad3f980f7e92fc64948d2b91e08af45"
-      },
-      {
-        "signature": "## Step 0 — parse the ask, state the contract",
-        "class": "static",
-        "sha256": "27b3fd90389787ff78a7f0ca07ba8f6c529b4c5493b92713c9376b68b43aa106"
-      },
-      {
-        "signature": "## Step 1 — arm the WATCHDOG (external, never self)",
-        "class": "static",
-        "sha256": "68aa0fe6e1d8d4d3bc75eb1c7e95e2590924da3fa63ec8e806cf2952b8e062ce"
-      },
-      {
-        "signature": "## Step 2 — the HEARTBEAT: pulse = finished work, never a timer",
-        "class": "static",
-        "sha256": "5e70938549bdfe0ddf5e85c1e9cbabb209e1420c49f6c1bfdb2f4f60a4242b6f"
-      },
-      {
-        "signature": "## Step 3 — the loop itself",
-        "class": "static",
-        "sha256": "9768451f3ba1ad9e953ead54a985482acf6b5ef611498607fdecf3ecebb58056"
-      },
-      {
-        "signature": "## Step 4 — waking up: restart policy",
-        "class": "static",
-        "sha256": "97012ab82ec3069d682c6b521e5d6a95fc16bb313ef6bbd95f68f1d0a198bb6c"
-      },
-      {
-        "signature": "## Step 5 — end of the run",
-        "class": "static",
-        "sha256": "770193072e9640c2249d9ded327b08859308ad360cd09a3198d45e06b7e4f1a1"
-      },
-      {
-        "signature": "## What this skill refuses to do",
-        "class": "static",
-        "sha256": "5931fa140bf94600a12f811d17b8561a51684607b2dbc70b62adfd89290c598c"
+        "sha256": "d0df4d35a0be093f70fc68d9fd75cafb7ced41a09e5a28aba92b668f0f338a12"
       }
     ],
-    ".claude/skills/help-kaif/SKILL.md": [
+    ".kaif/skills-canonical/help-kaif/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "fc9dfc757c6388a41ee91919697771254dcf3abf873f3d5fb30cbadd6f39d803"
+        "class": "static",
+        "sha256": "b7b5ece162947d14819ebe0bc0805ce2360bd0c5d1b558f039cce36d1ae86364"
       },
       {
         "signature": "# /help-kaif — explain KAIF to the operator, in chat",
@@ -2448,7 +2577,7 @@
       {
         "signature": "## Framing (important)",
         "class": "static",
-        "sha256": "741873e83c814e290afa1b481b4f6d7a3a6140153e490f076b0196c48ce54237"
+        "sha256": "56051d33125ba87fd7483f47fb0cdff766c3ae0c5c3572e0c04d9ad5a5c9d8fe"
       },
       {
         "signature": "## What to output (structure the chat message like this)",
@@ -2461,11 +2590,11 @@
         "sha256": "b85ebca417676ded2beffe20e5868f96bcb2b39e4e64cf44d4208e552cfc3f71"
       }
     ],
-    ".claude/skills/interview/SKILL.md": [
+    ".kaif/skills-canonical/interview/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "f8157b4036dd138147f5b22c4865d090d595e68c8e5afab59eb6c6fec04b33ad"
+        "class": "static",
+        "sha256": "dafb81a850bb9ec0891b7af1ee151362b391ea08e7e0164b977ff47290ef13c0"
       },
       {
         "signature": "# /interview — interview the owner",
@@ -2510,7 +2639,7 @@
       {
         "signature": "### Step 3c. Check the form against the contour contract before opening the page (KAIF 2.6)",
         "class": "static",
-        "sha256": "00be9cbde7ad90367354626af47021b3a3c6a5a8e164ad7c4fb74a086eb99def"
+        "sha256": "eefbb6bc6749f116e098ae6509818b2ea469a4c58b2922a65974d89be0aa0f13"
       },
       {
         "signature": "### Step 3d. Archaeology BEFORE the question — search, read, attest (KAIF 2.7)",
@@ -2533,11 +2662,11 @@
         "sha256": "b9300ee866ba281c060c9e7140caf7c38d1bbef2c636ae5439c7b062a9802668"
       }
     ],
-    ".claude/skills/kaif-fork/SKILL.md": [
+    ".kaif/skills-canonical/kaif-fork/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "ac23a0a86242d2c4c46020f33f75758e7c057d39888bffd3b790c39a453f3160"
+        "class": "static",
+        "sha256": "d5c748cb0be9ed3c15954bd255770e445af372fab2748def1a71aab2ce7dfe1d"
       },
       {
         "signature": "# /kaif-fork — snapshot KAIF into the user's own repo & track it",
@@ -2547,7 +2676,7 @@
       {
         "signature": "## Procedure",
         "class": "static",
-        "sha256": "439ffb60b2939b98885bab9d9527be0b8ac01b1864d98218654a5bfd5dfb2ceb"
+        "sha256": "d4c24717e8e69166d580bba37d30ac639551e4650575367e34f3085710ed82a1"
       },
       {
         "signature": "## Notes",
@@ -2555,11 +2684,11 @@
         "sha256": "9b002c25d17fc2c866aa3813ee7fd8994bf76cf98c9d59f9e9b473335ff15712"
       }
     ],
-    ".claude/skills/kaif-go/SKILL.md": [
+    ".kaif/skills-canonical/kaif-go/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "ff337a51c20618619fbb3cbe4a50a33b317e530488ac9dfc5b6c8486d0d1e098"
+        "class": "static",
+        "sha256": "c9ff5da747daebb10405139bc11e1b111d67bef40a6318b5738a8176ea250982"
       },
       {
         "signature": "# /kaif-go — the kick (short alias: `/go`)",
@@ -2592,11 +2721,11 @@
         "sha256": "b7ae0c2ab0fbbbe5563be525558b7a69a27d579448a4e785e8394753f33ea30a"
       }
     ],
-    ".claude/skills/kaif-remove/SKILL.md": [
+    ".kaif/skills-canonical/kaif-remove/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "52dbe1424d63cc24e0729a330f0c42d43ceaff934ce596780198bc68933352ed"
+        "class": "static",
+        "sha256": "d3a9336fc57766dda8bee755d861a52876722a099edf31d72e0772c99a520bf0"
       },
       {
         "signature": "# /kaif-remove — respectful removal of KAIF (partial or full)",
@@ -2611,7 +2740,7 @@
       {
         "signature": "## Procedure",
         "class": "static",
-        "sha256": "610d293e18936a7f72ff2f3a29bdcf5407f1b9f11b54117992b0cc4ff48e40a6"
+        "sha256": "e0b0c8bed98d2b91c9e4f3f6bb7e19da0662bc1cfb461807a3fd3df5465e4ce1"
       },
       {
         "signature": "## Notes",
@@ -2619,11 +2748,11 @@
         "sha256": "8bdcbfa0f77610b9bc3d330b39eabdc46e74aa838cc7520d832bca3f5efbc481"
       }
     ],
-    ".claude/skills/kaif-switch-origin/SKILL.md": [
+    ".kaif/skills-canonical/kaif-switch-origin/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "6ccf26e0bf170b5d5ebca31012e69818cc18dd243cb36e0c0f44f19569775001"
+        "class": "static",
+        "sha256": "a44e64ab49634813d7ccd145a089ba37b24e8463a1c9bd1271b518c4b39b2604"
       },
       {
         "signature": "# /kaif-switch-origin — return tracking to the official origin",
@@ -2641,21 +2770,21 @@
         "sha256": "0012ce913ed6dd57bcaa572b46d5cf8f117f143e054b8dc7daf5713999f0177f"
       }
     ],
-    ".claude/skills/kaif-update/SKILL.md": [
+    ".kaif/skills-canonical/kaif-update/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "f0aa32a246d86431e86fd0da3831513b764a983254dd20f8798061673438e106"
+        "class": "static",
+        "sha256": "b5189b379c2cf07bb933c8bf93c0e6377a1c613697dff3c05e87e43903a65819"
       },
       {
         "signature": "# /kaif-update — respectful migration update from origin",
         "class": "static",
-        "sha256": "832f3c303daf8d2b61c8f83023e4a657f024781898e41f0517b956056e0cc7de"
+        "sha256": "11e14a20b2db38f0e778ddbb6d9c4ce4b40b761dc65a24a7e1eb572c8755bd78"
       },
       {
         "signature": "## Procedure",
         "class": "static",
-        "sha256": "6a2238d1080badaad52d5ac66905f4c88063262304df9eb5ba5eeb9b6a967588"
+        "sha256": "c2c8702a355408f562db74a114a0b256f0206558552dfc9b8bfc9800dded8835"
       },
       {
         "signature": "## Notes",
@@ -2663,11 +2792,11 @@
         "sha256": "ed2fbbc607c4c7c783f3d3cf04090c458ff988c30bcce6a4b68e2aa6392a8f32"
       }
     ],
-    ".claude/skills/kaif-version/SKILL.md": [
+    ".kaif/skills-canonical/kaif-version/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "0b8d329e2bc407692fd03ddee983966b810b681dd124dfda3a947b48f690f64e"
+        "class": "static",
+        "sha256": "021d4186dd2a401e47ff71d1b610e404ebbd7c4d274092b9b7918f1f75142fe5"
       },
       {
         "signature": "# /kaif-version — report the deployed KAIF version & check origin for updates",
@@ -2685,53 +2814,33 @@
         "sha256": "c78129221f7ce535efc929af06c9d186603ba91123a6a3b41286181d66387dee"
       }
     ],
-    ".claude/skills/nightloop/SKILL.md": [
+    ".kaif/skills-canonical/nightloop/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "e9f68fab2172225499ee7bdb7a87d33af0c78501fae16f6ce94cd15abe54fac6"
-      },
-      {
-        "signature": "# /nightloop — autonomous work until morning",
         "class": "static",
-        "sha256": "8a605dbbc3775f0b66e7944b92e620f305e2eee21594b9bc5b11c31957468751"
+        "sha256": "a86df02e1048a9bc463afe4be23d8efcd223f404ee61b39725b4ddc6f0d3249a"
       },
       {
-        "signature": "## 🛑 STOP CONDITIONS (check at the START of each iteration)",
+        "signature": "# /nightloop — compatibility entry for /autoloop",
         "class": "static",
-        "sha256": "f1c4f3e0f4caad8dd3aef8e1c3273efde35ac6a42055b350b01cdb1f48470c0b"
+        "sha256": "f2a5a748a53133a8157bf558ffd20d1e49c7f37fa8f7e0e4cbd06c6576b5f2e0"
       },
       {
-        "signature": "## 🔁 The cycle (one iteration)",
-        "class": "adaptive",
-        "sha256": "ba7bebd80b295821bc033a65e0b6c64c8348de28e5caf66f97404662906c5cdc"
-      },
-      {
-        "signature": "## ⚙️ Practice",
+        "signature": "## 🔁 The cycle",
         "class": "static",
-        "sha256": "bb1cd662fe9f0e72ee8f4ed6a5c94ef3954804fa40eda8f4165b94d4156b2d50"
-      },
-      {
-        "signature": "## Finishing (when a stop condition fired)",
-        "class": "static",
-        "sha256": "aae798188a8641ef5dbc9d9069b1523e1e5e7a4f361b5ee707b5abbb5a73a8ff"
-      },
-      {
-        "signature": "## Notes",
-        "class": "static",
-        "sha256": "aa4f5afaf1dd1b55033467a49b1012557b4ebf80c2a3c1826cf163c81ed6df42"
+        "sha256": "40aa52dc48a7e5087387d2eaf662fa1e45a33add9882f10143d23ec7a1e4917b"
       }
     ],
-    ".claude/skills/owner-reviews/SKILL.md": [
+    ".kaif/skills-canonical/owner-reviews/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "8cd7acdac2bac72023ecef6f5b1c66067491e55545737bbb0568bac60d6ce5f6"
+        "class": "static",
+        "sha256": "bea42f3fa9156548a30dad20aa9a3b15bbe07b7ee221663cd7be5ed9d7ad85b7"
       },
       {
         "signature": "# /owner-reviews — the owner-review contour",
         "class": "static",
-        "sha256": "42a1020eb865bb15f8ffce2a75c26e1ff0de9f2dda22e8f2114010420ce1dbce"
+        "sha256": "dcaf1c618c2a441011e0e99f5c736fb885efb6a9db0a837fb45283f463157d75"
       },
       {
         "signature": "## Build order (field-corrected: \"ours was worse\")",
@@ -2741,7 +2850,7 @@
       {
         "signature": "## The invariants (normative — a contour without them falls apart)",
         "class": "static",
-        "sha256": "f3bae34e3ad1e478006fa79f3bee9ac144677139ccc2467aeb1078e40678b55c"
+        "sha256": "cc072fa3df76ad56a9903fa6c7d997021270c51c9467723b6a7316cb604ccf09"
       },
       {
         "signature": "## The named class: \"handling the human's work\"",
@@ -2756,12 +2865,12 @@
       {
         "signature": "## The name contract (candidate, field-tested on four product routines)",
         "class": "static",
-        "sha256": "12b2d6abe57a516e64c1ff3a1ef205f8023a2efa9a358491afe6f5e24eaf2075"
+        "sha256": "312f6feba4353d40ad090b0c79da84cbd2875c2cf33657dc3519e890ff8536e1"
       },
       {
         "signature": "## The executable build contract (C1–C13) — assemble by steps, don't re-invent",
         "class": "static",
-        "sha256": "99be6d723cf52bafb9aead06d53919d79656cc54f77d02bc2172cddc56f88c0b"
+        "sha256": "c480f72e2316547ed24eae8aefda3b39312b14e3b5cdfe362e5993e1e91c1cf5"
       },
       {
         "signature": "### Platform traps (T1–T11) — warned in advance, each paid for in the field",
@@ -2794,11 +2903,11 @@
         "sha256": "be35db4b7bc8b4ecbc12cc27278688532723515886e448beeab38c714b716219"
       }
     ],
-    ".claude/skills/owner-voice/SKILL.md": [
+    ".kaif/skills-canonical/owner-voice/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "9146d70c62d5cdca40f3f72a3521f12352fc95b0d540c442c70caa12737cdc57"
+        "class": "static",
+        "sha256": "241d51a5c9423a2de080f130feb9f0ee9c02feec0e1e4f02048efc0b98003fcd"
       },
       {
         "signature": "# /owner-voice — the owner's voice",
@@ -2841,11 +2950,11 @@
         "sha256": "363f3912473697663b050ccedd5e54c0a13d725887dfeb2286ee57f2dc3f7aa3"
       }
     ],
-    ".claude/skills/pause/SKILL.md": [
+    ".kaif/skills-canonical/pause/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "7747933bd54bbbcf6b9d923b3420b90ca6916ce33686328f90053f0919bbe636"
+        "class": "static",
+        "sha256": "e72072f4a237746d46fb257af9ae600689bf13258e1be6dcb4f9385bd831a3fa"
       },
       {
         "signature": "# /pause — soft-park the chat (we continue HERE later)",
@@ -2873,11 +2982,11 @@
         "sha256": "d6257c8ecf0cc068d20cfaf38b63b57803004bfb3219ff522480d0b4fcca68f5"
       }
     ],
-    ".claude/skills/plan-epic/SKILL.md": [
+    ".kaif/skills-canonical/plan-epic/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "26d2cac1003638c4654cdab48c3a5579b079056ad2c8db44964f55ae8fd68191"
+        "class": "static",
+        "sha256": "518ccb63902e0daa328fc2bc8596e49879aa73b98b0cb451fb55410368fed62a"
       },
       {
         "signature": "# /plan-epic — the full planning ladder for heavy work",
@@ -2915,11 +3024,11 @@
         "sha256": "dea38a30df721585fadd74966c51fae422ffc109ce9960be610597949b599b05"
       }
     ],
-    ".claude/skills/plan-task/SKILL.md": [
+    ".kaif/skills-canonical/plan-task/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "b4792e7778f98ab36c28ce1e428e3fcaf425655a24286203c7cc6d06a728a971"
+        "class": "static",
+        "sha256": "e463d6276a8dc084e2c36c81076e0bbe7a8f39624bda8e73ce9eadf78aeb90df"
       },
       {
         "signature": "# /plan-task — one operational plan for an ordinary task",
@@ -2952,11 +3061,11 @@
         "sha256": "41843d36a144da89b42869b748b963360472b4176c05069451a5765f3eabbda2"
       }
     ],
-    ".claude/skills/propose-idea/SKILL.md": [
+    ".kaif/skills-canonical/propose-idea/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "88577a32a77cf1634c8034c47ba178548c737318b9c92ea8bb7eda28196f7dff"
+        "class": "static",
+        "sha256": "0ab54c0544c0d345203da6d3d7c986b5e14b865361d52063afb3899ecc9f11cb"
       },
       {
         "signature": "# /propose-idea — file an idea in ideas/ (for the human's approval)",
@@ -2979,11 +3088,11 @@
         "sha256": "e0c170bb23c20ae92315f408eec9b40c3d3c3b1b73e1ca8357d1731651927bb2"
       }
     ],
-    ".claude/skills/refresh-context/SKILL.md": [
+    ".kaif/skills-canonical/refresh-context/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "1ceb6ebd641e2b2fc4105002dfc27b7cbbadb08a725c189f46960063f77ca983"
+        "class": "static",
+        "sha256": "b324557411d4f24d67b33ed5f5c0df53d4168f798368876999a0363eb73e5a86"
       },
       {
         "signature": "# /refresh-context — refresh context and rebuild the backlog",
@@ -2993,7 +3102,7 @@
       {
         "signature": "## What to do",
         "class": "static",
-        "sha256": "0805e48156eb7fca81e56c93db64daf0ed49ad9369591f51bf4a13695af755b8"
+        "sha256": "b4d339e4eec122be90149c13158431a702bf140cbae30b1b04fd6fea729017ec"
       },
       {
         "signature": "## Notes",
@@ -3001,16 +3110,16 @@
         "sha256": "3728a89fb383a71183a9489e08109cb0372005f873e34498015831147c1dfb41"
       }
     ],
-    ".claude/skills/release/SKILL.md": [
+    ".kaif/skills-canonical/release/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "a2bacb62cf1223dff8f38a9ff5ada07a44db84257a1fd27c32cb5820d8b1708b"
+        "class": "static",
+        "sha256": "dda58fa4c7cf643400a2aaa86102701058e45eaab4e9ec66e1710f2f506d2c5b"
       },
       {
         "signature": "# /release — publish a release to GitHub",
         "class": "static",
-        "sha256": "e81712f46de39dcb3aed78720139d191fbe0a12d501b1f9aa22eff8df27d55d6"
+        "sha256": "2ecf5cbe73c824facdf6d3778ff80eb03c03e47cde83095a6a5d6b9a6b0294aa"
       },
       {
         "signature": "## Step 0. Decide the bump type and the codename (an IDENTITY stop, not a formality)",
@@ -3025,7 +3134,7 @@
       {
         "signature": "## Step 2. Refresh README (all languages)",
         "class": "static",
-        "sha256": "e076a08810a26c26f8420a6078db84eaf2d9d5451ae267b3a7da04a78c32849c"
+        "sha256": "95f85b7c523775102a3eeb1ee00853e5be08b50b84a9bd767afc1136318bd5a6"
       },
       {
         "signature": "## Step 3. Regenerate rendered docs",
@@ -3050,7 +3159,7 @@
       {
         "signature": "## Step 6. Publish (after the human's confirmation)",
         "class": "static",
-        "sha256": "416ff0ba662985ef4b3685a37b18326a7c200645800d0c80e61fae1f5791648e"
+        "sha256": "8b593289d818c00748ea0580e009bc8794840c7f8ffec32601a8ad6edb443755"
       },
       {
         "signature": "## Step 6.5. The deploy checklist (when shipping replaces a RUNNING system)",
@@ -3073,11 +3182,11 @@
         "sha256": "33b3d1a28548400891716904c58295acadaaffced537a67fdce8c075b2b8f4d6"
       }
     ],
-    ".claude/skills/report-bug/SKILL.md": [
+    ".kaif/skills-canonical/report-bug/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "78419489c795244b2110c29bbdc8684c297c5b54a96710442564eb64f012d569"
+        "class": "static",
+        "sha256": "09a4b763304b508a320b42a08ac45ca84214bb9b1d4172a001a1f4e61b9d263f"
       },
       {
         "signature": "# /report-bug — file a bug document in bugs/ (the agent keeps its own bug backlog)",
@@ -3120,48 +3229,48 @@
         "sha256": "cc9cd26c93d2bde53041a566ba46133ed7bc717fb1ab6b8585da808d5a37330c"
       }
     ],
-    ".claude/skills/resume/SKILL.md": [
+    ".kaif/skills-canonical/resume/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "5013e5ea72b21ae0bebc830b25d7326ad80b018bafcae7df5a2349a5809bf8cf"
+        "class": "static",
+        "sha256": "13dce098129a0a0d1566d92fefb8fbbabddf075eaa23e9332b14dd6816a309cb"
       },
       {
         "signature": "# /resume — pick up where we left off",
         "class": "static",
-        "sha256": "1a8014534794718e7c53746acce7b5520d0a7b40f50e66ad1f11ecf07a8e5349"
+        "sha256": "2fd4fa9d839cc332c7c24303d4b914a38f6689dc925c36406cb883aa4399998a"
+      },
+      {
+        "signature": "## Step 0. The chat's FIRST `/resume` — read the previous chat's farewell",
+        "class": "static",
+        "sha256": "83e7c65cac2c866508dda4eeae3b3ba4dec4f71ac3a22fb7745abb71ce312b95"
       },
       {
         "signature": "## Step 1. Read ALL the canon documents of the KAIF framework (in parallel)",
         "class": "static",
-        "sha256": "a1ea7b977985b5cf41c1542401c6a7c8da978c63b1ebe291faf8104a74d13634"
+        "sha256": "f8d0d963198c9aa62a2eb31a108ca2d30cbea0c66cca7b3215530cf348d67ec5"
       },
       {
         "signature": "## Step 1b. Run the owner's queue — a command with an exit condition, not a wish",
         "class": "static",
-        "sha256": "9baa7a9d0b04519277773629b05a4fbde35162ccdd1916523c3d970e45db761e"
+        "sha256": "547c8b0e78994dadd572c4173be705c3a00ff30154a7ad2949462f4a283b3e8e"
       },
       {
         "signature": "## Step 2. Synthesize — choose the one main thing",
         "class": "static",
-        "sha256": "fba62c309334afeab3613fc37d87f4253186dda092ce817a67255bd72c165fae"
+        "sha256": "b483e284d6132f4bfbb67506fec2eed811dbfde00ca263b36942815814f7e282"
       },
       {
         "signature": "## Step 3. Work",
         "class": "static",
-        "sha256": "d5d3b385c0f180bd4702555c36f9770443d080ef8c11af6697ea24aef8bf8a02"
-      },
-      {
-        "signature": "## Notes",
-        "class": "static",
-        "sha256": "70349f3f6138dedff3a6c122a82143408699b741ae0a21d72f397ed502ba8bd1"
+        "sha256": "b51ef72fea96063f10b4d051f35f8692949e9c78168cc1e43af3855500115f17"
       }
     ],
-    ".claude/skills/revision/SKILL.md": [
+    ".kaif/skills-canonical/revision/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "4ece77010ab37e4849c019a3439a0f93370ad8acc85e6279d2f74937a75bcfc0"
+        "class": "static",
+        "sha256": "64cbd1b0aba0a10e224eda28674739290e9c3ad6ac8f85c8da35029cd92128ba"
       },
       {
         "signature": "# /revision — derive the master plan from the vision",
@@ -3184,11 +3293,86 @@
         "sha256": "83dd2c00ccbde48e3d9ab4df9cfab118e2b1d7eab1a15fde4ad29c38d9ccfecd"
       }
     ],
-    ".claude/skills/team-deployment/SKILL.md": [
+    ".kaif/skills-canonical/russian-writing/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "43cf78ab2c490ff032f508132ef2d8566cec12d0a3cf3e0a6b0d8da894561e84"
+        "class": "static",
+        "sha256": "99fded796dea9fbed348c2758d4cb50571f462a096593cfb54d4ecccb4878dd2"
+      },
+      {
+        "signature": "# /russian-writing",
+        "class": "static",
+        "sha256": "69948029ccd9a8b890e4bc66f1d2b31e551befabd48362e14ed0ea2ba42336c8"
+      }
+    ],
+    ".kaif/skills-canonical/russian-writing/references/russian-rules.md": [
+      {
+        "signature": "# Ядро чистого русского языка",
+        "class": "static",
+        "sha256": "393c74bc9ab503600642b97d7e4a2368486fa67f66789e781c1017ee77ff6e0e"
+      }
+    ],
+    ".kaif/skills-canonical/russian-writing/references/russian-writing-guide.md": [
+      {
+        "signature": "# Методичка чистого русского языка",
+        "class": "static",
+        "sha256": "f7f5247724f004e63dcd2f79523084844968ac7f402a87feedd194b67a25640e"
+      },
+      {
+        "signature": "## Выбор формы",
+        "class": "static",
+        "sha256": "7d304539675730f28b8b9dbec906a4ba3bf24a0bcc2c87fb5768563bc2211fc3"
+      },
+      {
+        "signature": "## Вычитка",
+        "class": "static",
+        "sha256": "ced88c823d47a4dd966f530edabae49119e8065e39c726e3760ca0bbf027540c"
+      }
+    ],
+    ".kaif/skills-canonical/sleep-project-consolidation/SKILL.md": [
+      {
+        "signature": "<preamble>",
+        "class": "static",
+        "sha256": "894d0282a33e70cb9ede879e021467469338a8154c0bb0e7b371e349a6c20b3e"
+      },
+      {
+        "signature": "# /sleep-project-consolidation",
+        "class": "static",
+        "sha256": "42fbe9c68ee9cf3e29a2e0e20e65f304d55140f4e779ba2383e6976059306fb8"
+      },
+      {
+        "signature": "## Analyse the project",
+        "class": "static",
+        "sha256": "46a740078004196052d85e1f9544f983dbfb2dab4c69a96df5c496d99d6d3758"
+      },
+      {
+        "signature": "## Deliver one report",
+        "class": "static",
+        "sha256": "2594a422bf38e0658cee2c0ed6ae690dc2f527747d5e6b392247bc349a0672d9"
+      },
+      {
+        "signature": "## Apply approved items",
+        "class": "static",
+        "sha256": "e5f1a5006d699e94b80f0857f33cd23eab5522fe432d54694df488382030cf0e"
+      }
+    ],
+    ".kaif/skills-canonical/strict-code-review/SKILL.md": [
+      {
+        "signature": "<preamble>",
+        "class": "static",
+        "sha256": "a967e086965a3d9e55d7ebe7e4ed5482166eb7c42f4c980992d69f08c0cdfd05"
+      },
+      {
+        "signature": "# Strict code review for this chat",
+        "class": "static",
+        "sha256": "0bcd4734ccc5f1801f129deb48733a0eb9e771c734525d6a8f0a7577c5dec250"
+      }
+    ],
+    ".kaif/skills-canonical/team-deployment/SKILL.md": [
+      {
+        "signature": "<preamble>",
+        "class": "static",
+        "sha256": "e7df705d05a11a5b82c9e5d5a28f55cfbe6df035f71fd206435879956c2ecd4f"
       },
       {
         "signature": "# /team-deployment — deploy a team of AI agents",
@@ -3236,7 +3420,7 @@
         "sha256": "330000e1d3e2c10c1f60f7523756779cc65a5a0093581ecee28e773b122416ab"
       }
     ],
-    ".claude/skills/team-deployment/references/team-adopt.md": [
+    ".kaif/skills-canonical/team-deployment/references/team-adopt.md": [
       {
         "signature": "# team-adopt — the adopt path for a team that ALREADY runs",
         "class": "static",
@@ -3278,7 +3462,7 @@
         "sha256": "68ecf02db1ee39ed9d749bd9abad3a8f2af5b7ad022327a88cb5d850ac35f0c1"
       }
     ],
-    ".claude/skills/team-deployment/references/team-ci-template.md": [
+    ".kaif/skills-canonical/team-deployment/references/team-ci-template.md": [
       {
         "signature": "# team-ci — the CI workflow that ships with the team",
         "class": "static",
@@ -3300,7 +3484,7 @@
         "sha256": "e75369f442d02f0cb8f7d7bab361b86589f6247ae60b3064f6ace4e3f22dab05"
       }
     ],
-    ".claude/skills/team-deployment/references/team-constitution-template.md": [
+    ".kaif/skills-canonical/team-deployment/references/team-constitution-template.md": [
       {
         "signature": "# TEAM_CONSTITUTION — <team name> operating canon",
         "class": "static",
@@ -3324,7 +3508,7 @@
       {
         "signature": "## 2. Communication regimen",
         "class": "static",
-        "sha256": "5aaf56ecc697f03208e03db7458e405032ee704769d7323f2851237e3f974dfa"
+        "sha256": "f937915278c8a533a37061ef12784f8f7bfcde39e1d6020ab478ffe822b98418"
       },
       {
         "signature": "## 3. Escalation to the owner — through the Manager only",
@@ -3334,7 +3518,7 @@
       {
         "signature": "## 4. Status board — `TEAM_STATUS.md`",
         "class": "static",
-        "sha256": "f454d258fe08d97dec39c22ed1a80721790a8bed14388067f12dd7fb5607e07f"
+        "sha256": "0bbe53d5b7144b8780fe8a84311aa39fba28b733c130589a76e5e20e164651a8"
       },
       {
         "signature": "## 5. Git discipline",
@@ -3367,7 +3551,7 @@
         "sha256": "df6b2af217338a0b11df55936405ac7eed878b151dd191dd8cf14a97778c0e6f"
       }
     ],
-    ".claude/skills/team-deployment/references/team-roles-library.md": [
+    ".kaif/skills-canonical/team-deployment/references/team-roles-library.md": [
       {
         "signature": "# Team roles library — reusable role contracts and team archetypes",
         "class": "static",
@@ -3419,7 +3603,7 @@
         "sha256": "34feb91027e32ea406d6f2c9c5c4f5af24f72362bb51eb428d5dc09d41705ba5"
       }
     ],
-    ".claude/skills/team-deployment/references/team-status-board-template.md": [
+    ".kaif/skills-canonical/team-deployment/references/team-status-board-template.md": [
       {
         "signature": "# TEAM_STATUS — <team name> status board",
         "class": "static",
@@ -3451,11 +3635,11 @@
         "sha256": "70e0105cb5a459bcec03d8770702085e674795d15868c46a6faa2c6d3f132e8f"
       }
     ],
-    ".claude/skills/what-next/SKILL.md": [
+    ".kaif/skills-canonical/what-next/SKILL.md": [
       {
         "signature": "<preamble>",
-        "class": "adaptive",
-        "sha256": "f79eea8b13c3a03b75b081e6206c2951f942ddb2eb40b2d169c592c352263621"
+        "class": "static",
+        "sha256": "13191983c4e84238f63189eddc71846e33014a9b996a88ad4cf99b2271b65461"
       },
       {
         "signature": "# /what-next — propose the highest-value next steps",
@@ -3849,17 +4033,27 @@
       {
         "signature": "## What ships here",
         "class": "static",
-        "sha256": "e70b1146e63546e42c1b81fa86368206cac6b7c1a548a73322d5eec325f1bca9"
+        "sha256": "64c882b526fb9f745d658f67b96408ca905185d2ff82c84ac9285f3ff6aaac77"
+      },
+      {
+        "signature": "### Codex installation and update",
+        "class": "static",
+        "sha256": "6867c7e78358d94bfd210fa87a7f2ab3c9a3bed24aa195c45abc4d786701f99c"
+      },
+      {
+        "signature": "### Work-area knowledge",
+        "class": "static",
+        "sha256": "ddfd6544e46b475b704198659f533b0138116f74b76cebc9bbc3100eebd8734c"
       },
       {
         "signature": "## Wiring — the task wires it, the owner can opt out",
         "class": "static",
-        "sha256": "cc8dec6fa61fdbcc80781a776d4ef4a004f930683e2febc9651f631883e210e5"
+        "sha256": "3db77844f8df79ae149316d5b69b99c97544f858a53c0672c3cc381a4df6b87e"
       },
       {
         "signature": "## Other agent systems",
         "class": "static",
-        "sha256": "8e304a0c9fde224ac8d82eddd8bdec2d761c5eaf0a49125e2dd45b62eff88fb6"
+        "sha256": "02df51d30f02883c701f32796f6e62ab3c6cfe69cf005e61fee824313deecda4"
       }
     ],
     ".kaif/_owner-voice-template.md": [
@@ -3990,7 +4184,7 @@
       {
         "signature": "## 4. Checks",
         "class": "static",
-        "sha256": "e8670b89f474f8a95b4b72778455bcd649d218dbd4ba70b21223218b616bd985"
+        "sha256": "12cd72f9d411c77c29b22650e95622acb3dbda48d7749f7948fc817e5f6be56a"
       },
       {
         "signature": "## 5. Found",
@@ -4055,11 +4249,43 @@
         "sha256": "177e6432e2dcadf21f3e387bbd67abc1a043fc677434deb7ec9309476ba6a2cd"
       }
     ],
+    ".kaif/_subagent-brief-template.md": [
+      {
+        "signature": "# Subagent brief — <TASK IN ONE LINE>",
+        "class": "static",
+        "sha256": "8843e50d308a8a8e6842761f497ae013cc56893ef03201d03fc913ad3d780cec"
+      },
+      {
+        "signature": "## 1. Task context",
+        "class": "static",
+        "sha256": "7853fb654e8c24139dd86284fbb27cbd3b4298246b7799768d7d40eff22fcaa7"
+      },
+      {
+        "signature": "## 2. Bounds",
+        "class": "static",
+        "sha256": "9092aeb911952b0b5179fbead6ddebe53b1361fb4782c24bc07c261ed61575bf"
+      },
+      {
+        "signature": "## 3. Role",
+        "class": "static",
+        "sha256": "f088bd316ba67f1883d2bf660503886c440494480cd0c3bb61352b0dae14ed44"
+      },
+      {
+        "signature": "## 4. Report",
+        "class": "static",
+        "sha256": "41facc342603b5d0aa2c4070a9f39e371946f0a684c57f2546e4bf05ecb66042"
+      },
+      {
+        "signature": "## 5. The main agent's duty after",
+        "class": "static",
+        "sha256": "6cc7cafef66dcae06ef4d4ee64791e5bddaf9bf6b65bf282888fb6b076f2a3a9"
+      }
+    ],
     ".kaif/INTERACTIVE_CONTOUR_SPEC.md": [
       {
         "signature": "# INTERACTIVE CONTOUR — the one-page executable contract (KAIF 2.6, epic IC)",
         "class": "static",
-        "sha256": "b1e1fc03e94f16d094a6976ce5287a1644794c72d4bfc4202d1ea03ae9cb74a3"
+        "sha256": "4164290cccda5addc67c9ceedccb1d5ff39d941086b38a6e1c1ab94958a29969"
       },
       {
         "signature": "## 1. Source document — what the page is built from",
@@ -4074,7 +4300,7 @@
       {
         "signature": "## 3. Records — three files, derived names; a record is replaced only by a NEW revision of the document (the table below)",
         "class": "static",
-        "sha256": "a2c75806179d88331910c2575e64f88c94556dcb9ff80ffe92be22d93fecb098"
+        "sha256": "fb38fae6fff5991297cf19e685e0b4ac9d0ad5c9cdbf8861d42f5e2733e73f77"
       },
       {
         "signature": "## 4. The page — what the owner must see",
@@ -4084,17 +4310,17 @@
       {
         "signature": "## 5. Process — outcomes, patience, wake-up",
         "class": "static",
-        "sha256": "caf677a8572719a3b1f9e370f911c70c45aa6688c89206cd0415b8c437190f93"
+        "sha256": "cea263da8f1f1af9970a5c58e13adc0ddff25bb1e1f1e2aec3eace053e790c0f"
       },
       {
         "signature": "## 6. The call — sound first, voice by language",
         "class": "static",
-        "sha256": "6caba76aabf3838f743333a6be1c9a0e1c4b03509e8b989d8375cd3fe036c6b1"
+        "sha256": "88a74a3c0e360fbc9563ec4b27e21608f534290df453543a35f6e961cc3cd057"
       },
       {
         "signature": "## 7. Faces and flags (the shipped generator)",
         "class": "static",
-        "sha256": "a1a662f1f4018f7e42944914f7e8e31c95c686ddf6ca4eeced60c67a7c3c7e7f"
+        "sha256": "45176bfc0f8ac444d6627d1f2f783c3d2d05f5283c338a59ca695e605daa635c"
       },
       {
         "signature": "## 8. Acceptance in one minute",
@@ -4103,43 +4329,56 @@
       }
     ]
   },
+  "templateLines": {
+    "AGENT_GUIDE.md": 1080,
+    "PHILOSOPHY.md": 259,
+    "BUG_FIXING_FRAMEWORK.md": 225,
+    "TESTING_FRAMEWORK.md": 270,
+    "REQUIREMENTS_FRAMEWORK.md": 215,
+    "STATUS.md": 82,
+    "GOAL.md": 43,
+    "MASTER_PLAN.md": 53,
+    "PROJECT_STRUCTURE_EXTERNAL_MAP.md": 47
+  },
   "kept": [
+    ".kaif/skills-canonical/autoloop/SKILL.md",
+    ".kaif/skills-canonical/bug-research/SKILL.md",
+    ".kaif/skills-canonical/check-backlog/SKILL.md",
+    ".kaif/skills-canonical/dayloop/SKILL.md",
+    ".kaif/skills-canonical/end-chat-force/SKILL.md",
+    ".kaif/skills-canonical/end-chat-soft/SKILL.md",
+    ".kaif/skills-canonical/experience/SKILL.md",
+    ".kaif/skills-canonical/fix-vision/SKILL.md",
+    ".kaif/skills-canonical/help-kaif/SKILL.md",
+    ".kaif/skills-canonical/interview/SKILL.md",
+    ".kaif/skills-canonical/kaif-fork/SKILL.md",
+    ".kaif/skills-canonical/kaif-remove/SKILL.md",
+    ".kaif/skills-canonical/kaif-switch-origin/SKILL.md",
+    ".kaif/skills-canonical/kaif-update/SKILL.md",
+    ".kaif/skills-canonical/kaif-version/SKILL.md",
+    ".kaif/skills-canonical/nightloop/SKILL.md",
+    ".kaif/skills-canonical/pause/SKILL.md",
+    ".kaif/skills-canonical/propose-idea/SKILL.md",
+    ".kaif/skills-canonical/refresh-context/SKILL.md",
+    ".kaif/skills-canonical/release/SKILL.md",
+    ".kaif/skills-canonical/report-bug/SKILL.md",
+    ".kaif/skills-canonical/resume/SKILL.md",
+    ".kaif/skills-canonical/revision/SKILL.md",
+    ".kaif/skills-canonical/what-next/SKILL.md",
+    ".kaif/spheres/programming.md",
     "AGENT_GUIDE.md",
-    "PHILOSOPHY.md",
     "BUG_FIXING_FRAMEWORK.md",
-    "plans/README.md",
-    "ideas/README.md",
+    "PHILOSOPHY.md",
     "bugs/README.md",
-    "researches/README.md",
     "homeworks/README.md",
-    ".claude/skills/autoloop/SKILL.md",
-    ".claude/skills/bug-research/SKILL.md",
-    ".claude/skills/check-backlog/SKILL.md",
-    ".claude/skills/dayloop/SKILL.md",
-    ".claude/skills/experience/SKILL.md",
-    ".claude/skills/fix-vision/SKILL.md",
-    ".claude/skills/help-kaif/SKILL.md",
-    ".claude/skills/interview/SKILL.md",
-    ".claude/skills/kaif-fork/SKILL.md",
-    ".claude/skills/kaif-remove/SKILL.md",
-    ".claude/skills/kaif-switch-origin/SKILL.md",
-    ".claude/skills/kaif-update/SKILL.md",
-    ".claude/skills/kaif-version/SKILL.md",
-    ".claude/skills/nightloop/SKILL.md",
-    ".claude/skills/owner-reviews/SKILL.md",
-    ".claude/skills/pause/SKILL.md",
-    ".claude/skills/propose-idea/SKILL.md",
-    ".claude/skills/refresh-context/SKILL.md",
-    ".claude/skills/release/SKILL.md",
-    ".claude/skills/report-bug/SKILL.md",
-    ".claude/skills/resume/SKILL.md",
-    ".claude/skills/revision/SKILL.md",
-    ".claude/skills/what-next/SKILL.md",
-    ".kaif/_owner-voice-template.md"
+    "ideas/README.md",
+    "interviews/README.md",
+    "plans/README.md",
+    "researches/README.md"
   ],
   "values": {
-    "<PROJECT_NAME>": "krinikcam",
-    "<SHORT_NAME>": "krinikcam",
+    "<PROJECT_NAME>": "KrinikCam",
+    "<SHORT_NAME>": "KrinikCam",
     "<AUTHOR>": "Mikalai Kryvusha",
     "<REPO_URL>": "https://github.com/MikalaiKryvusha/KrinikCam.git",
     "<LOCAL_PATH>": "/Users/kryvusha/ai_sandbox/KrinikCam",
@@ -4147,10 +4386,13 @@
     "<COMMIT_COMMAND>": "git add -A && git commit -m \"<msg>\" && git push",
     "<OWNER_LANGUAGE>": "ru"
   },
+  "fills": {
+    "<BUILD_COMMAND>": "JAVA_HOME=<Android Studio JBR> node tools/build.mjs --no-ui"
+  },
   "marker": {
     "framework": "KAIF",
-    "version": "2.9",
-    "released": "2026-10-16",
+    "version": "2.11-rc2",
+    "released": "2026-12-10",
     "origin": "https://github.com/MikalaiKryvusha/KAIF",
     "tracking": "origin",
     "sphere": "programming",
@@ -4168,7 +4410,28 @@
         "to": "2.1",
         "route": "legacy-bootstrap",
         "date": "2026-07-31"
+      },
+      {
+        "from": "2.1",
+        "to": "2.9",
+        "route": "core-update",
+        "date": "2026-10-17"
       }
-    ]
-  }
+    ],
+    "contour": {
+      "projectName": "KrinikCam",
+      "ownerName": "Криник",
+      "callName": "Криник",
+      "spokenProjectName": "Криник Кам",
+      "decisionsDir": "interviews/decisions",
+      "quietFrom": "23:00",
+      "quietTo": "09:00"
+    },
+    "build": "3b5f3ecc4c7e",
+    "prerelease": "2.11",
+    "canonArtifacts": [],
+    "i18n": "translated",
+    "projectName": "KrinikCam"
+  },
+  "canonicalSkills": ".kaif/skills-canonical"
 }

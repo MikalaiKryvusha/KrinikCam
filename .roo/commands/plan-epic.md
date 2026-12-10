@@ -1,5 +1,5 @@
 ---
-description: Plan a HEAVY task or epic by the full ladder — industry web-recon + local recon synthesized into a research doc, then ONE meta-plan with phases and gates, then an operational plan for the NEXT phase only (phase N+1 is planned when phase N closes). Use when the human says "plan this epic", "take this big feature into work", "нарезай эпик", or when /plan-task's heaviness test hands the task over; the deliverable is the ladder's artifacts, not started code. Trigger aliases (ru): «спланируй эпик», «нарезай эпик», «полная лестница планирования», «бери эпик в работу»
+description: Plan a HEAVY task or epic by the full ladder — industry web-recon + local recon synthesized into a research doc, then ONE meta-plan with phases and gates, then an operational plan for the NEXT phase only (phase N+1 is planned when phase N closes). Use when the human says "plan this epic", "take this big feature into work", "нарезай эпик", or when /plan-task's heaviness test hands the task over; the deliverable is the ladder's artifacts, not started code.
 ---
 
 # /plan-epic — the full planning ladder for heavy work

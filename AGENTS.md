@@ -1,6 +1,6 @@
 # KrinikCam — context for AI agents (universal fallback)
 
-This project is wrapped by the **KAIF 2.9** framework (see `KAIF_FRAMEWORK.md`). The
+This project is wrapped by the **KAIF 2.11-rc2** framework (see `KAIF_FRAMEWORK.md`). The
 canon is NOT duplicated here — read the sources:
 
 1. **`AGENT_GUIDE.md`** — THE canon: rules, names, commands, conventions (+context router: which doc
@@ -25,8 +25,12 @@ Knowledge directories: `plans/` `ideas/` `bugs/` `researches/` `interviews/` `ho
 README with its rules. Closed items get the `DONE` tag in the filename. **Anything the agent wants FROM
 the owner lives ONLY in `interviews/`** (hard rule, 2.1; one pointed task-level question in chat stays legal).
 
-Skills (34; Claude Code format in `.claude/skills/` is the CANON — other systems hold generated copies in
-`.agents/skills/`, `.grok/skills/`, `.cline/skills/`, `.roo/commands/`, re-synced by
+An opening `resume` or `резюм` orders the entry ritual before the task. An explicit `resume — cancel`
+or a first nonblank line of `cancel resume` cancels it. A task instruction such as `Do not run tests`
+applies after entry.
+
+The canonical skills live in `.kaif/skills-canonical/`. Their client copies are in `.claude/skills/`,
+`.agents/skills/`, `.grok/skills/`, `.cline/skills/` and `.roo/commands/`, re-synced by
 `node .kaif/kaif-core.mjs sync`; never edit a copy, edit the canon and re-sync):
 session `/resume` `/kaif-go` (the kick: carry on without a round trip) `/pause` (soft park — the chat
 continues here) `/end-chat-soft` (full closure at a natural cut: status, handover, judge, commit, push) `/end-chat-force`
@@ -40,6 +44,7 @@ recon-before-code, the one-step rule, git hygiene, `[AI]…[/AI]` provenance mar
 ladder before heavy work, the taste class, naming is never the agent's call, text travels through files):
 `/fable-method` `/fable-loop` `/fable-judge` `/fable-domain` · lifecycle:
 `/kaif-version` `/kaif-update` `/kaif-fork` `/kaif-switch-origin` `/kaif-remove`.
+RC2 adds `/sleep-project-consolidation`, `/russian-writing` and `/strict-code-review`.
 
 Machinery handles: `node .kaif/kaif-core.mjs <version|check|diff|modules|sync|update|update-verify|adopt-current|checkpoint>`.
 

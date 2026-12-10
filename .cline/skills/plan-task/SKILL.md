@@ -1,6 +1,6 @@
 ---
 name: plan-task
-description: Plan an ORDINARY task, bug or idea into one operational plan — goal vector, acceptance criteria, steps with checkboxes, verification-by-observation, risks — sized so the ceremony never outweighs the work. Runs the heaviness test first and hands a HEAVY task over to /plan-epic (the full research → meta-plan → phased ladder). Use when the human says "plan this task", "make a plan for this bug/idea", "how would you approach this", or when the agent picks up an unplanned backlog item; for epic-scale work use /plan-epic instead. Trigger aliases (ru): «спланируй задачу», «составь план по задаче», «план по багу», «план по идее»
+description: Plan an ORDINARY task, bug or idea into one operational plan — goal vector, acceptance criteria, steps with checkboxes, verification-by-observation, risks — sized so the ceremony never outweighs the work. Runs the heaviness test first and hands a HEAVY task over to /plan-epic (the full research → meta-plan → phased ladder). Use when the human says "plan this task", "make a plan for this bug/idea", "how would you approach this", or when the agent picks up an unplanned backlog item; for epic-scale work use /plan-epic instead.
 ---
 
 # /plan-task — one operational plan for an ordinary task
