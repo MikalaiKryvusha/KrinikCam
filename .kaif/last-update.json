@@ -1,40 +1,115 @@
 {
-  "from": "2.9",
-  "to": "2.11-rc2",
+  "from": "2.11-rc2",
+  "to": "2.11",
   "route": "core-update",
-  "source": "F:/Temp/KAIF-2.11-RC2-2026-12-10/dist",
+  "source": "F:\\Temp\\kc-up-27016\\dist",
   "counters": {
-    "replaced": 16,
-    "mergedModules": 0,
-    "added": 67,
-    "kept": 40
+    "replaced": 24,
+    "mergedModules": 1,
+    "added": 0,
+    "kept": 96
   },
   "diverged": [
     "AGENT_GUIDE.md",
-    "PHILOSOPHY.md",
-    "BUG_FIXING_FRAMEWORK.md"
+    ".kaif/skills-canonical/autoloop/SKILL.md",
+    ".kaif/skills-canonical/bug-research/SKILL.md",
+    ".kaif/skills-canonical/check-backlog/SKILL.md",
+    ".kaif/skills-canonical/experience/SKILL.md",
+    ".kaif/skills-canonical/fix-vision/SKILL.md",
+    ".kaif/skills-canonical/help-kaif/SKILL.md",
+    ".kaif/skills-canonical/interview/SKILL.md",
+    ".kaif/skills-canonical/kaif-fork/SKILL.md",
+    ".kaif/skills-canonical/kaif-remove/SKILL.md",
+    ".kaif/skills-canonical/kaif-switch-origin/SKILL.md",
+    ".kaif/skills-canonical/kaif-update/SKILL.md",
+    ".kaif/skills-canonical/kaif-version/SKILL.md",
+    ".kaif/skills-canonical/pause/SKILL.md",
+    ".kaif/skills-canonical/propose-idea/SKILL.md",
+    ".kaif/skills-canonical/refresh-context/SKILL.md",
+    ".kaif/skills-canonical/release/SKILL.md",
+    ".kaif/skills-canonical/report-bug/SKILL.md",
+    ".kaif/skills-canonical/resume/SKILL.md",
+    ".kaif/skills-canonical/revision/SKILL.md",
+    ".kaif/skills-canonical/what-next/SKILL.md"
   ],
   "divergedModules": {
     "AGENT_GUIDE.md": [
-      "## 🙏 THE PRAYER BEFORE WORK",
-      "## Before every task — checklist",
-      "### Context refresh — the re-read rule and its witness",
-      "### Task execution discipline — the fable loop",
-      "## Test harness (how the agent observes & drives the software)",
-      "## Git workflow",
-      "### A leading skill word is an order — the first word of the owner's message",
-      "### The owner's word mid-turn — the system signs its author",
-      "### The storefront — text a stranger reads",
-      "## Decisions the agent must NOT make alone — interviews"
+      "# krinikcam — AI Agent Guide",
+      "## Project identity (CANON — use these, don't invent)",
+      "# KrinikCam — AI Agent Guide"
     ],
-    "PHILOSOPHY.md": [
-      "## The core idea"
+    ".kaif/skills-canonical/autoloop/SKILL.md": [
+      "<preamble>"
     ],
-    "BUG_FIXING_FRAMEWORK.md": [
-      "## Instrumentation — build a test harness, don't guess"
+    ".kaif/skills-canonical/bug-research/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/check-backlog/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/dayloop/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/experience/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/fix-vision/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/help-kaif/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/interview/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/kaif-fork/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/kaif-remove/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/kaif-switch-origin/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/kaif-update/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/kaif-version/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/nightloop/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/pause/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/propose-idea/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/refresh-context/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/release/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/report-bug/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/resume/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/revision/SKILL.md": [
+      "<preamble>"
+    ],
+    ".kaif/skills-canonical/what-next/SKILL.md": [
+      "<preamble>"
     ]
   },
   "ownerConvention": [
+    "STATUS.md",
+    "PROJECT_HISTORY.md",
+    "GOAL.md",
+    "MASTER_PLAN.md",
     "PROJECT_STRUCTURE_EXTERNAL_MAP.md",
     "PROJECT_ARCHITECTURE_INTERNAL_MAP.md",
     "KAIF_FRAMEWORK.md"
@@ -46,43 +121,165 @@
       "ceiling": 4,
       "outcome": "frozen"
     },
-    "PHILOSOPHY.md": {
-      "baseFound": 1,
-      "baseN": 22,
-      "ceiling": 3,
+    ".kaif/skills-canonical/autoloop/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 7,
+      "ceiling": 1,
       "outcome": "frozen"
     },
-    "BUG_FIXING_FRAMEWORK.md": {
+    ".kaif/skills-canonical/bug-research/SKILL.md": {
       "baseFound": 0,
-      "baseN": 8,
+      "baseN": 6,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/check-backlog/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 2,
+      "ceiling": 0,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/experience/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 3,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/fix-vision/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 6,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/help-kaif/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 3,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/interview/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 12,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/kaif-fork/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 2,
+      "ceiling": 0,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/kaif-remove/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 3,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/kaif-switch-origin/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 2,
+      "ceiling": 0,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/kaif-update/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 2,
+      "ceiling": 0,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/kaif-version/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 2,
+      "ceiling": 0,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/nightloop/SKILL.md": {
+      "baseFound": 1,
+      "baseN": 1,
+      "ceiling": 0,
+      "outcome": "merged"
+    },
+    ".kaif/skills-canonical/pause/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 4,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/propose-idea/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 3,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/refresh-context/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 2,
+      "ceiling": 0,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/release/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 12,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/report-bug/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 7,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/resume/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 5,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/revision/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 3,
+      "ceiling": 1,
+      "outcome": "frozen"
+    },
+    ".kaif/skills-canonical/what-next/SKILL.md": {
+      "baseFound": 0,
+      "baseN": 6,
       "ceiling": 1,
       "outcome": "frozen"
     }
   },
-  "newModules": {
-    "TESTING_FRAMEWORK.md": [
-      "## Red is a claim too — earn it like green"
-    ],
-    ".kaif/KAIF_REFERENCE.md": [
-      "### Choosing an autonomous run",
-      "### `TESTING_FRAMEWORK.md` → Red is a claim too — earn it like green"
-    ],
-    ".kaif/hooks/README.md": [
-      "### Codex installation and update",
-      "### Work-area knowledge"
-    ]
-  },
+  "newModules": {},
   "translatedFiles": [
     "AGENT_GUIDE.md",
-    "PHILOSOPHY.md",
-    "BUG_FIXING_FRAMEWORK.md"
+    ".kaif/skills-canonical/autoloop/SKILL.md",
+    ".kaif/skills-canonical/bug-research/SKILL.md",
+    ".kaif/skills-canonical/check-backlog/SKILL.md",
+    ".kaif/skills-canonical/dayloop/SKILL.md",
+    ".kaif/skills-canonical/experience/SKILL.md",
+    ".kaif/skills-canonical/fix-vision/SKILL.md",
+    ".kaif/skills-canonical/help-kaif/SKILL.md",
+    ".kaif/skills-canonical/interview/SKILL.md",
+    ".kaif/skills-canonical/kaif-fork/SKILL.md",
+    ".kaif/skills-canonical/kaif-remove/SKILL.md",
+    ".kaif/skills-canonical/kaif-switch-origin/SKILL.md",
+    ".kaif/skills-canonical/kaif-update/SKILL.md",
+    ".kaif/skills-canonical/kaif-version/SKILL.md",
+    ".kaif/skills-canonical/nightloop/SKILL.md",
+    ".kaif/skills-canonical/pause/SKILL.md",
+    ".kaif/skills-canonical/propose-idea/SKILL.md",
+    ".kaif/skills-canonical/refresh-context/SKILL.md",
+    ".kaif/skills-canonical/release/SKILL.md",
+    ".kaif/skills-canonical/report-bug/SKILL.md",
+    ".kaif/skills-canonical/resume/SKILL.md",
+    ".kaif/skills-canonical/revision/SKILL.md",
+    ".kaif/skills-canonical/what-next/SKILL.md"
   ],
   "deprecations": {
     "retired": 0,
     "kept": 0
   },
-  "date": "2026-12-10T15:05:59+03:00",
-  "core": "e3d627b1e2b30dbf53bf89cfcc109b3526789274923fe0765d2f706b47541829",
-  "judgeVerdict": "VERIFIED WITH CAVEATS — Independently confirmed the pinned KAIF 2.11-rc2 deployment, both registered resume commands, the three recorded owner choices, literal named-path preflight, and release rejection and version rollback. Live client hook trust, an autonomous cycle, and an Android APK build or publication were not exercised in this pass.",
-  "verifiedAt": "2026-12-10T15:21:39+03:00"
+  "date": "2026-12-16T20:30:13+03:00",
+  "core": "8e5160a9373c1575ed6c60a6c4a9adad33ffe99ff37ea0dede2c1ca880b402e0",
+  "judgeVerdict": "VERIFIED WITH CAVEATS\n\nBoth release SHA-256 hashes match. Build `e2c286748a1f` and 123 files plus 204 agent artifacts checked. Of 21 locally customized paths, 19 were unchanged, the guide changed version only, and autoloop gained the #235 explanation. Core and Codex agree on Astra/high. In-memory Stop replay confirmed silent default at 50%, explicit restart opt-in and handover at 80% and 85% by default. For #236 I reviewed the passing farewell self-test log without independently replaying the live Codex UI. No blocking finding.",
+  "verifiedAt": "2026-12-16T20:35:09+03:00"
 }

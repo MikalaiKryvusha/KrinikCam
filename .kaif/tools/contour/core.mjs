@@ -116,7 +116,7 @@ export function loadContourConfig(root) {
     quietFrom: c.quietFrom || null, quietTo: c.quietTo || null, // I6: none by default
     closeQuietMs: Number(c.closeQuietMs) > 0 ? Number(c.closeQuietMs) : null, // LP (2.7, #66): `--close` refuses while the owner typed less than this ago (default in the generator: 180 s)
     markerFound: existsSync(resolve(root, KAIF_JSON)),
-    session: sessionName(root), // OW4 (2.8): the calling session — named in every call and in the page window's title
+    session: sessionName(root), // OW4 (2.8): workspace identity for the banner and title, with named seats spoken
   };
 }
 

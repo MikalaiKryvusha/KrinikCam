@@ -1212,11 +1212,11 @@ function soundPlayer(file) {
  * тащит в репозиторий чужие байты и честно работает без них.
  */
 // Since 2026-12-11 21:52 the machine has ONE voice engine for all of Krinik's projects, with one set of rules:
-// D:/work/ai_sandbox/tools/silero_tts/say.py (Silero eugene + Glass in one file; rules — VOICE_RULES.md there).
+// D:/work/_devtools/silero_tts/say.py (Silero eugene + Glass in one file; rules — VOICE_RULES.md there).
 // The project's own Silero v4 «baya» tract (tools/owner-voice/) is removed. [NOT-TESTED]
 const ENGINE = {
-  python: 'D:/work/ai_sandbox/tools/silero_tts/venv/Scripts/python.exe',
-  script: 'D:/work/ai_sandbox/tools/silero_tts/say.py',
+  python: 'D:/work/_devtools/silero_tts/venv/Scripts/python.exe',
+  script: 'D:/work/_devtools/silero_tts/say.py',
 };
 const engineReady = () => Object.values(ENGINE).every((p) => fs.existsSync(p));
 
@@ -1253,25 +1253,29 @@ function signal(cfg, text, { force = false } = {}) {
     } catch { done(); }
   };
 
+  const sharedVoice = engineReady() || fs.existsSync(path.join(path.dirname(ENGINE.script), 'VOICE_RULES.md'))
+    || /silero_tts[\\/]+say\.py/i.test(process.env.KAIF_VOICE_FILE_TOOL || '');
   const sayStep = () => {
     if (!cfg.say) return cleanup();
     const f = path.join(tmpDir, 'say.txt');
     fs.writeFileSync(f, text, 'utf8');                       // текст ФАЙЛОМ, не аргументом
 
-    // Ступень 2 лестницы — системный синтезатор. Он же ОТКАТ для ступени 1.
-    const systemVoice = () => { const v = voiceCommand(f, cfg); fire(v.cmd, v.args, cleanup); };
-
-    // Ступень 1 — единый голосовой движок машины (say.py): он сам играет Glass и голос одним файлом.
-    if (engineReady()) {
-      try {
-        const p = spawn(ENGINE.python, ['-I', ENGINE.script, '--file', f], { stdio: 'ignore', detached: true });
-        p.on('error', systemVoice);
-        p.on('close', cleanup);
-        p.unref();
-        return;
-      } catch { /* провалимся в системный */ }
+    if (!sharedVoice) {
+      const v = voiceCommand(f, cfg);
+      return fire(v.cmd, v.args, cleanup);
     }
-    systemVoice();
+    // VOICE_RULES.md forbids switching to a system voice on this machine.
+    const failed = (reason) => console.warn('KrinikCam: сбой голосового вызова через say.py', reason);
+    try {
+      const p = spawn(ENGINE.python, ['-I', ENGINE.script, '--file', f], { stdio: 'ignore', detached: true, windowsHide: true });
+      let error;
+      p.once('error', (e) => { error = e; });
+      p.once('close', (code, signal) => {
+        if (error || code !== 0) failed(error?.message ?? signal ?? code);
+        cleanup();
+      });
+      p.unref();
+    } catch (e) { failed(e.message); cleanup(); }
   };
 
   // Нотификацию шлём сразу и параллельно: она мгновенная, ни от чего не зависит и НИКОГДА не
@@ -1284,7 +1288,7 @@ function signal(cfg, text, { force = false } = {}) {
   }
 
   // Единый движок машины играет свой Glass перед голосом: писки не нужны.
-  if (cfg.say && engineReady()) { sayStep(); return { quiet: false }; }
+  if (sharedVoice) { sayStep(); return { quiet: false }; }
 
   // ЗВУК первым и всегда: либо явно заданный файл, либо наши три писка.
   const soundFile = cfg.soundFile && fs.existsSync(cfg.soundFile)

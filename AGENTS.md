@@ -1,6 +1,6 @@
 # KrinikCam — context for AI agents (universal fallback)
 
-This project is wrapped by the **KAIF 2.11-rc2** framework (see `KAIF_FRAMEWORK.md`). The
+This project is wrapped by the **KAIF 2.11** framework (see `KAIF_FRAMEWORK.md`). The
 canon is NOT duplicated here — read the sources:
 
 1. **`AGENT_GUIDE.md`** — THE canon: rules, names, commands, conventions (+context router: which doc
@@ -44,7 +44,7 @@ recon-before-code, the one-step rule, git hygiene, `[AI]…[/AI]` provenance mar
 ladder before heavy work, the taste class, naming is never the agent's call, text travels through files):
 `/fable-method` `/fable-loop` `/fable-judge` `/fable-domain` · lifecycle:
 `/kaif-version` `/kaif-update` `/kaif-fork` `/kaif-switch-origin` `/kaif-remove`.
-RC2 adds `/sleep-project-consolidation`, `/russian-writing` and `/strict-code-review`.
+KAIF 2.11 includes `/sleep-project-consolidation`, `/russian-writing` and `/strict-code-review`.
 
 Machinery handles: `node .kaif/kaif-core.mjs <version|check|diff|modules|sync|update|update-verify|adopt-current|checkpoint>`.
 

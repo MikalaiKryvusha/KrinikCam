@@ -2,12 +2,21 @@
 // Codex events: UserPromptSubmit, PreToolUse, PostToolUse, PreCompact, Stop, Interrupt.
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { EXPEDITE, FORCE, SOFT, WARN, closingStage, contextFailed, handoffSaved, handoverTool, markRefreshOff,
+import { CUT, EXPEDITE, FORCE, SOFT, WARN, closingStage, contextFailed, handoffSaved, handoverTool, markRefreshOff,
   measurement, readJson, recordContextFailure, rootOf, runtimeDir, skipCodexRefresh, stageOf, transcriptOf,
   uuid } from './codex-window-state.mjs';
 
 const compactionStop = 'KAIF context control failed to finish before Codex requested automatic compaction. Open a new chat and resume from STATUS.md.';
 const compactedAlready = 'KAIF context control failed: this chat compacted before handover. Open a new chat and resume from the last saved state.';
+const loopContinuation = 'Continue the authorized KAIF task from its next executable step. Verify the result. Disarm --loop-off when complete, blocked on the owner, interrupted, or handing over.';
+
+function readOwnerTurn(file) {
+  try { return readFileSync(file, 'utf8'); }
+  catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+}
 
 async function main() {
   const mode = process.argv[2];
@@ -20,23 +29,27 @@ async function main() {
   const dir = runtimeDir(root, id);
   const loop = join(dir, 'autonomous'), seen = join(dir, 'last-event.json');
   const paused = join(dir, 'paused');
+  const allowedTurn = join(dir, 'owner-turn');
   const handoverFiles = ['STATUS.md', 'FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md'];
   const handoverStart = join(dir, 'handover-start.json');
   const stamp = file => statSync(join(root, file), { bigint: true, throwIfNoEntry: false })?.mtimeNs.toString() ?? null;
   if (mode === '--loop-off' || ev.hook_event_name === 'Interrupt' ||
       (ev.hook_event_name === 'UserPromptSubmit' && /^(?:stop|\u0441\u0442\u043e\u043f|\u043f\u0430\u0443\u0437\u0430|\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0441\u044c)(?![\p{L}\p{N}_-])/iu.test(String(ev.prompt || '').trim()))) {
     mkdirSync(dir, { recursive: true });
-    if (mode !== '--loop-off') writeFileSync(paused, 'owner-stop\n');
-    else if (!existsSync(paused)) writeFileSync(paused, 'disarmed\n');
-    rmSync(loop, { force: true }); return 0;
+    if (mode !== '--loop-off') {
+      writeFileSync(paused, 'owner-stop\n');
+      rmSync(allowedTurn, { force: true });
+    } else if (!existsSync(paused)) writeFileSync(paused, 'disarmed\n');
+    rmSync(loop, { force: true });
+    return 0;
   }
-  const ownerPrompt = ev.hook_event_name === 'UserPromptSubmit' && !/^\s*<(?:task-notification|system-reminder|agent-message)\b/i.test(String(ev.prompt || ''));
+  const prompt = typeof ev.prompt === 'string' ? ev.prompt.trim() : '';
+  const ownerPrompt = ev.hook_event_name === 'UserPromptSubmit' && prompt !== '' && prompt !== loopContinuation &&
+    !/^(?:<(?:task-notification|system-reminder|agent-message)\b|KAIF Codex:)/i.test(prompt);
   if (ownerPrompt || mode === '--loop-on') rmSync(paused, { force: true });
-  if (ownerPrompt) {
-    rmSync(handoverStart, { force: true });
-  }
   if (mode === '--begin-handoff') {
     mkdirSync(dir, { recursive: true });
+    rmSync(allowedTurn, { force: true });
     if (!existsSync(handoverStart)) writeFileSync(handoverStart, JSON.stringify(handoverFiles.map(stamp)));
     return 0;
   }
@@ -128,33 +141,52 @@ async function main() {
       return 0;
     }
     const stage = stageOf(sample);
-    const closing = closingStage(prior, stage);
+    // KAIF #235: a blocking Stop reason appears as an owner message in Codex.
+    // Only defer the logical cut if this Stop will actually restart the loop.
+    const restartLoop = process.env.KAIF_VISIBLE_LOOP_RESTART === '1' && existsSync(loop);
+    const atCut = event === 'Stop' && stage?.[0] === CUT && !restartLoop;
+    const measuredClosing = closingStage(prior, stage);
+    const closing = atCut ? Math.max(measuredClosing, SOFT) : measuredClosing;
     const detail = sample && `KAIF Codex: ${sample.used} / ${sample.win} tokens (${Math.round(100 * sample.used / sample.win)}% used); ${sample.win - sample.used} remaining.`;
+    const handoverReason = closing >= FORCE ? 'Execute $end-chat-force and save the handover.' :
+      'Finish $end-chat-soft and save the handover.';
     if (manualMeasure) {
-      const observed = detail ? detail + (stage ? ' ' + stage[1] : '') : 'Current Codex window measurement unavailable.';
+      const action = closing >= SOFT && !(stage?.[0] >= SOFT) ? handoverReason : stage?.[1];
+      const observed = detail ? [detail, action].filter(Boolean).join(' ') : 'Current Codex window measurement unavailable.';
       console.log(observed);
       if (mode === '--measure-force') return closing >= FORCE ? 0 : sample ? 1 : 2;
-      return !sample ? 2 : stage && stage[0] >= SOFT ? 0 : 1;
+      return !sample ? 2 : closing >= SOFT ? 0 : 1;
     }
     if (mode) return 2;
+    // Let a fresh owner instruction finish its turn while keeping the handover pending.
+    const turn = typeof ev.turn_id === 'string' ? ev.turn_id : '';
+    const canDefer = closing >= SOFT;
+    if (event === 'UserPromptSubmit') {
+      if (ownerPrompt && canDefer) writeFileSync(allowedTurn, turn);
+      else rmSync(allowedTurn, { force: true });
+    }
+    const ownerContinues = canDefer && readOwnerTurn(allowedTurn) === turn;
     if (stage?.[0] >= WARN && !existsSync(join(dir, 'refresh-off'))) markRefreshOff(dir);
     const sameWindow = prior.win === sample?.win && prior.model === (ev.model || prior.model);
     let level = sameWindow ? Math.min(prior.level || 0, stage?.[0] || 0) : 0;
     let msg = '';
-    if (stage && stage[0] > level) { level = stage[0]; msg = detail + ' ' + stage[1]; }
-    const handoverReason = closing >= FORCE ? 'Execute $end-chat-force and save the handover.' :
-      'Finish $end-chat-soft and save the handover.';
+    if (stage && stage[0] > level) {
+      level = stage[0];
+      msg = detail + (ownerContinues ? ' Finish the owner’s current request, then return to the pending handover.' : ' ' + stage[1]);
+    }
     if (event === 'PreToolUse') {
-      if (closing && (closing >= EXPEDITE || !existsSync(handoverStart)) && !handoverTool(ev, root)) {
+      if (closing && !ownerContinues && (closing >= EXPEDITE || !existsSync(handoverStart)) && !handoverTool(ev, root)) {
         console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: event, permissionDecision: 'deny',
           permissionDecisionReason: 'KAIF Codex: the measured window requires handover. ' + handoverReason } }));
       }
       return 0;
     }
     if (event === 'Stop') {
+      rmSync(allowedTurn, { force: true });
       if (stage?.[0] >= SOFT) msg = detail + ' ' + stage[1];
+      else if (atCut && !measuredClosing && !existsSync(handoverStart)) msg = detail + ' Start $end-chat-soft now.';
       else if (closing || existsSync(handoverStart)) msg = 'KAIF Codex: a handover is pending. ' + handoverReason;
-      else if (existsSync(loop)) msg ||= 'Continue the authorized KAIF task from its next executable step. Verify the result. Disarm --loop-off when complete, blocked on the owner, interrupted, or handing over.';
+      else if (restartLoop) msg ||= loopContinuation;
       else { msg = ''; level = Math.min(level, prior.level || 0); }
     }
     const tmp = seen + '.tmp';

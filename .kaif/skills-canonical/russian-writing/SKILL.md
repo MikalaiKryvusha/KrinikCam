@@ -1,6 +1,6 @@
 ---
 name: russian-writing
-description: Write or revise elegant, natural Russian on request, including «напиши красивым русским языком» or «вычитай русский текст». Read the local KAIF rules and guide before drafting. Ordinary Russian-language requests follow the normal workflow.
+description: Write or revise elegant, natural Russian on request, including «напиши красивым русским языком» or «вычитай русский текст». Read the local KAIF rules and guide before drafting. Ordinary Russian-language requests follow the normal workflow. Trigger aliases (ru): «напиши красивым русским языком», «чистый русский язык», «вычитай русский текст»
 ---
 
 # /russian-writing

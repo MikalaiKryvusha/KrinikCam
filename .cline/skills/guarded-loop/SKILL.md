@@ -1,6 +1,6 @@
 ---
 name: guarded-loop
-description: Compatibility entry for autonomous work with external recovery. Select the owner's deadline, or one hour and a ten-minute check by default.
+description: Compatibility entry for autonomous work with external recovery. Select the owner's deadline, or one hour and a ten-minute check by default. Trigger aliases (ru): «защищённый цикл», «работай в защищённом цикле», «цикл с будильниками», «работай автономно с будильниками»
 ---
 
 # /guarded-loop — compatibility entry for /autoloop

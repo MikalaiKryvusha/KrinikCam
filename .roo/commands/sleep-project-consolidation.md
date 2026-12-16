@@ -1,5 +1,5 @@
 ---
-description: Reconstruct recent work, find obsolete or duplicated material, and propose lasting knowledge in one report. Use for project consolidation, project sleep, «сон проекта» or «собери знания проекта».
+description: Reconstruct recent work, find obsolete or duplicated material, and propose lasting knowledge in one report. Use for project consolidation, project sleep, «сон проекта» or «собери знания проекта». Trigger aliases (ru): «сон проекта», «собери знания проекта», «разбери накопленные решения проекта»
 ---
 
 # /sleep-project-consolidation

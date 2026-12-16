@@ -1032,7 +1032,7 @@ CMD-receiver — **DEBUG-only** (`BuildConfig.DEBUG`), action `com.kriniks.kcam.
 
 ## Фреймворк KAIF (Idea 30) — рабочая методология проекта
 
-Проект обвязан **KAIF 2.11-rc2** (Krinik AI Framework, https://github.com/MikalaiKryvusha/KAIF) —
+Проект обвязан **KAIF 2.11** (Krinik AI Framework, https://github.com/MikalaiKryvusha/KAIF) —
 методологией, которая родилась в этом проекте. Сводка
 развёртывания — `KAIF_FRAMEWORK.md`; маркер — `.kaif/kaif.json`; справочник механики — `.kaif/KAIF_REFERENCE.md` (§17
 «Why the canon says so» — откуда каждое правило); ручки — `node .kaif/kaif-core.mjs <help|check|diff|stale-claims|

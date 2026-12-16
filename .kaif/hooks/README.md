@@ -17,6 +17,10 @@ handlers are preserved. Review the project registrations in Codex Settings > Hoo
 new chat use `node .kaif/hooks/context-window.mjs --alive` to check observed execution.
 Use `--measure` for current-thread usage. At 75/80/85/90/95 percent of the reported window
 the actions are warning, logical cut, soft closure, expedited soft closure and forced closure.
+An interactive Stop between the logical-cut and soft-close thresholds starts soft closure. A new
+instruction from the owner can finish its turn and preserves the handover in progress.
+Starting a handover or ending the turn ends that allowance. Synthetic prompts cannot grant it.
+An explicit stop still pauses the thread, and automatic compaction is still refused.
 The first measured 75% ends automatic canon refresh for that thread, including after a later
 prompt or compaction. Explicit owner refresh commands continue to apply. During an expedited
 handover the test and STATUS guards leave the work to the closing skill. Pending tests stay in

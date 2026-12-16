@@ -4,10 +4,10 @@ import { basename, dirname, join, relative, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { createInterface } from 'node:readline';
 
-export const WARN = 75, SOFT = 85, EXPEDITE = 90, FORCE = 95;
+export const WARN = 75, CUT = 80, SOFT = 85, EXPEDITE = 90, FORCE = 95;
 const steps = [
   [WARN, 'Window warning. Continue the current work. Automatic canon refresh is now off in this thread.'],
-  [80, 'Bring the current work to a logical cut.'],
+  [CUT, 'Bring the current work to a logical cut.'],
   [SOFT, 'Start $end-chat-soft now.'],
   [EXPEDITE, 'Expedite $end-chat-soft now. Carry any outstanding test debt into the handover.'],
   [FORCE, 'Execute $end-chat-force immediately. Carry any outstanding test debt into the handover.'],

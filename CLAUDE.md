@@ -1,6 +1,6 @@
 # KrinikCam — контекст для Claude Code
 
-Проект обвязан фреймворком **KAIF 2.11-rc2** (см. `KAIF_FRAMEWORK.md`). Канон здесь НЕ
+Проект обвязан фреймворком **KAIF 2.11** (см. `KAIF_FRAMEWORK.md`). Канон здесь НЕ
 дублируется — читай первоисточники:
 
 1. **`AGENT_GUIDE.md`** — КАНОН: правила, имена, команды, соглашения (+контекст-роутер: какой срез
@@ -45,4 +45,4 @@ README с правилами. Закрытое помечается тегом `
 владельцу — поставляемым контуром `node .kaif/tools/contour/review.mjs`, зов голосом `--call`, хуки
 освежения контекста подключены в `.claude/settings.json`)
 `/kaif-version` `/kaif-update` `/kaif-fork` `/kaif-switch-origin` `/kaif-remove`.
-RC2 добавляет `/sleep-project-consolidation`, `/russian-writing` и `/strict-code-review`.
+В KAIF 2.11 входят `/sleep-project-consolidation`, `/russian-writing` и `/strict-code-review`.

@@ -1,6 +1,6 @@
 {
   "framework": "KAIF",
-  "version": "2.11-rc2",
+  "version": "2.11",
   "released": "2026-12-10",
   "origin": "https://github.com/MikalaiKryvusha/KAIF",
   "tracking": "origin",
@@ -31,6 +31,12 @@
       "to": "2.11-rc2",
       "route": "core-update",
       "date": "2026-12-10T15:05:59+03:00"
+    },
+    {
+      "from": "2.11-rc2",
+      "to": "2.11",
+      "route": "core-update",
+      "date": "2026-12-16T20:30:13+03:00"
     }
   ],
   "contour": {
@@ -48,8 +54,7 @@
       }
     ]
   },
-  "build": "3b5f3ecc4c7e",
-  "prerelease": "2.11",
+  "build": "e2c286748a1f",
   "canonArtifacts": [],
   "i18n": "translated",
   "projectName": "KrinikCam"

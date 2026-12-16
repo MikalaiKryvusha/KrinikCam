@@ -55,10 +55,10 @@ KAIF (Krinik AI Framework) — **устойчивый к потере конте
 
 ## Запись о развёртывании
 
-**Текущая установка — KAIF 2.11-rc2**, 2026-12-10, машинный маршрут из локального комплекта. Канон
+**Текущая установка — KAIF 2.11**, 2026-12-16, повторный выпуск v2.11 из GitHub Releases. Канон
 навыков хранится в `.kaif/skills-canonical/`. Claude Code и Codex получают хуки из настроек проекта.
 Ход обновления и статус `update-verify` описаны в
-[`KrinikCam_KAIF_2.11-rc2_UPDATE_REPORT.md`](reports/KAIF_UPDATES/KrinikCam_KAIF_2.11-rc2_UPDATE_REPORT.md).
+[`KrinikCam_KAIF_2.11_UPDATE_REPORT.md`](reports/KAIF_UPDATES/KrinikCam_KAIF_2.11_UPDATE_REPORT.md).
 
 История до обновления 2026-12-10.
 

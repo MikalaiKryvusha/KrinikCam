@@ -1,5 +1,5 @@
 ---
-description: Enable strict recurring independent code review for the current chat when the owner explicitly asks for strict code review, a fresh judge for every code change or commit, or the KUMM review procedure for this session. A one-off diff review, an example trigger, and questions about the mode leave the current mode unchanged.
+description: Enable strict recurring independent code review for the current chat when the owner explicitly asks for strict code review, a fresh judge for every code change or commit, or the KUMM review procedure for this session. A one-off diff review, an example trigger, and questions about the mode leave the current mode unchanged. Trigger aliases (ru): «в текущем чате работаем со строгим ревью кода», «включи строгое ревью кода до конца чата», «в этой сессии каждый коммит кода отдавай независимому судье», «работаем по KUMM — после каждого куска кода — свежий ревьюер и повтор до чистого раунда»
 ---
 
 # Strict code review for this chat

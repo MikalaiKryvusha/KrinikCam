@@ -572,6 +572,20 @@ function parseBundle(src, loose = false) {
 const CANONICAL_SKILLS = '.kaif/skills-canonical';
 const LEGACY_CANONICAL_SKILLS = '.claude/skills';
 const skillName = (p) => (p.match(/^(?:\.kaif\/skills-canonical|\.claude\/skills)\/([^/]+)\/SKILL\.md$/) || [])[1] || null;
+
+function skillInventoryDelta(previousPaths, nextPaths) {
+  const before = new Set(previousPaths.map(skillName).filter(Boolean));
+  if (!before.size) return null;
+  const after = new Set(nextPaths.map(skillName).filter(Boolean));
+  return {
+    added: [...after].filter((name) => !before.has(name)).sort(),
+    removed: [...before].filter((name) => !after.has(name)).sort(),
+  };
+}
+
+function skillInventorySummary(delta) {
+  return `skills added: ${delta.added.join(', ') || 'none'}; removed: ${delta.removed.join(', ') || 'none'}`;
+}
 const isSkippedAnon = (p) => ANON && ORIGIN_TIED.includes(skillName(p) || '');
 
 // The "N skills trigger-aliased" summary counts what is ON DISK, never what was planned
@@ -1001,7 +1015,7 @@ function deploySkillMirror(path, content) {
 
 const CODEX_AGENT_DEFAULTS = {
   enabled: true,
-  default_subagent_model: 'gpt-6.2-sol',
+  default_subagent_model: 'gpt-6.3-astra',
   default_subagent_reasoning_effort: 'high',
   max_concurrent_threads_per_session: 1,
 };
@@ -1204,14 +1218,8 @@ function updateScopes(old, deploy, deployedPaths, marker) {
     const tplNew = deploy.find((f) => f.path === SPHERE_TPL);
     if (tplNew && oldTpl[SPHERE_TPL] !== normSha(tplNew.content)) sphereSync = { sphere };
   }
-  let skeletonDelta = null;
-  const oldSkills = new Set(((old && old.paths) || []).map(skillName).filter(Boolean));
-  if (oldSkills.size) {
-    const newSkills = new Set(deployedPaths.map(skillName).filter(Boolean));
-    const added = [...newSkills].filter((n) => !oldSkills.has(n)).sort();
-    const removed = [...oldSkills].filter((n) => !newSkills.has(n)).sort();
-    if (added.length || removed.length) skeletonDelta = { added, removed };
-  }
+  const delta = skillInventoryDelta(old?.paths || [], deployedPaths);
+  const skeletonDelta = delta && (delta.added.length || delta.removed.length) ? delta : null;
   return { sphereSync, skeletonDelta };
 }
 
@@ -1319,10 +1327,15 @@ function migrateLegacyCanonical(manifest, baseline = null, taskFile = null) {
         log(`⟳ ${from}: local content crosses as-is (no modular baseline for this file)`);
       }
       if (taskFile && from.endsWith('.md')) {
-        const differences = merge && !merge.translatedWholesale ? merge.divergedList :
-          normEol(content.toString()) === normEol(incoming) ? [] :
-            [{ signature: rel, note: 'local file kept during canonical migration', diff: lineDiff(content.toString(), incoming) }];
-        if (differences.length) review.push([to, differences]);
+        const local = content.toString();
+        if (merge && !merge.translatedWholesale) {
+          if (merge.divergedList.length) review.push([to, merge.divergedList]);
+        } else if (normEol(local) !== normEol(incoming)) {
+          const note = merge?.translatedWholesale || bodyLocalized(local, incoming)
+            ? 'localized on disk — compare meaning during canonical migration'
+            : 'local file kept during canonical migration';
+          review.push([to, [{ signature: rel, note, diff: lineDiff(local, incoming) }]]);
+        }
       }
     } else copied++;
     writes.push({ to, content });
@@ -1367,6 +1380,7 @@ async function ensureCanonicalSkills() {
     if (!baseline) die(`canonical skill migration cannot tell local edits from upstream changes without the ${from} templates — the legacy canon is still intact; re-run with --baseline <dir|url> containing that release's artifacts`);
   }
   migrateLegacyCanonical(manifest, baseline, taskFile);
+  if (taskFile && baseline) repairLegacySkillInventory(taskFile, Object.keys(baseline.templateShas), manifest.paths || []);
   manifest.shas = manifest.shas || {};
   for (const p of [...(manifest.paths || []), ...(manifest.agents || [])]) if (okOnDisk(p)) manifest.shas[p] = fileSha(p);
   writeFileSync(DEPLOY_MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
@@ -2076,7 +2090,7 @@ function writeUpdateTask(diverged, meta, contextLine, opts = {}) {
   // three field agents to files that carried no slot at all.
   if (unresolved.length) items.push(['placeholders', `New templates carry deploy-time slots the machinery could not fill — fill each at its REAL location(s), verified on disk at generation time (canonical copies; mirrors re-sync at update-verify): ${fmtSlots(unresolved)}`]);
   if (sphereSync) items.push(['sphere-sync', `Your declared sphere "${sphereSync.sphere}" is locally authored, and the framework's sphere TEMPLATE changed in this interval — the machinery never edits a local sphere: read the updated .kaif/spheres/_template.md and carry its new/changed sections into .kaif/spheres/${sphereSync.sphere}.md.`]);
-  if (skeletonDelta) items.push(['local-inventories', `This release changes the framework skeleton: skills added: ${skeletonDelta.added.join(', ') || 'none'}; removed: ${skeletonDelta.removed.join(', ') || 'none'}. If this project keeps its OWN validators or inventories of the skeleton (doc/skill lists or counts in local tooling), update them — the machinery cannot know your tools; the machine-readable inventory is .kaif/deploy-manifest.json → "paths".`]);
+  if (skeletonDelta) items.push(['local-inventories', `This release changes the framework skeleton: ${skillInventorySummary(skeletonDelta)}. If this project keeps its OWN validators or inventories of the skeleton (doc/skill lists or counts in local tooling), update them — the machinery cannot know your tools; the machine-readable inventory is .kaif/deploy-manifest.json → "paths".`]);
   if (languageArrivals.length) items.push(['language-arrivals', `This deployment's language is ${LANG}, and these NEW files of the release arrived in ENGLISH: ${languageArrivals.join(' · ')}. Skills are agent-read and ship English by policy — translate only what the OWNER reads (or everything, if this project translates wholesale); leave the rest English consciously. Expect every future new file to arrive English the same way.`]);
   if (nameFallback) items.push(['project-name', `This deployment's <PROJECT_NAME> ("${nameFallback}") came from a technical identifier (package.json/folder), not from the canon — if the canonical name differs (a lowercase tech id in H1 headings is the symptom), record it: \`node .kaif/kaif-core.mjs project-name "<Name>"\` for an ASCII name, or \`--name-file <path>\` for any other script (argv can be mangled by the shell — the file form travels byte for byte), then correct mis-seeded headings (git grep the old form).`]);
   items.push(['review-news', 'Read the template news below; apply anything relevant to files this update could not touch mechanically.']);
@@ -2148,7 +2162,7 @@ const UPDATE_ROUTING = [
   '<!-- KAIF-UPDATE-ROUTING -->',
   '> Follow this procedure for local rule conflicts, including a task generated by an older core. Apply compatible changes. Keep conflicting local behavior pending the owner’s decision.',
   '> Collect the local rule, incoming rule, and visible result of each choice in one owner review. Append one standalone line `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>` per unresolved conflict. Clear it after recording and applying the owner’s decision.',
-  '> Legacy skill removal lists may name skills moved from `.claude/skills/` to `.kaif/skills-canonical/`. Compare the canonical skill list before removing a reference.',
+  '> If the update left the canonical skill migration pending, run `node .kaif/kaif-core.mjs sync` and read the refreshed skill inventory and migration review before checking the deployment.',
 ];
 
 function refreshUpdateTaskRouting(path) {
@@ -2159,14 +2173,25 @@ function refreshUpdateTaskRouting(path) {
   writeFileSync(path, task.slice(0, headingEnd) + '\n\n' + UPDATE_ROUTING.join('\n') + '\n' + task.slice(headingEnd));
 }
 
+// The outgoing core generated this clause using paths it still recognized as skills.
+function repairLegacySkillInventory(path, previousPaths, nextPaths) {
+  const delta = skillInventoryDelta(previousPaths, nextPaths);
+  if (!delta) return;
+  const task = readFileSync(path, 'utf8');
+  const inventory = /^(- \*\*local-inventories\*\* — This release changes the framework skeleton: )skills added: [^;\r\n]+; removed: [^\r\n]+?(?=\. If this project keeps)/m;
+  const repaired = task.replace(inventory, (_, prefix) => prefix + skillInventorySummary(delta));
+  if (repaired !== task) writeFileSync(path, repaired);
+}
+
+const CANONICAL_REVIEW_MARKER = '<!-- KAIF-CANONICAL-MIGRATION-REVIEW -->';
+
 function recordCanonicalReview(path, review) {
-  const marker = '<!-- KAIF-CANONICAL-MIGRATION-REVIEW -->';
-  if (readFileSync(path, 'utf8').includes(marker)) return;
+  if (readFileSync(path, 'utf8').includes(CANONICAL_REVIEW_MARKER)) return;
   const sections = review.flatMap(([file, differences]) => [
     `### ${file}`, '',
     ...differences.flatMap((d) => [`**module:** \`${d.signature}\` — ${d.note}`, '', '\`\`\`diff', d.diff, '\`\`\`', '']),
   ]);
-  const checklist = ['## Review migrated skills', '', marker, '',
+  const checklist = ['## Review migrated skills', '', CANONICAL_REVIEW_MARKER, '',
     'Read the comparisons below. Apply compatible changes. Carry any unresolved local rule conflict into the owner review above.',
     'When done, run: `node .kaif/kaif-core.mjs checkpoint legacy-skill-review`.', '', ...sections];
   appendFileSync(path, '\n' + checklist.join('\n'));
@@ -3536,7 +3561,7 @@ function runFinalGates(taskFile, tag, verb) {
   // a failure — translated wrappers legitimately merge meanings, not bytes.
   // 2.8 (court UP6, R2 — the #92 incident: a whole interval's canon missing for 25 days while this gate was green on an i18n
   // deployment): the promised lines are judged PER FILE — only a file that is itself a translation is skipped, never an English one.
-  if (task.includes('## Module diffs')) {
+  if (task.includes('## Module diffs') || task.includes(CANONICAL_REVIEW_MARKER)) {
     let curFile = null, inDiff = false, unmergedLines = 0, editedLines = 0, skipSection = false;
     const perFile = new Map();
     // 2.6 (UR2; origin #48 R2): a promised line that carries a hand-filled slot is on disk in its
@@ -4279,6 +4304,8 @@ function validate(deploy, skillFiles, taskFile = TASK_FILE) {
 }
 
 function cmdCheck() {
+  if (okOnDisk(UPDATE_TASK) && existsSync(BUNDLE) && canonicalMigrationPending())
+    die(`canonical skill migration is pending from ${LEGACY_CANONICAL_SKILLS}/ to ${CANONICAL_SKILLS}/. Run \`node .kaif/kaif-core.mjs sync\`, review the updated ${UPDATE_TASK}, then re-run check. For an offline migration, pass --baseline <dir|url> with the previous release's artifacts to sync.`);
   // Prefer the live bundle (pre-cleanup); after verify-final fall back to the persisted manifest.
   // Expected agent systems come from the DEPLOYED marker, not the CLI default — a narrowed
   // install (--agents a,b) must not be judged against all six systems.
@@ -4979,15 +5006,10 @@ async function cmdCheckpoint() {
   let task = normEol(readFileSync(file, 'utf8'));   // bug 24: $-anchors vs a CRLF-resaved task
   if (!task.includes(`kaif-core.mjs checkpoint ${id}`) && !task.includes(`${tag}: ${id} done`))
     die(`unknown item id "${id}" — it is not named in ${file}`);
-  // Both checkpoints write mirrors. An outgoing core may have unpacked the new templates
-  // while the only copy of the owner's edits is still in the old Claude canon.
-  if (tag === 'KAIF-UPDATE' && (id === 'recheck' || id === 'placeholders')) {
+  // The outgoing core can leave the local text and skill inventory at the legacy path.
+  if (tag === 'KAIF-UPDATE' && ['recheck', 'placeholders', 'local-inventories'].includes(id)) {
     await ensureCanonicalSkills();
     task = normEol(readFileSync(file, 'utf8'));
-  }
-  if (tag === 'KAIF-UPDATE' && id === 'local-inventories' && task.includes('skills added: none; removed:') &&
-      existsSync(CANONICAL_SKILLS)) {
-    log(`ℹ use the skill list in ${CANONICAL_SKILLS}/ to distinguish moved skills from removals in a task written by the previous core`);
   }
   // Checkpoints EXECUTE their own gate where one exists (bug 17: recording a tick used to be
   // free — a weak model could stamp all four without doing anything; bug 34 / field report D5: the

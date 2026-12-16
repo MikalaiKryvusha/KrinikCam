@@ -127,9 +127,9 @@ export function cleared(command, debt, rules, ranInstalled = () => null) {
     // Generic debts may predate the project's first test harness (#223).
     const kind = d.kind === 'code' && !key.startsWith('deploy:') ? kindOf(key, rules) || d.kind : d.kind;
     const k = rules.kinds.find((x) => x.name === kind);
-    const hit = (seg) => (k && k.runs.length) ? k.runs.some((r) => r.test(seg)) : (!key.startsWith('deploy:') && runsFile(seg, key));
-    const installed = k?.runs.length ? null : ranInstalled(key);
-    if (installed ?? segments.some(hit)) out.push(key);
+    const hit = (seg) => k?.runs.length ? k.runs.some((r) => r.test(seg)) :
+      !key.startsWith('deploy:') && (ranInstalled(key, seg) ?? runsFile(seg, key));
+    if (segments.some(hit)) out.push(key);
   }
   return out;
 }
@@ -138,14 +138,21 @@ export function cleared(command, debt, rules, ranInstalled = () => null) {
 // `grep`, a commit tool's `--only`, another script with the same name in another folder — is not a run (light judge of session 98).
 const RUNNER = /(?:^|[\s;&|(])(?:node|python3?|py|bash|sh|zsh|pwsh|powershell(?:\.exe)?|deno(?:\s+run)?|bun|ruby|php|tsx|ts-node|go\s+run)(?=\s)/i;
 const FLAG_WITH_VALUE = /^-(?:X|W|r|-require|-import|-loader)$/;   // a flag whose next word is its value, never the script
+function scriptArgument(tail) {
+  const words = (tail.trim().match(/"[^"]*"|'[^']*'|\S+/g) || []).map((w) => w.replace(/^["']|["']$/g, ''));
+  let i = 0;
+  while (i < words.length && words[i].startsWith('-')) {
+    const flag = words[i];
+    i += FLAG_WITH_VALUE.test(flag) ? 2 : 1;
+    if (flag === '--') break;
+  }
+  return words[i] || '';
+}
 export function runsFile(cmd, rel) {
   for (const seg of String(cmd || '').split(/;|&&|\|\||\||\n/)) {
     const m = seg.match(RUNNER);
     if (!m) continue;
-    const words = (seg.slice(m.index + m[0].length).trim().match(/"[^"]*"|'[^']*'|\S+/g) || []).map((w) => w.replace(/^["']|["']$/g, ''));
-    let i = 0;
-    while (i < words.length && words[i].startsWith('-')) i += FLAG_WITH_VALUE.test(words[i]) ? 2 : 1;
-    const w = (words[i] || '').replace(/^\.\//, '');
+    const w = scriptArgument(seg.slice(m.index + m[0].length)).replace(/^\.\//, '');
     if (w && (w === rel || w.endsWith('/' + rel) || w === basename(rel))) return true;
   }
   return false;
@@ -170,22 +177,26 @@ function installedRun(ev, root) {
   const output = typeof result === 'string' ? result : result?.output;
   const success = exit === 0 || (exit == null && typeof output === 'string' &&
     /^Chunk ID:[^\r\n]*\r?\nWall time:[^\r\n]*\r?\nProcess exited with code 0(?:\r?\n|$)/.test(output));
-  if (typeof command !== 'string' || /[;&><$\x60\r\n]/.test(command)) return () => null;
+  if (typeof command !== 'string') return () => null;
   const pipe = command.split('|');
-  if (pipe.length > 2 || (pipe.length === 2 && !/^\s*(?:Get-Content|cat|type)\s+[^|]+$/i.test(pipe[0]))) return () => null;
-  const invoked = /^\s*node(?:\.exe)?[ \t]+(?:"([^"]+)"|'([^']+)'|([^ \t"']+))(?=[ \t]|$)/i.exec(pipe.at(-1));
-  if (!invoked) return () => null;
-  const script = invoked[1] || invoked[2] || invoked[3];
-  if (script.startsWith('-')) return () => null;
+  const direct = !/[;&><$\x60\r\n]/.test(command) && (pipe.length === 1 ||
+    (pipe.length === 2 && /^\s*(?:Get-Content|cat|type)\s+[^|]+$/i.test(pipe[0])));
   const cwd = ev.tool_input.workdir || ev.tool_input.cwd || ev.cwd || root;
   if (typeof cwd !== 'string') return () => null;
-  const file = resolve(cwd, script.replace(/\\/g, '/'));
-  return key => {
-    const deployment = installedDeployment(key, file);
-    if (!deployment) return null;
-    if (!success || result?.isError === true || !existsSync(join(deployment, DEPLOYMENT))) return false;
-    try { return readFileSync(file).equals(readFileSync(join(root, key))); }
-    catch { return false; }
+  return (key, segment) => {
+    for (const part of segment.split('|')) {
+      const invoked = /^\s*node(?:\.exe)?[ \t]+/i.exec(part);
+      if (!invoked) continue;
+      const script = scriptArgument(part.slice(invoked[0].length));
+      if (!script) continue;
+      const file = resolve(cwd, script);
+      const deployment = installedDeployment(key, file);
+      if (!deployment) continue;
+      if (!direct || !success || result?.isError === true || !existsSync(join(deployment, DEPLOYMENT))) return false;
+      try { return readFileSync(file).equals(readFileSync(join(root, key))); }
+      catch { return false; }
+    }
+    return null;
   };
 }
 const listOf = (debt) => { const ks = Object.keys(debt); return ks.slice(0, LIST_MAX).join(', ') + (ks.length > LIST_MAX ? ` and ${ks.length - LIST_MAX} more` : ''); };

@@ -341,12 +341,12 @@ export function pcmOfWav(buf) {
   }
   return null;
 }
-// OW4 (2.8, #98): «<owner>, this is <session>. …» — the calling session right after the owner's name, in every call; no session, no change
-// [TESTED: 2026-09-25 20:15–20:24 · selftest «this is dev two»; the origin's dry run named «main» in the Russian pack's words; s22 F — «dev two» /
-//  «main» in the Russian pack on two deployed workspaces; mutant «the name removed» red exactly on its case; report testcases/reports/2026-09-25_ow4-call-names-session.md]
-export function introduce(phrase, cfg) {
-  if (!cfg.session) return phrase;
-  const intro = T(cfg).call.from(spokenSession(cfg.session, cfg)), head = cfg.callName + ', ';
+// A named workspace identifies itself. The technical "main" label belongs in the
+// banner. A direct call supplies the project name because its body does not carry it.
+export function introduce(phrase, cfg, fallbackCaller = null) {
+  const caller = cfg.session && cfg.session !== 'main' ? spokenSession(cfg.session, cfg) : fallbackCaller;
+  if (!caller) return phrase;
+  const intro = T(cfg).call.from(caller), head = cfg.callName + ', ';
   if (!phrase.startsWith(head)) return intro + '. ' + phrase;
   const rest = phrase.slice(head.length);
   return head + intro + '. ' + rest.charAt(0).toUpperCase() + rest.slice(1);
@@ -362,7 +362,7 @@ export function callDoor(root, text, { dryRun = false, log = console.log, signal
   const body = String(text).trim();
   const names = [...new Set([cfg.callName, shortName(cfg.ownerName)].map((n) => String(n || '').trim()).filter(Boolean))];
   const lead = names.length ? new RegExp('^(?:' + names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\\d])[\\s,.:;!—–-]*', 'iu') : null;
-  const phrase = introduce(cfg.callName + ', ' + (lead ? body.replace(lead, '') : body), cfg);
+  const phrase = introduce(cfg.callName + ', ' + (lead ? body.replace(lead, '') : body), cfg, cfg.spokenProjectName);
   if (dryRun) {
     log('CALL' + (cfg.session ? ' · ' + cfg.session : '') + ' (dry run, no sound): ' + phrase);
     // 2.10 TK7 (c), #165: what the engine would get and what the sound would be made of — said, not played
@@ -379,7 +379,7 @@ export function callDoor(root, text, { dryRun = false, log = console.log, signal
 }
 
 // ── The call phrase — a PURE function (its content is judged by the selftest, not by ear) ─────
-export function callPhrase(ctx, cfg) { return introduce(callPhraseBare(ctx, cfg), cfg); } // OW4: the session named in every call
+export function callPhrase(ctx, cfg) { return introduce(callPhraseBare(ctx, cfg), cfg); } // the page's message already names the project
 function callPhraseBare(ctx, cfg) {
   const t = T(cfg), o = cfg.callName, p = cfg.spokenProjectName; // the voice says the spoken form
   if (ctx.notice) return t.call.notice(o, p, ctx.title);
@@ -2777,19 +2777,19 @@ export async function selftest(log = console.log) {
       'session name, spoken: dev2 → "dev two" · dev12 → "dev twelve" · the Russian pack\'s words and numbers (OW4, #98)');
     const named = { ...cfg, session: 'dev2' };
     ok(callPhrase({ notice: true, title: 'Report' }, named).startsWith('Jane, this is dev two. A Probe Project notice')
-      && callPhrase({ notice: true, title: 'Report' }, cfg).startsWith('Jane, a Probe Project notice'),
-      'call phrase: «<owner>, this is dev two. …» when the session is named; unchanged when there is one workspace (OW4, #98)');
+      && [cfg, { ...cfg, session: 'main' }].every((c) => callPhrase({ notice: true, title: 'Report' }, c).startsWith('Jane, a Probe Project notice')),
+      'call phrase: named seat introduces itself; a solo or primary page names the project in its message once');
     ok(pageShell(named, { title: 'T', kind: 'k', heading: '', main: '', questions: [] }).includes('<title>Probe Project · T · dev2</title>')
       && pageShell(cfg, { title: 'T', kind: 'k', heading: '', main: '', questions: [] }).includes('<title>Probe Project · T</title>'),
       'page window title: « · dev2» when the session is named (OW4, #98)');
     const dl = []; const dp = callDoor(root, 'the test phone needs unlocking', { dryRun: true, log: (l) => dl.push(l) });
     // 2.10 TK7 (c), #165: the dry run also says what the engine would get and the sound's composition — two more lines, still no sound
-    ok(dp === 'Jane, the test phone needs unlocking' && dl.length === 3 && /^CALL \(dry run, no sound\): Jane, the test phone/.test(dl[0])
+    ok(dp === 'Jane, this is Probe Project. The test phone needs unlocking' && dl.length === 3 && /^CALL \(dry run, no sound\): Jane, this is Probe Project/.test(dl[0])
       && /^ {2}spoken: /.test(dl[1]) && /^ {2}sound: /.test(dl[2]),
-      'call door --dry-run: the phrase, what the engine would get and the sound\'s composition printed, no sound; one workspace — no session named (OW4, #95; TK7 #165)');
+      'call door --dry-run: project introduction, phrase and sound printed without sound');
     // 2.10 TK10 (a), origin #191: a text that already opens with the owner's name (any case, any punctuation after it) — the name once
     const once = ['Jane, the phone.', 'jane — the phone.', 'Jane the phone.'].map((s) => callDoor(root, s, { dryRun: true, log: () => {} }));
-    ok(once.every((p) => /^Jane, the phone\.$/.test(p)) && callDoor(root, 'Janet called.', { dryRun: true, log: () => {} }) === 'Jane, Janet called.',
+    ok(once.every((p) => p === 'Jane, this is Probe Project. The phone.') && callDoor(root, 'Janet called.', { dryRun: true, log: () => {} }) === 'Jane, this is Probe Project. Janet called.',
       '#191 name once: «Jane, …» · «jane — …» · «Jane …» → one «Jane,»; «Janet» is another word, not the name');
     // the owner's own first name at the head, when callName is another name — the address once, never «Kit, Mark, …» (judge, session 97)
     {
@@ -2797,7 +2797,7 @@ export async function selftest(log = console.log) {
       writeFileSync(join(cn, '.kaif', 'kaif.json'), JSON.stringify({ framework: 'KAIF', version: '2.10', language: 'en', projectName: 'Probe',
         contour: { ownerName: 'Mark Lee (ML)', callName: 'Kit' } }) + '\n');
       const two = ['Mark, the phone.', 'Kit — the phone.', 'the phone.'].map((s) => callDoor(cn, s, { dryRun: true, log: () => {} }));
-      ok(two.every((p) => /^Kit, the phone\.$/.test(p)),
+      ok(two.every((p) => p === 'Kit, this is Probe. The phone.'),
         '#191 owner\'s own name once: callName «Kit», owner «Mark Lee» — «Mark, …» · «Kit — …» · «…» → one «Kit,», no «Mark»');
     }
     // 2.10 TK10 (a), origin #190: the default spoken address is the first word without the alias; contour.callName still wins
