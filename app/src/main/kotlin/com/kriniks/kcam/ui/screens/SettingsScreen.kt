@@ -58,6 +58,7 @@ import com.kriniks.kcam.feature.streaming.ui.StreamPlatformsOverlay
 import com.kriniks.kcam.feature.streaming.ui.StreamViewModel
 import com.kriniks.kcam.core.ui.theme.AcidPink
 import com.kriniks.kcam.core.ui.theme.DarkSurface
+import com.kriniks.kcam.feature.streaming.audio.AudioInputs
 import com.kriniks.kcam.core.ui.theme.DarkBackground
 import com.kriniks.kcam.core.ui.theme.TextSecondary
 
@@ -84,6 +85,13 @@ fun SettingsScreen(
     var showProjectInfo by remember { mutableStateOf(false) }
     var showAuthorInfo by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
+    // HDMI-граббер / USB-микрофон: вход звука (пусто = микрофон планшета). Применяется при старте стрима.
+    var showAudioDialog by remember { mutableStateOf(false) }
+    var audioSel by remember { mutableStateOf(AudioInputs.selectedName(context)) }
+    var denoiseOn by remember { mutableStateOf(AudioInputs.denoise(context)) }
+    var delayMs by remember { mutableStateOf(AudioInputs.avDelayMs(context)) }
+    var showMixDialog by remember { mutableStateOf(false) }
+    var mixSel by remember { mutableStateOf(AudioInputs.selectedName2(context)) }
     // bug 46 — текущий язык приложения (per-app locale, Android 13+). null = следовать системе.
     // Смена локали пересоздаёт Activity → SettingsScreen перечитает значение свежим.
     val currentLangTag = appLanguageTag(context)
@@ -145,6 +153,31 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_encoder_profiles),
                     subtitle = stringResource(R.string.settings_encoder_profiles_sub),
                     onClick = { showEncoderOverlay = true },
+                )
+                SettingsRow(
+                    icon = Icons.Default.Mic,
+                    title = stringResource(R.string.settings_audio_input),
+                    subtitle = audioSel ?: stringResource(R.string.audio_input_phone_mic),
+                    onClick = { showAudioDialog = true },
+                )
+                SettingsRow(
+                    icon = Icons.Default.Mic,
+                    title = stringResource(R.string.settings_audio_mix),
+                    subtitle = mixSel ?: stringResource(R.string.audio_mix_none),
+                    onClick = { showMixDialog = true },
+                )
+                SettingsRow(
+                    icon = Icons.Default.Mic,
+                    title = stringResource(R.string.settings_av_delay),
+                    subtitle = "$delayMs ms",
+                    // Тап — следующее значение (шаг 25 мс, 0…400, потом по кругу).
+                    onClick = { delayMs = if (delayMs >= 400) 0 else delayMs / 25 * 25 + 25; AudioInputs.setAvDelayMs(context, delayMs) },
+                )
+                SettingsRow(
+                    icon = Icons.Default.Mic,
+                    title = stringResource(R.string.settings_denoise),
+                    subtitle = stringResource(if (denoiseOn) R.string.on else R.string.off),
+                    onClick = { denoiseOn = !denoiseOn; AudioInputs.setDenoise(context, denoiseOn) },
                 )
             }
 
@@ -257,6 +290,21 @@ fun SettingsScreen(
     if (showAuthorInfo) {
         AuthorInfoDialog(onDismiss = { showAuthorInfo = false })
     }
+    if (showMixDialog) {
+        AudioInputDialog(
+            current = mixSel,
+            second = true,
+            onSelect = { name -> AudioInputs.select2(context, name); mixSel = name; showMixDialog = false },
+            onDismiss = { showMixDialog = false },
+        )
+    }
+    if (showAudioDialog) {
+        AudioInputDialog(
+            current = audioSel,
+            onSelect = { name -> AudioInputs.select(context, name); audioSel = name; showAudioDialog = false },
+            onDismiss = { showAudioDialog = false },
+        )
+    }
     // bug 46 — выбор языка приложения (следовать системе / English / Русский).
     if (showLanguageDialog) {
         LanguageDialog(
@@ -297,6 +345,48 @@ private fun LanguageDialog(current: String?, onSelect: (String?) -> Unit, onDism
                         )
                         Text(stringResource(res), color = Color.White)
                     }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel), color = Color.Gray) }
+        },
+    )
+}
+
+/** Выбор аудиовхода: микрофон планшета или подключённое USB-устройство (звук HDMI-граббера). */
+@Composable
+private fun AudioInputDialog(current: String?, second: Boolean = false, onSelect: (String?) -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    // Пустое имя (бывает у Bluetooth/проводных входов) → подпись по типу, иначе строка выглядит пустой.
+    val names = remember {
+        AudioInputs.usbInputs(context, withBuiltin = second).map { it.productName.toString() }.filter { it.isNotBlank() }.distinct()
+    }
+    val options: List<Pair<String?, String>> =
+        listOf<Pair<String?, String>>(null to stringResource(if (second) R.string.audio_mix_none else R.string.audio_input_phone_mic)) + names.map { it to it }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = DarkSurface,
+        title = { Text(stringResource(if (second) R.string.settings_audio_mix else R.string.settings_audio_input), color = Color.White) },
+        text = {
+            // Экран ландшафтный и низкий: без прокрутки нижние варианты обрезаются и налезают друг на друга.
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                options.forEach { (key, label) ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth().clickable { onSelect(key) }.padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(
+                            selected = current == key,
+                            onClick = { onSelect(key) },
+                            colors = RadioButtonDefaults.colors(selectedColor = AcidPink),
+                        )
+                        Text(label, color = Color.White)
+                    }
+                }
+                if (names.isEmpty()) {
+                    Text(stringResource(R.string.audio_input_none_found), color = Color.Gray, modifier = Modifier.padding(top = 8.dp))
                 }
             }
         },
@@ -425,6 +515,7 @@ private fun SettingsRow(
     subtitle2: String? = null,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,   // optional long-press (e.g. hidden Developer menu)
+    trailing: (@Composable () -> Unit)? = null,   // вместо шеврона (напр. переключатель)
 ) {
     val rowContent = @Composable {
         Row(
@@ -451,7 +542,8 @@ private fun SettingsRow(
                     Text(subtitle2, color = Color(0xFF666666), fontSize = 11.sp)
                 }
             }
-            if (onClick != null) {
+            if (trailing != null) trailing()
+            else if (onClick != null) {
                 Icon(Icons.Default.ChevronRight, null, tint = Color(0xFF555555))
             }
         }

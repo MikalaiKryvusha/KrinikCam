@@ -28,7 +28,9 @@ object StandbyImage {
     private const val BRAND = 0xFFFF1A8C.toInt()  // acid pink — цвет бренда
 
     // «Пожалуйста, подождите» на языках Криника (зеркалит многоязычие Compose-заглушки).
-    private val lines = listOf("Please stand by", "Пожалуйста, подождите")
+    // Только на языке приложения (EN по умолчанию, RU при русском интерфейсе).
+    private val lines: List<String>
+        get() = if (java.util.Locale.getDefault().language == "ru") listOf("Пожалуйста, подождите") else listOf("Please stand by")
 
     @Volatile private var cachedTitle: Bitmap? = null
     @Volatile private var cachedBody: Bitmap? = null

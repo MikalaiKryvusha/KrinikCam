@@ -86,6 +86,7 @@
     <string name="layer_image_settings_hint">Дополнительные настройки картинки (прозрачность, замена файла) появятся здесь.</string>
     <string name="layer_settings_hint">Настройки этого слоя появятся позже.</string>
     <string name="layer_image_fallback">Изображение</string>
+    <string name="layer_video_capture">Устройство захвата видео</string>
 
     <!-- Snackbars (StreamViewModel → UiText) -->
     <string name="snack_stop_to_rotate">Остановите эфир, чтобы сменить поворот</string>

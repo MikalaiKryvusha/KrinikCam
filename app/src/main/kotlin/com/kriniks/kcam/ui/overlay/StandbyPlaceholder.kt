@@ -31,14 +31,9 @@ import com.kriniks.kcam.core.ui.theme.AcidPink
 import com.kriniks.kcam.core.ui.theme.DarkBackground
 import com.kriniks.kcam.core.ui.theme.TextSecondary
 
-// "Please stand by" in 5 major languages (Q6 answer)
-private val standbyLines = listOf(
-    "Please stand by",   // EN
-    "Пожалуйста, подождите",  // RU
-    "Por favor, espere",      // ES
-    "Bitte warten",           // DE
-    "请稍候",                  // ZH
-)
+// «Please stand by» — на языке приложения (EN по умолчанию, RU при русском интерфейсе), а не всегда обе строки.
+private val standbyLines: List<String>
+    get() = if (java.util.Locale.getDefault().language == "ru") listOf("Пожалуйста, подождите") else listOf("Please stand by")
 
 @Composable
 fun StandbyPlaceholder(

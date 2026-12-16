@@ -47,6 +47,10 @@ import com.pedro.library.base.recording.RecordController
 import java.lang.ref.WeakReference
 import com.pedro.encoder.utils.gl.AspectRatioMode
 import com.pedro.library.multiple.MultiStream
+import com.pedro.library.util.sources.audio.MicrophoneSource
+import com.kriniks.kcam.feature.streaming.audio.AudioInputs
+import com.kriniks.kcam.feature.streaming.audio.TappedAudioSource
+import com.kriniks.kcam.feature.streaming.audio.UsbAudioSource
 import com.pedro.library.multiple.MultiType
 import com.kriniks.kcam.core.logging.KLog
 import com.kriniks.kcam.data.profiles.model.AudioChannelMode
@@ -1320,6 +1324,11 @@ class RtmpStreamer @Inject constructor(
             KLog.w(TAG, "prepareAudioFor: JOINED_STEREO — даунмикс L+R→оба канала ещё не реализован " +
                     "(PCM-фильтр), пока стерео-passthrough. TODO plans/14/bug44")
         }
+        // HDMI-граббер / USB-микрофон: выбранный в Настройках вход вместо микрофона планшета.
+        val usb = AudioInputs.resolveSelected(context)
+        val mix = AudioInputs.resolveSelected2(context)
+        // Вход ВСЕГДА через TappedAudioSource: копия PCM идёт в AudioMonitor (один AudioRecord на вход).
+        stream.changeAudioSource(TappedAudioSource(UsbAudioSource(context, usb, mix), AudioInputs.avDelayMs(context)))
         val ok = stream.prepareAudio(encoder.audioSampleRate, isStereo, encoder.audioBitrateBps)
         KLog.d(TAG, "prepareAudioFor → $ok (${encoder.audioSampleRate}Hz " +
                 "${encoder.audioChannelMode.name} ${encoder.audioBitrateBps / 1000}kbps)")

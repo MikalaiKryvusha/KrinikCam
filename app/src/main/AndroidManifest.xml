@@ -6,6 +6,7 @@
 
     <!-- Audio capture from USB microphone or internal mic -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
     <!-- Foreground service keeps streaming alive when app is backgrounded (bug 36 / plans/10):
          types camera|microphone|connectedDevice — под источники эфира (встроенная камера, микрофон,

@@ -38,12 +38,12 @@ sealed interface CaptureSource {
 
     /** Виртуальная дебаг-камера (тест-паттерн, Idea 09) — работа/тесты без реальной камеры. */
     object Virtual : CaptureSource {
-        override val displayName = "Виртуальная камера"
+        override val displayName = "Virtual camera"
     }
 
     /** Источник не выбран — слой рисует чёрную базу (позже — фейд-заглушку KrinikCam, plans/05 S7). */
     object None : CaptureSource {
-        override val displayName = "Нет источника"
+        override val displayName = "No source"
     }
 }
 
@@ -95,7 +95,7 @@ sealed interface Layer {
      */
     data class VideoCapture(
         override val id: String = "camera",
-        override val name: String = "Устройство захвата видео",
+        override val name: String = "Video capture device",
         override val visible: Boolean = true,
         override val transform: LayerTransform = LayerTransform.FULL,
         val source: CaptureSource = CaptureSource.None,

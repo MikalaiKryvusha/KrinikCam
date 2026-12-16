@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kriniks.kcam.feature.streaming.scene.GifOverlay
 import com.kriniks.kcam.feature.streaming.scene.ImageOverlayLoader
 import com.kriniks.kcam.feature.streaming.scene.Layer
 import androidx.compose.ui.res.stringResource
@@ -121,7 +122,7 @@ fun StreamLayersOverlay(
                 runCatching {
                     val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
                         ?: return@runCatching null
-                    ImageOverlayLoader.loadOverlay(bytes)
+                    if (GifOverlay.isGif(bytes)) GifOverlay.decode(bytes) else ImageOverlayLoader.loadOverlay(bytes)
                 }.getOrNull()
             }
             val name = runCatching {
@@ -349,7 +350,7 @@ private fun LayerItem(
                 // Плотная колонка имя+подпись: tight lineHeight, чтобы строки не расползались (правка Криника).
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        layer.name,
+                        layerTitle(layer),
                         color = if (layer.visible) Color.White else TextSecondary,
                         fontSize = 14.sp,
                         lineHeight = 15.sp,
@@ -428,7 +429,7 @@ private fun LayerSettingsDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = DarkSurface,
-        title = { Text(stringResource(R.string.layer_settings_title, layer.name), color = Color.White, fontSize = 17.sp) },
+        title = { Text(stringResource(R.string.layer_settings_title, layerTitle(layer)), color = Color.White, fontSize = 17.sp) },
         text = {
             // bug 78 (близнец) — та же причина, что в модалке добавления слоя: содержимое зависит от
             // типа слоя и числа источников, а `AlertDialog` обрезает то, что не влезло по высоте.
@@ -498,3 +499,8 @@ private fun SourcePickerColumn(
         }
     }
 }
+
+/** Имя слоя для UI: камера-слой берёт имя из ресурсов (bug 65), остальные — пользовательское имя. */
+@Composable
+private fun layerTitle(layer: Layer): String =
+    if (layer is Layer.VideoCapture) stringResource(R.string.layer_video_capture) else layer.name

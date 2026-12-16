@@ -21,6 +21,13 @@ class KrinikCamApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Bluetooth SCO мог «залипнуть» от прошлого процесса (убитого без stopBluetoothSco): тогда весь звук телефона
+        // идёт в узкополосную гарнитуру на тихой громкости. Гасим на старте — безвредно, если SCO не был открыт.
+        @Suppress("DEPRECATION")
+        getSystemService(android.media.AudioManager::class.java)?.let { am ->
+            // Залипший SCO не гаснет одним stop из нового процесса: сначала берём его своим клиентом (start), потом отпускаем.
+            if (am.isBluetoothScoOn) { am.startBluetoothSco(); am.stopBluetoothSco() } else am.stopBluetoothSco()
+        }
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
