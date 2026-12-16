@@ -1,6 +1,7 @@
 ---
 name: owner-reviews
-description: Deploy the interactive review contour "agent ↔ owner" — everything the agent wants from the owner (forks, reviews, approvals, answers) rendered as local HTML pages with recorded one-click decisions, a send-side approval gate, signaling, and accumulation for autonomous loops. Optional sugar on top of the hard canon rule "the place of questions is interviews/" (AGENT_GUIDE.md). Use when the owner asks to move approvals to rendered pages ("render my interviews", "set up owner reviews", "сделай вычитку страницей") or when a project adopts the place-of-questions practice with tooling. KAIF fixes the methodology (what must hold); the project's agent builds the tools (how). Field-proven contour (a field project: "Мне нравится. Получилось удобно"). Trigger aliases (ru): «сделай вычитку страницей», «отрендери интервью», «разверни контур согласований»
+description: >-
+  Deploy the interactive review contour "agent ↔ owner" — everything the agent wants from the owner (forks, reviews, approvals, answers) rendered as local HTML pages with recorded one-click decisions, a send-side approval gate, signaling, and accumulation for autonomous loops. Optional sugar on top of the hard canon rule "the place of questions is interviews/" (AGENT_GUIDE.md). Use when the owner asks to move approvals to rendered pages ("render my interviews", "set up owner reviews", "сделай вычитку страницей") or when a project adopts the place-of-questions practice with tooling. KAIF fixes the methodology (what must hold); the project's agent builds the tools (how). Field-proven contour (a field project: "Мне нравится. Получилось удобно").
 ---
 
 # /owner-reviews — the owner-review contour
@@ -28,7 +29,7 @@ must see (the header scrolls with the page — the owner's word), the three outc
 call, and the faces and flags of the shipped generator (`.kaif/tools/contour/`, 2.6: interview · notice
 · proofreading · mockup review; parameters are read from `.kaif/kaif.json`, never asked). **Run the
 shipped generator; do not build a contour** (`node .kaif/tools/contour/review.mjs <doc>`) — a project that still runs its own checks it against that
-page before every opening. The 47 invariants below remain the long-form canon behind the page.
+page before every opening. The 48 invariants below remain the long-form canon behind the page.
 
 ## Build order (field-corrected: "ours was worse")
 
@@ -51,7 +52,7 @@ and the lessons, never the files: a copy is a second truth with two places to fi
 
 ## The invariants (normative — a contour without them falls apart)
 
-One number space, I1–I47. I1–I7 are the original core; I8–I36 were each paid for by a field
+One number space, I1–I48. I1–I7 are the original core; I8–I36 were each paid for by a field
 incident in one of three projects running this contour (the tool ate an hour of the owner's work ·
 a show replaced by a file path · an answered question re-asked two days later). I37–I38 name the
 notice class and arrived differently — not after an incident, but on the owner's request that the
@@ -197,6 +198,7 @@ die anyway, let it also die on a timer"* — that false symmetry is exactly what
   (`<project>-team-<role>` → `<role>`), `main` for the main copy; one workspace — no name; spoken by the language pack
   (`dev2` → «dev two»). A request for the owner's hands or a quick answer outside a page goes by the same call —
   `review.mjs --call "<what is needed>"` (`--dry-run` prints it without sound) — never as a line left in the chat (origin issue #95).
+  The tool adds the owner's name itself: write only the request (a text that opens with the name still gets it once — 2.10, #191).
 - **I29. One document — one window.** A lock with pid and address; a second launch prints the live
   address and exits. Two windows are two calls AND two different drafts — the port is part of the
   web origin, so a draft written in one window is invisible to the other.
@@ -234,8 +236,12 @@ die anyway, let it also die on a timer"* — that false symmetry is exactly what
 
 - **I32. The call never blocks the contour.** Speech synthesis takes seconds; a synchronous call
   steals them from the page server — the human stares at an empty window instead of questions.
-- **I33. Chain order matters: instant sound → banner → voice.** A parallel launch lays the beep
-  over the speech. Default beeps: 880 Hz/160 ms → 660/160 → 990/260, then the voice.
+- **I33. Chain order matters: banner → ONE sound — silence · beeps · pause · voice.** A parallel launch lays the beep
+  over the speech; a beep played before the voice is synthesised leaves the owner waiting (2.10, origin #165). Default: 1 s of
+  silence (the device wakes up on the first samples), beeps 880 Hz/160 ms → 660/160 → 990/260 at full level, 2 s of pause, then
+  the voice rendered BEFORE playing (the system voice into a file; a rich tool through `--out <wav>`; a tool that renders the
+  beeps itself says `KAIF_VOICE_BEEPS=embedded`). The engine gets words of the deployment language — numbers as words, an
+  abbreviation letter by letter, Latin transliterated (the pack's `spoken` data); `--call --dry-run` prints what it would get.
 - **I34. The sound path must not depend on user OS settings.** Native notifications get muted
   silently with a success exit code; the beep goes through the sound card; delivery is confirmed
   WITH THE HUMAN, never by exit code.
@@ -368,6 +374,17 @@ die anyway, let it also die on a timer"* — that false symmetry is exactly what
   the rescue ring with the answer text, Copy and Retry, and no word about the agent (2.7, court finding D-F2).
   Verified on Edge/Windows; Chrome and macOS take the same flags and are NOT verified — say so. Linux is not supported: the window is not
   raised there, the contour prints the URL.
+- **I48. One page and one voice at a time — the owner's window never runs on a timer.** (2.10, epic TK; origin #169 · #165 —
+  two windows and two voices at once, a page left dead by the agent's edits, servers launched with a 60-second timer, "the same
+  sores from project to project"; two field deployments carried the same local fix.) A LIVE lock of another document refuses a new
+  page — exit 3, `Another page is open: <url> (<doc>, pid N) … close it first`, no window, no call; a lock whose process is gone
+  does not block, and a page is live only when its lock's port accepts a connection AND answers `/whoami` with its lock's id — another
+  document's and its own (a reused pid, or a pid and a port both gone to strangers, is no page: no refusal, no "Already open"; a page slow
+  to answer is still live — so is a stranger that accepts the connection and never answers, a known gap); an unreadable lock is read
+  again, another page's never deleted. The waiter and the window recovery still judge a lock by its pid (a known gap); `--close` asks the port first and sends its token only to the page (2.10). Two pages raised in the same instant may both rise — the lock is written when the page listens
+  (a known gap). A question for the owner while a page is open goes INTO the open document (`/interview`), not onto a second
+  page. `--timeout` on a page with a window refuses before any page (it is automation only, with `--no-open` — I9); a door with
+  no window and `--timeout 0` pass. One voice: a call waits while another call of the project is sounding.
 
 ## The named class: "handling the human's work"
 
@@ -442,6 +459,8 @@ Metadata block in the document head (fenced YAML): `title` · `kind` (interview 
 …) · `artifacts:` list of approvable bodies, each `{id, target ("Slack · #channel"), format,
 body_file}`. **`body_file` is a LINK, not a copy-paste** — the page shows exactly the bytes that
 will leave, and the hash is computed over them; a pasted copy is a second truth and breaks I3.
+`format: html` is shown AS A PAGE — in a frame with no scripts and no same-origin, its source one click below (2.10, origin #136);
+`markdown` and `text` render as markdown.
 Decision record: `kind, document, by, at, comment` + `artifacts: {<id>: {status, sha256}}` for
 drafts / `answers: {Q1: {choice, text, comment}}` for interviews. `by` is not decoration — it is
 what makes the archive readable months later.
@@ -496,8 +515,10 @@ hand over a path is born (I15).
   and the guard silently misses its own language.
 - **C5. The page** — the elements are named above (P1–P9); the contract adds nothing on top.
 - **C6. Decision writes — the three places of I2, with derived names:** back into the source md
-  with a provenance comment · `<doc-base>.decision.json` beside it · an archive copy
-  `<doc-base>--<time>.json` that is never overwritten. The owner's already-written answer is
+  with a provenance comment · `<doc-base>.decision.json` beside it (a base another document
+  already holds gets the document's path tag — two `compare.webp` in two folders keep two
+  decisions, origin #199) · an archive copy `<doc-base>--<time>.json` that is never
+  overwritten. The owner's already-written answer is
   untouchable — new text arrives as a dated follow-up field; the document-wide comment appends
   as a dated block at the END of the file. Three write rules paid for by the field pilot
   (2026-08-07): questions are applied BOTTOM-UP — an inserted comment shifts every line below

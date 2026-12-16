@@ -17,7 +17,7 @@ Open source · For streamers and bloggers</p>
   <a href="#en-4"><img src="https://img.shields.io/badge/platform-Android_13%2B_·_64--bit-3DDC84.svg" alt="platform: Android 13+, 64-bit"></a>
   <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/Kotlin-Compose-7F52FF.svg" alt="Kotlin + Compose"></a>
   <a href="https://github.com/MikalaiKryvusha/KrinikCam/releases/latest"><img src="https://img.shields.io/badge/release-0.9.1-FF1A8C.svg" alt="release: 0.9.1"></a>
-  <a href="https://github.com/MikalaiKryvusha/KAIF"><img src="https://img.shields.io/badge/Framework-KAIF%202.9-6E56CF.svg" alt="Framework: KAIF 2.9"></a>
+  <a href="https://github.com/MikalaiKryvusha/KAIF"><img src="https://img.shields.io/badge/Framework-KAIF%202.11--rc2-6E56CF.svg" alt="Framework: KAIF 2.11-rc2"></a>
 </p>
 
 [Читать по-русски →](#russian)
@@ -271,7 +271,7 @@ KrinikCam is licensed under [MIT](LICENSE).
   <a href="#ru-4"><img src="https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-Android_13%2B_·_64--bit-3DDC84.svg" alt="платформа: Android 13+, 64-бит"></a>
   <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/Kotlin-Compose-7F52FF.svg" alt="Kotlin + Compose"></a>
   <a href="https://github.com/MikalaiKryvusha/KrinikCam/releases/latest"><img src="https://img.shields.io/badge/%D1%80%D0%B5%D0%BB%D0%B8%D0%B7-0.9-FF1A8C.svg" alt="релиз: 0.9"></a>
-  <a href="https://github.com/MikalaiKryvusha/KAIF"><img src="https://img.shields.io/badge/%D1%84%D1%80%D0%B5%D0%B9%D0%BC%D0%B2%D0%BE%D1%80%D0%BA-KAIF%202.9-6E56CF.svg" alt="фреймворк: KAIF 2.9"></a>
+  <a href="https://github.com/MikalaiKryvusha/KAIF"><img src="https://img.shields.io/badge/%D1%84%D1%80%D0%B5%D0%B9%D0%BC%D0%B2%D0%BE%D1%80%D0%BA-KAIF%202.11--rc2-6E56CF.svg" alt="фреймворк: KAIF 2.11-rc2"></a>
 </p>
 
 [Read in English →](#english)

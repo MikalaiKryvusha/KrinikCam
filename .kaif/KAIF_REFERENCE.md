@@ -109,7 +109,10 @@ at the project root on first use — a standing rule of the owner (`/fix-vision`
 keeping, a project-subject section moving out of an over-budget guide; the copy is the project's, `/resume` reads it
 at entry, and it is not one of the fourteen key documents. Since 2.8 it is also where the guide's project FACTS live —
 the stands and harness commands, the environment dossier table (`/refresh-context` regenerates it there), the tools
-table and the push recipe — while the guide keeps the method and one pointer line per section. One more
+table and the push recipe — while the guide keeps the method and one pointer line per section. A fifth skeleton (2.10, epic PT;
+origin tickets #166 #168), `.kaif/_subagent-brief-template.md`, carries the five parts of a brief to a subagent (task context · bounds ·
+role · report · the main agent's duty after — the subagent count against the owner's budget, the report a finding until verified); the
+agent copies the parts into the task it hands a subagent (`AGENT_GUIDE.md` → "Task execution discipline"). One more
 bundle-only page of the same family (2.6, epic IC; origin issues #19 #38 #47 #51): **`.kaif/INTERACTIVE_CONTOUR_SPEC.md`**
 — the one-page executable CONTRACT of the owner-facing interactive contour (the two legal option forms,
 the pre-flight that refuses a page without radio buttons with exit 3, the three records and the fact of
@@ -120,8 +123,8 @@ and that door has a SECOND axis, the ARCHAEOLOGY of every live question (2.7, ep
 13 questions brought to one owner that his own prior answers had already settled, one of them 44 days
 after his answer). A question to the owner is a CLAIM that the matter is not settled, so a live question
 of a document dated on or after `2026-09-18` opens only with the attestation of the search that was run —
-`<!-- archaeology: grep -rniE "<the heading's words>" interviews/ GOAL.md MASTER_PLAN.md plans/ → N hits ·
-read: <files|none> · prior: <none | "<the prior answer>" + address> -->` between the heading and the first
+`<!-- archaeology: grep -rniE "<the heading's words>" interviews/ GOAL.md MASTER_PLAN.md plans/ → N hits ·`
+`read: <files|none> · prior: <none | "<the prior answer>" + address> -->` between the heading and the first
 option; without it the door exits 3 and PRINTS that ready command, `N > 0` with `prior: none` is refused
 too, `N = 0` is honest, and documents dated before that day are never judged (`--check` says which of the
 two it did). Since 2.8 (epic OW, origin issues #74 · #82) the door searches itself for a question in ANY transport, a
@@ -130,7 +133,9 @@ by `grep -i` in Git Bash; the printed grep carries `LC_ALL=C.UTF-8`) — and `N 
 and `/owner-reviews` says "run the shipped generator, do not build a contour". The generator itself ships
 as three tool modules under `.kaif/tools/contour/` — `core.mjs` (parsing, records, pre-flight), `review.mjs`
 (the page, the server, the call, the queue, the faces interview · notice · proofreading · mockup review, `--selftest`; since 2.7, epic IW — origin issue #64 — the server comes up on the previous run's port when that process is gone so the owner's browser draft is restored, names a taken port together with the loss, and the page reports when it lives in a tab instead of the app window; since 2.7, epic LP — origin issue #66 — `<doc> --close` is the only way to end a live page from outside: it reads the lock (port · pid · title · last input · draft state carried by the pulse) and refuses with exit 4 while the owner typed less than the quiet threshold ago, while the page is younger than it, or while a draft is unsaved — and it ends the page by asking the page's own server, never by killing a pid read from a file; the app window runs on its own browser profile in the project, `.kaif/contour-window/`, so an answer saved while the server was gone (IndexedDB is the primary carrier, durable half a second after the write) is picked up headless at the next queue, check or show — once no browser holds the profile — and recorded with `recovered: true`; an unknown flag refuses before any page, exit 1)
-and `texts.mjs` (the RU/EN dictionaries and parser labels; other languages fall back to EN and the page says so) —
+and `texts.mjs` (the RU/EN dictionaries and parser labels; other languages fall back to EN and the page says so), plus,
+since 2.10, `voice-soft.mjs` — the soft voice (a machine engine's render tuned by ffmpeg to the numbers the KAIF owner set by ear)
+and the voice log: every phrase the agent says aloud lands as `voice/<YYYY-MM-DD_HH-MM-SS>_<meaning>.txt` in the project —
 and reads every parameter from `.kaif/kaif.json`, never asking the owner.
 
 Knowledge directories, each with its own README: `plans/` `ideas/` `bugs/` `researches/`
@@ -149,17 +154,14 @@ project's working language); **OTHER KAIF documents** — the project's local "h
 
 ## 6. The skill system
 
-Thirty-seven skills — the verbs of project work — deploy to `.claude/skills/` (canonical) and are
+Forty skills — the verbs of project work — deploy to `.kaif/skills-canonical/` (canonical) and are
 mirrored into every declared agent system (§7.3). Groups:
 
 - **Session:** `resume` (read ALL canon documents, pick one main thing) · `pause` (soft-park the
   chat: logical stopping point, green tree, local commit, NO pushes) · `end-chat-soft` (the unhurried full closure; since 2.7, epic SF — origin issue #67 — the farewell report answers `Standing falsehood: none` or names the statement and the places it was corrected in; the force closure carries the same line as one phrase) + `end-chat-force` (the urgent capture-and-go closure:
   STATUS handover, judge, commit AND push) · `refresh-context` · `check-backlog`.
-- **Autonomy loops:** `autoloop` · `dayloop` · `nightloop` — grind the backlog; every item ends
-  with a mandatory judge pass; an owner's drive-by note is filed to the backlog, not a task switch —
-  plus `guarded-loop` (2.1): the same loop under a WATCHDOG (external wake-ups every N minutes,
-  a work-proving heartbeat file, a restart policy with an escalation cap).
-- **Knowledge:** `experience` · `report-bug` · `bug-research` · `propose-idea` · `interview`.
+- **Autonomy:** `autoloop` is the procedure for both end conditions in the table below. `dayloop`, `nightloop` and `guarded-loop` are compatibility entries. Every item has a verification and judge pass. The main thread records the owner's decisions and preserves the run's bounds when handing over.
+- **Knowledge:** `experience` · `report-bug` · `bug-research` · `propose-idea` · `interview` · `sleep-project-consolidation` (read-only project review, one report, application after approval).
 - **Owner contour (2.1):** `owner-voice` (a stylometric portrait of the owner's written voice from
   their own texts; portrait and rewrite modes, the skeleton ships as
   `.kaif/_owner-voice-template.md`, and the filled portrait lives at the project root as the
@@ -170,7 +172,8 @@ mirrored into every declared agent system (§7.3). Groups:
   `plan-epic` (the full ladder for heavy work: industry web-recon + local recon → research doc →
   meta-plan with phases → operational plan of the NEXT phase only).
 - **Vision:** `revision` · `fix-vision` · `what-next` · `help-kaif` (reads THIS reference).
-- **Canon writing:** `derive-styleguide` (§13.4).
+- **Writing:** `derive-styleguide` (§13.4) · `russian-writing` (explicit style request, with Russian rules and examples shipped as local references).
+- **Strict code review:** `strict-code-review` enables independent review of each finished code change for the current chat at the owner’s request. After fixes a fresh reviewer checks the revised diff until a round finds no confirmed defects.
 - **Code quality (2.1):** `code-revision` — the periodic reading revision of the codebase by the
   strongest model: zoned parallel reviewers armed with the project's paid-for failure classes
   (EXPERIENCE + bugs), verbatim quote per finding, adversarial skeptic with the default verdict
@@ -191,6 +194,16 @@ mirrored into every declared agent system (§7.3). Groups:
   headers state the current mechanical command first: an adopted copy of a lifecycle skill goes
   stale silently, and its staleness breaks the update itself — when prose and machinery disagree,
   the machinery and the origin release notes win.
+
+### Choosing an autonomous run
+
+| How to start | When to use it | When the run ends | Recovery |
+|---|---|---|---|
+| `/autoloop` or `/dayloop` | Work through the approved queue. | No eligible task remains. | The agent preserves the next action at the context-window handover. |
+| `/autoloop` with a time or duration, or `/nightloop` | Work to a stated deadline. The default wake time for `/nightloop` is the next 09:00 local time. | The named time starts closing, or the queue runs out. | The handover keeps the original deadline. |
+| Add an external watchdog to either run, or call `/guarded-loop` | Recover after a hung client or interrupted connection. The compatibility command starts a timed run and defaults to one hour. | The run follows its chosen end condition. The agent disarms the watchdog at completion. | The watchdog checks completed-work pulses and restarts through the local harness within its configured cap. |
+
+The loop starts in one thread. Use `/fable-loop` to execute one substantive item where delegation is permitted.
 
 ## 7. Installation
 
@@ -215,9 +228,18 @@ gates (§7.5) and self-cleans the installer.
 
 ### 7.3 Agent systems
 
-Declared via `--agents` (default: claude-code, codex, grok-build, cline, zoo-code). The canonical
-skill set lives in `.claude/skills/`; mirrors derive from it mechanically (`sync` command;
-`update-verify` re-syncs automatically). Cognitive work lands in the canon only — a mirror is
+Declared via `--agents` (default: claude-code, codex, kimi-code, grok-build, cline, zoo-code). The canonical
+skill set lives in `.kaif/skills-canonical/`; mirrors derive from it mechanically (`sync` command;
+`update-verify` re-syncs automatically). The primary 2.10 target is Codex for VS Code on Windows. Codex invokes project skills with `$<name>`. The install and update tasks run `wire-hooks --codex` to merge project registrations into `.codex/hooks.json`. Review hook trust in Codex Settings → Hooks and verify live delivery in a fresh chat. The Codex monitor reserves time for the handover and intercepts automatic compaction requests. Work on the Kimi adapter is paused (WIP). Kimi Code reads native `AGENTS.md` and receives
+`.kimi-code/skills/<name>/SKILL.md`: descriptions become folded YAML blocks (safe for `: ` and localized
+alias tails), invocations become `/skill:<name>`, resources use `${KIMI_SKILL_DIR}`, and references travel
+beside the skill. The Kimi-specific directory keeps its adapted text separate from Codex's `.agents/skills/`
+copy when both systems are selected. Kimi's optional `kimi-config-fragment.toml` wires the full hook set:
+plain prompt context, pending refresh after observation-only events, Stop blocks, Kimi usage/window accounting,
+knowledge queued to the next prompt, wire-based farewell and the detached permission voice. Kimi has no
+documented `updatedInput`, so clock and subagent input rewrites become explicit retries. The voice accepts
+`KAIF_VOICE_FILE_TOOL` or `contour.voiceFileTool`, a command prefix with a `{file}` slot (Silero + Glass, or
+another file-based engine), defaulting to `voice-soft.mjs`. Cognitive work lands in the canon only — a mirror is
 never edited by hand.
 
 ### 7.4 Languages
@@ -305,7 +327,7 @@ changed owner TEMPLATE surfaces as an "owner-conventions" task item); a missing 
 file whose disk sha equals its TEMPLATE sha is replaced (or kept if upstream did not change it);
 a diverged markdown file undergoes the MODULAR merge. Equality is judged MODULO the hand-filled
 slots (2.6, origin issue #48): a file that differs from its template only by the values the
-adaptation task filled into slots the machinery could not fill (`<BUILD_COMMAND>`, `<TEST_HARNESS>`,
+adaptation task filled into slots the machinery could not fill (`JAVA_HOME=<Android Studio JBR> node tools/build.mjs --no-ui`, `<TEST_HARNESS>`,
 the co-author line) is untouched — the replacement carries those fills into the new template, and
 a deprecated file of that shape retires mechanically. The fills are DERIVED from the disk (the
 template matched as a pattern with one capture per slot; the proof is the exact sha of the disk
@@ -348,6 +370,8 @@ names it, and `check` reddens the document with the weight of a two-headed docum
 restored by hand.
 
 ### 10.3 The update task
+
+Apply compatibility changes directly. For local KAIF policies that conflict with incoming behavior, keep the local behavior until the owner decides. Collect them in one review that explains both behaviors and what each choice changes. An outstanding `KAIF-UPDATE-CONFLICT: interviews/<review>.md#<question>` line in `KAIF_UPDATE_TASK.md` holds the final verification open until the decision is recorded and applied.
 
 `KAIF_UPDATE_TASK.md` lists: per-module merges with diffs · whole-file merges (a
 translated-wholesale file also names its UPSTREAM path and a ready `git diff v<from> v<to> --
@@ -436,7 +460,7 @@ old source and the new one and compare both with the disk; the deployment's hand
 without `--source` refuses, and an anonymous deployment is never rendered an origin-tied skill install would not write there) · `adopt-current` (after a MANUAL migration: re-adopt
 reality so the mechanical road stays alive) · `sync` (re-mirror skills) · `modules` (print the
 machinery's module cut) · `stale-claims` (since 2.8, epic SC: re-run the scan for lines asserting an older version, READ-ONLY —
-`--from <v> --to <v>`, the default is the last update receipt; exit 1 only when the walk failed or no interval is known) · `checkpoint` · `update-verify` · `check` (the deployed tree against its manifest and the marker — a tree with neither the bundle nor the deploy manifest is refused: is KAIF deployed here? So are a bundle that cannot be read (absent, without FILE blocks or its manifest block, a language pack's triggers in bad JSON) and a deploy manifest unreadable as JSON — restore it from git. A deployed file, agent artifact or the marker MISSING or empty, a broken marker schema (§12.1), a two-headed document or an unpaired anchor block (§10.2) and a deployed artifact git-ignored by a line KAIF wrote itself (the next update anchors it to the root) are failures, summed up in one closing `INCOMPLETE: N artifacts missing` line with exit 1; warnings, never a failure: a deployed artifact git-ignored by the project's own rule, named with its `.gitignore` line and the `!<file>` cure (since 2.9, origin issue #130; the install summary prints the same scan), a delivered hook not wired, a retired hook still wired in `.claude/settings.json` or in the personal `settings.local.json`, and a settings file unreadable (since 2.9, epics SW and WH — §14), mirror drift of the skill copies other agent systems read (three named, the rest counted; `sync` cures it), a sphere with no library under `.kaif/spheres/`, a step of the closing or release skill that is still an instruction slot of the template — «`<Run the project build …>`» (since 2.9, origin issue #141: the ritual ran no build for 18 days), and the /resume list — a re-read core document the deployed `/resume` does not name as a Step 1 bullet, or a bullet naming a file missing on disk (since 2.7, epic TR); since 2.7, epic SD — origin issue #65 — also the axis "undelivered signal", an allowlist: on tracking: origin a numbered `bugs/KAIF/NN_*.md` ticket is silent only when its `Delivered upstream:` line names an issue — a `…/issues/N` URL or `#NN` — and does not say NOT YET; NOT YET is named with the ready `report` command, a missing, translated or unreadable line, or NOT YET beside an issue, as "no readable delivery state" with both legal forms, and the third form, `resolved in origin <version>`, is silent only with a version no newer than the deployment; a warning, read by the same function as `report`; since 2.8, epic CH — origin issue #78 — the same axis reads the field reports `reports/KAIF_UPDATES/*_KAIF_<X.Y>_{UPDATE,INSTALL}_REPORT.md` of 2.8 and later; older ones were local by the canon of their time) · (since 2.7, epic FR — origin issue #68 — also the axis "constitution keeps the obligations of its template": with a `TEAM_CONSTITUTION.md` in the root and the skill's template on disk, every bold anchor of § 2's numbered items and every one of the nine `## N.` headings must survive generation — headings matched by NUMBER, rules by anchor, and a document where not one anchor matches is translated, so the axis counts and says so; losses are named one by one, a warning never a failure, and `<!-- constitution-ok: <why> -->` beside the item is the declared exemption) · (since 2.7, epic CB — origin issues #43/#45/#71 — the size budgets of the re-read core are judged by the project's OWN lines: a disk module whose (signature, sha256) pair is in the deployment's `moduleShas` ARRIVED and is not counted, so a 1655-line `AGENT_GUIDE.md` with 300 arrived lines is judged at 1355; the warning carries `own lines N of budget ~M` and the ADDRESS the overflow moves to, taken per document from `DOC_BUDGETS` — the chronicle for `STATUS.md`, the chronicle · `researches/` · a house-rules file for the rest; three fallbacks name themselves in the line instead of going silent — no module cut for the file, a file translated WHOLESALE (not one template signature survives, so a by-signature cut is impossible by construction) and an OWNER-SEEDED document whose shipped skeleton the project wrote over, all three counting every line as the project's own; `--gate-budgets` turns the advice into a DOOR — exit 1 after every other axis has spoken, one `<document>: own lines N of budget M → <address>` line each, while the bare `check` keeps the warning and exit 0 so no update road fails on a long document; the closing ritual `/end-chat-soft` runs the flag. The same epic judges the SKILL LANGUAGE MIX by the share of foreign-script prose tokens instead of a single occurrence of a script — fenced blocks and inline code spans are not prose, a body with not one token in the owner's script is ENGLISH as before, and a body that keeps the owner's script while at or above the named threshold of its tokens are foreign is a MIX, named with its percentage: a fully English skill carrying three stray localized words used to be invisible to both counts) · (since 2.8, epic CK — origin issues #84 #85 #99 — the budget door is a RATCHET over `.kaif/budget-baseline.json`, rewritten on every run and committed with the closing (since 2.9, epic UT — criterion 18 — except while an update task is open: the door then writes nothing and says to run the door LAST, after `update-verify`): the first run of a version records the debt above budget and passes, afterwards a document above budget passes only while its own lines shrink, and growth, a standstill or a new overflow stop the closing — an unreadable base stops too: restore it from git; a document the owner declared his verbatim ARCHIVE (`archives`, §12.1) is judged by its digest, its own size is information; the warning of a file translated wholesale names the shipped template's length (`templateLines` of the deploy manifest) and the room it leaves; the move-out address names `HOUSE_RULES.md` with the command that creates it, and `STATUS.md` gets it as a second address for standing rules and reference tables; the count of English skills speaks only where the marker declares `i18n: translated`, the MIX line stays unconditional; and every `check` prints the ENTRY COST as reference — the re-read core, plus `HOUSE_RULES.md` where it exists, in thousands of tokens and as a share of a 1M-token model window, at two named rates of characters per token, never a stop) · `version` · `report
+`--from <v> --to <v>`, the default is the last update receipt; exit 1 only when the walk failed or no interval is known) · `checkpoint` · `update-verify` · `check` (the deployed tree against its manifest and the marker — a tree with neither the bundle nor the deploy manifest is refused: is KAIF deployed here? So are a bundle that cannot be read (absent, without FILE blocks or its manifest block, a language pack's triggers in bad JSON) and a deploy manifest unreadable as JSON — restore it from git. A deployed file, agent artifact or the marker MISSING or empty, a broken marker schema (§12.1), a two-headed document or an unpaired anchor block (§10.2) and a deployed artifact git-ignored by a line KAIF wrote itself (the next update anchors it to the root) are failures, summed up in one closing `INCOMPLETE: N artifacts missing` line with exit 1; warnings, never a failure: a deployed artifact git-ignored by the project's own rule, named with its `.gitignore` line and the `!<file>` cure (since 2.9, origin issue #130; the install summary prints the same scan), a delivered hook not wired, a retired hook still wired in `.claude/settings.json` or in the personal `settings.local.json`, and a settings file unreadable (since 2.9, epics SW and WH — §14), mirror drift of the skill copies other agent systems read (three named, the rest counted; `sync` cures it), a linked skill mirror managed by its link target (three shown, the rest counted, choose a local mirror or manage the target explicitly), Kimi skills without git (Kimi discovers project skills only under the nearest `.git` ancestor; `git init` is named), a sphere with no library under `.kaif/spheres/`, a step of the closing or release skill that is still an instruction slot of the template — «`<Run the project build …>`» (since 2.9, origin issue #141: the ritual ran no build for 18 days), and the /resume list — a re-read core document the deployed `/resume` does not name as a Step 1 bullet, or a bullet naming a file missing on disk (since 2.7, epic TR); since 2.7, epic SD — origin issue #65 — also the axis "undelivered signal", an allowlist: on tracking: origin a numbered `bugs/KAIF/NN_*.md` ticket is silent only when its `Delivered upstream:` line names an issue — a `…/issues/N` URL or `#NN` — and does not say NOT YET; NOT YET is named with the ready `report` command, a missing, translated or unreadable line, or NOT YET beside an issue, as "no readable delivery state" with both legal forms, and the third form, `resolved in origin <version>`, is silent only with a version no newer than the deployment; a warning, read by the same function as `report`; since 2.8, epic CH — origin issue #78 — the same axis reads the field reports `reports/KAIF_UPDATES/*_KAIF_<X.Y>_{UPDATE,INSTALL}_REPORT.md` of 2.8 and later; older ones were local by the canon of their time) · (since 2.7, epic FR — origin issue #68 — also the axis "constitution keeps the obligations of its template": with a `TEAM_CONSTITUTION.md` in the root and the skill's template on disk, every bold anchor of § 2's numbered items and every one of the nine `## N.` headings must survive generation — headings matched by NUMBER, rules by anchor, and a document where not one anchor matches is translated, so the axis counts and says so; losses are named one by one, a warning never a failure, and `<!-- constitution-ok: <why> -->` beside the item is the declared exemption) · (since 2.7, epic CB — origin issues #43/#45/#71 — the size budgets of the re-read core are judged by the project's OWN lines: a disk module whose (signature, sha256) pair is in the deployment's `moduleShas` ARRIVED and is not counted, so a 1655-line `AGENT_GUIDE.md` with 300 arrived lines is judged at 1355; the warning carries `own lines N of budget ~M` and the ADDRESS the overflow moves to, taken per document from `DOC_BUDGETS` — the chronicle for `STATUS.md`, the chronicle · `researches/` · a house-rules file for the rest; three fallbacks name themselves in the line instead of going silent — no module cut for the file, a file translated WHOLESALE (not one template signature survives, so a by-signature cut is impossible by construction) and an OWNER-SEEDED document whose shipped skeleton the project wrote over, all three counting every line as the project's own; `--gate-budgets` turns the advice into a DOOR — exit 1 after every other axis has spoken, one `<document>: own lines N of budget M → <address>` line each, while the bare `check` keeps the warning and exit 0 so no update road fails on a long document; the closing ritual `/end-chat-soft` runs the flag. The same epic judges the SKILL LANGUAGE MIX by the share of foreign-script prose tokens instead of a single occurrence of a script — fenced blocks and inline code spans are not prose, a body with not one token in the owner's script is ENGLISH as before, and a body that keeps the owner's script while at or above the named threshold of its tokens are foreign is a MIX, named with its percentage: a fully English skill carrying three stray localized words used to be invisible to both counts) · (since 2.8, epic CK — origin issues #84 #85 #99 — the budget door is a RATCHET over `.kaif/budget-baseline.json`, rewritten on every run and committed with the closing (since 2.9, epic UT — criterion 18 — except while an update task is open: the door then writes nothing and says to run the door LAST, after `update-verify`): the first run of a version records the debt above budget and passes, afterwards a document above budget passes only while its own lines shrink, and growth, a standstill or a new overflow stop the closing — an unreadable base stops too: restore it from git; a document the owner declared his verbatim ARCHIVE (`archives`, §12.1) is judged by its digest, its own size is information; the warning of a file translated wholesale names the shipped template's length (`templateLines` of the deploy manifest) and the room it leaves; the move-out address names `HOUSE_RULES.md` with the command that creates it, and `STATUS.md` gets it as a second address for standing rules and reference tables; the count of English skills speaks only where the marker declares `i18n: translated`, the MIX line stays unconditional; and every `check` prints the ENTRY COST as reference — the re-read core, plus `HOUSE_RULES.md` where it exists, plus since 2.10 (epic HC, origin #179) every other document the deployed `/resume` names as a bullet (by name; `EXPERIENCE.md` is grepped and stays out) and the skill file itself, in thousands of tokens and as a share of a 1M-token model window, at two named rates of characters per token, never a stop; a document over 25k tokens — more than one Read call of Claude Code returns — gets an ENTRY COST warning line of its own) · `version` · `report
 <ticket>` (2.5, epic SG: deliver a `bugs/KAIF/` ticket — since 2.8, epic CH, also an update's field report — to the origin through `gh` under the KAIF
 owner's standing authorization — origin issue #15 — with an authorship trailer, and write the
 issue URL into its `Delivered upstream:` line; refusals named: `tracking: anonymous`, no `gh`,
@@ -499,7 +523,11 @@ is behaviour.
 de-expanded; no origin field, no core kept after self-clean. The deploy manifest carries no origin
 and SURVIVES — the next bootstrap classifies mechanically. The leak scan covers only
 machinery-deployed paths and excludes token clusters matching the project owner's own identity:
-the owner's name is not a leak.
+the owner's name is not a leak. And since 2.10 (epic HC; origin #135 R1, the KAIF owner's decision of interview 048 of the
+origin) an anonymous deployment does not WRITE the owner's git name either: `Mikalai Kryvusha` is the neutral words "the project owner" —
+the creed reads THE PROJECT OWNER'S VISION and the agent renders it in the owner's language — over a value an older version froze
+into the deploy manifest too; the login inside a remote URL WITH A SCHEME is stripped at fresh discovery, in
+every mode; the scp form `user@host:path` and a URL an older version froze into the deploy manifest still carry it (open, origin #135 R1).
 
 ## 12. Schemas
 
@@ -582,7 +610,7 @@ Shipped to `.kaif/tools/`, active only when the project opts in:
 | `kaif-scenario-lint.mjs` | The scenario form of an acceptance criterion (`REQUIREMENTS_FRAMEWORK.md` → "The scenario form", 2.5) as an advisory linter (`check` / `selftest`): a started four-line scenario — Situation · Action · Result · Check, keywords mirrored per language — keeps its shape under seven rules-as-data (order · one action · observable result · no implementation words · third person · a runnable Check · concrete values); an empty owner-written Check is a warning; never demands a scenario, `SKIPPED=3` when a tree carries none. |
 | `kaif-attribution-lint.mjs` | The authorship of a decision (`AGENT_GUIDE.md` → "Authorship of a decision", 2.7, epic AW; origin issue #55 — an agent's own choice recorded as "the owner's decision" held a run while the owner's machine died) as an advisory linter (`check [paths…] [--write-baseline]` / `selftest`): a line that attributes a decision or an order to the owner ("the owner's decision", "the owner decided", their RU forms) must carry a verbatim quote, an interview address or a decision number within ±2 lines, or on its own line the address of the commit that holds the owner's words verbatim (`commit <hash>`, since 2.8 — the owner's standing rule enters the rulebook as a rule, his words stay at the source), or be signed as the agent's own (`[AI]`, the localized pair) — otherwise it is DEBT, counted against a baseline that only shrinks (`.kaif/attribution-lint.baseline.json`; since 2.9 — epic PV, origin issues #111 · #112 — it holds a fingerprint `file:sha16(line)` and a count per line, never the text, and a baseline of 2.8 with text values still reads as debt; the root `*.md` are the ones git sees, so a file git ignores is never read; `--write-baseline` limited to paths rewrites only their entries; a copy of a recorded line beyond its count is NEW); patterns are data per language; quote lines, fenced code, inline code and ❌ examples are invisible; `SKIPPED=3` on a tree with no markdown in scope. |
 | `kaif-testrun-lint.mjs` | The run report of `TESTING_FRAMEWORK.md` → "An executed run produces its report" (2.7, epic TR; origin issue #59 — the owner-QA's word "THERE WAS NO TESTING") as an advisory linter (`check [home]` / `selftest`): every report in `<testdocs>/reports/` is named `<YYYY-MM-DD>_<work>.md` (the date-first name is the index) and carries seven non-empty fields — Work · Contour · Runs (a moment and a command in a code span per run) · Checks (opening with two separate lines, `Hygiene:` and `Functional run:` — a Verdict `pass` whose Checks carry no functional run or say `NONE` reddens: hygiene alone is `partial`; 2.7, epic CL, origin issue #62) · Found (a list or an explicit "none") · Traces · Verdict (pass · fail · blocked · partial); rules as data, keywords per language, placeholders are not content; `SKIPPED=3` when the home has no `reports/` — an unwritten report is invisible to it, and the judge hunts the claim without one. Second genre (2.8, epic TB; origin issue #105): `bug <report>` judges one tester's bug report (template C of `/report-bug`) — four sections (Description · Steps to reproduce · Expected result · Actual result; Russian keywords too), three lines (Build · Environment · Evidence) each with a value, the steps a numbered list (the user's path), and a report that says "not reproduced" carries a reproduction hunt of at least three variants; exit 1 names each finding. |
-| `kaif-voice-lint.mjs` | The machine minute of the owner's voice portrait (`AUTHOR_STYLOMETRY.md` §7A/§8) — the machine half of the INDEPENDENT check that follows writing BY the portrait (`AGENT_GUIDE.md` → the fable loop's fourth KAIF obligation: written by the portrait → checked independently by it → fixed → only then written and brought to the owner; "Showing is an action"; 2.7, epic VC; origin issue #61 — a field agent rewrote a player sheet through seven rounds under the owner's eyes without opening the portrait once) as an advisory tool (`load [--all | --sections <regex>] [--genre <genre>] [--out <file>]` / `check <files…> [--genre <genre>] [--warn]` / `selftest`; since 2.8 — epic VO, origin issue #102 — a §8 row whose hint opens with a genre label `[work]`·`[document]`·`[prose]` (or the same three words in the portrait's language — the Russian mirrors ship in the module) judges only its genres, the same names and rule as the owner's core storage tool; the writing sections of a bare `load` include §1, `--genre essay` adds §3): `load` prints the portrait into the agent's working context BEFORE the first word and leaves the witness `.kaif/voice-marker.json` (the owner's word: write BY the stylometry, with it in the working cache; since 2.8 — epic CK, origin issue #99, a field portrait of ~170k tokens loaded whole for every unit — a bare `load` prints the WRITING sections, §0 · §1 · §2 · §5 · §6 · §7 with their subsections, §2-C among them, and their price in tokens at the rates of the entry-cost line of `check`, and names every other section with its weight and a ready ASCII-only `--sections` regex; `--all` prints the whole; a portrait with none of them numbered is printed whole, said aloud; since 2.9 — origin tickets #143 · #145, a client that caps tool output by bytes cut the print inside a UTF-8 character — `--out <file>` writes the same selection to a UTF-8 file with the same witness, the agent reads that file whole, and a path inside the git work tree that git does not ignore is refused before any write: the copy may be of a private portrait); `check` refuses a text with no witness, with a witness for another portrait, last written before the first load or more than an hour after the last load ("written past the portrait" — never muted by `--warn`) and runs the stop-patterns and required positives of the portrait's §8 TABLE (pattern · class · hint · exception — `\|` is alternation, a bare pattern is case-sensitive, `/…/i` folds case, `\b`/`\w` are Unicode-aware) over the written text before it counts as written; every hit is printed with the portrait's own hint, a row's `/regex/` exception silences a hit on its line and prose is printed beside it; fenced code, inline code and HTML comments are invisible; `--warn` is the calibration mode; `SKIPPED=3` without a portrait, without a §8 table or with placeholder rows only — likeness is never judged, that verdict is the owner's; the portrait path may be named in `.kaif/kaif.json` → `voicePortrait`. |
+| `kaif-voice-lint.mjs` | The machine minute of the owner's voice portrait (`AUTHOR_STYLOMETRY.md` §7A/§8) — the machine half of the INDEPENDENT check that follows writing BY the portrait (`AGENT_GUIDE.md` → the fable loop's fourth KAIF obligation: written by the portrait → checked independently by it → fixed → only then written and brought to the owner; "Showing is an action"; 2.7, epic VC; origin issue #61 — a field agent rewrote a player sheet through seven rounds under the owner's eyes without opening the portrait once) as an advisory tool (`load [--all | --sections <regex>] [--genre <genre>] [--out <file>]` / `check <files…> [--genre <genre>] [--warn]` / `selftest`; since 2.8 — epic VO, origin issue #102 — a §8 row whose hint opens with a genre label `[work]`·`[document]`·`[prose]` (or the same three words in the portrait's language — the Russian mirrors ship in the module) judges only its genres, the same names and rule as the owner's core storage tool; the writing sections of a bare `load` include §1, `--genre essay` adds §3): `load` prints the portrait into the agent's working context BEFORE the first word and leaves the witness `.kaif/voice-marker.json` (the owner's word: write BY the stylometry, with it in the working cache; since 2.8 — epic CK, origin issue #99, a field portrait of ~170k tokens loaded whole for every unit — a bare `load` prints the WRITING sections, §0 · §1 · §2 · §5 · §6 · §7 with their subsections, §2-C among them, and their price in tokens at the rates of the entry-cost line of `check`, and names every other section with its weight and a ready ASCII-only `--sections` regex; `--all` prints the whole; a portrait with none of them numbered is printed whole, said aloud; since 2.9 — origin tickets #143 · #145, a client that caps tool output by bytes cut the print inside a UTF-8 character — `--out <file>` writes the same selection to a UTF-8 file with the same witness, the agent reads that file whole, and a path inside the git work tree that git does not ignore is refused before any write: the copy may be of a private portrait); `check` refuses a text with no witness, with a witness for another portrait, last written before the first load or more than an hour after the last load ("written past the portrait" — never muted by `--warn`) and runs the stop-patterns and required positives of the portrait's §8 TABLE — of EVERY §8 section the file carries since 2.10 (epic HC, origin #116: a local genre shell above the release snapshot repeats the section numbers, and the shell's old table no longer hides the snapshot's; one pattern in two tables is one rule) — (pattern · class · hint · exception — `\|` is alternation, a bare pattern is case-sensitive, `/…/i` folds case, `\b`/`\w` are Unicode-aware) over the written text before it counts as written; every hit is printed with the portrait's own hint, a row's `/regex/` exception silences a hit on its line and prose is printed beside it; fenced code, inline code and HTML comments are invisible; `--warn` is the calibration mode; `SKIPPED=3` without a portrait, without a §8 table or with placeholder rows only — likeness is never judged, that verdict is the owner's; the portrait path may be named in `.kaif/kaif.json` → `voicePortrait`. |
 | `kaif-ranking-lint.mjs` | The fixed form of a `/what-next` answer (2.6, epic WN; origin issue #53 — a field agent quoted "the newest pain is not a priority claim" and broke it in the same answer) as an advisory linter (`check <draft.md>` / `selftest`): the answer opens with `METRIC:` and `MAIN PHASE:` read from the documents, ranks steps in a `| step | moves | closes | effort |` table where row 1 moves the metric or closes something, keeps the fresh words of the owner on a shelf "not ranked by the metric", and always carries the tech-debt line — seven rules-as-data, RU/EN anchors, SKIPPED (exit 3) on a document that never started an answer. |
 | `kaif-experience-lint.mjs` | The recurrence deadline of `EXPERIENCE.md` — "Two strikes → a mechanism, never a third reminder" (2.7, epic EL; origin issue #69 — a field audit of one project's whole journal: 7 of 120 failure entries mechanized, 14 of 15 failure classes recurred AFTER their lesson was written, five lessons written 6–17 times in different words) as an advisory linter (`check [journal] [--baseline <file>]` / `--shrink EXP-NNNN [journal] [--yes]` / `selftest`): the field `class: <slug>` on its own line under the entry heading is the UNIT of recurrence, and the SECOND failure entry (`❌` or `❌→✅`) of one class with no `mechanized:` is a finding that names the class and BOTH entries by id. Two fates clear it, both written: `mechanized: <the tool>` in the entry, or the price of the WHOLE class re-checked and declared beside the list — `<!-- class-ok: <slug> — <why it is not cheaply possible> -->` (an empty declaration is itself a finding; declared classes are printed on the summary line and that list only shrinks). It also carries the field rules of the origin's own guard (exactly one of `mechanized:` / `none-cheap: <why>` / `subject-lesson`; a trap by form may not answer `subject-lesson`) against an inherited-debt baseline the caller passes, warns when `mechanized:` names a command or path the project does not contain (a path the project IGNORES is not dangling, and addresses are not checked at all for a journal outside a project tree — said aloud) and when a slug is outside the journal's class list; `--shrink` collapses a MECHANIZED entry to its class line plus one pointer line (`Lesson → guard: … · repro … · full text: git log -p -S "<id>"`), showing by default and writing only with `--yes`; `SKIPPED=3` when not one entry carries `class:` — recurrence cannot be counted, and "not judged" never reads as "clean". Keywords are a per-language table; ids are not assumed numeric (a field journal writes `EXP-NEW-<slug>`). |
 
@@ -597,14 +625,47 @@ refuses a copy that drifted from the core's block.
 
 A sibling optional module ships to `.kaif/hooks/` (2.2, epic O) — the **refresh-hooks module**:
 mechanical injections of the context-refresh canon (`AGENT_GUIDE.md` → Context refresh) for
-agent systems with lifecycle hooks. Four scripts speaking the Claude Code hook contract —
+agent systems with lifecycle hooks. Ten scripts speaking the Claude Code hook contract —
 `session-start-refresh.mjs` (canon order after compaction/clear), `prompt-refresh-timer.mjs`
-(refresh-marker age over 60 minutes → refresh order; silent while fresh),
+(refresh-marker age over 60 minutes → refresh order; silent while fresh; both automatic paths stay silent for a session id
+in `farewell-capture.json` → `closedSessionIds`, so a completed closure ends later automatic refresh in that session),
 `stop-status-guard.mjs` (a dirty worktree or a commit within 3 h while `STATUS.md` went stale → one soft block per
 session, naming what it saw), `prompt-resume-word.mjs` (2.7, epic RS: the prompt's FIRST word is `resume` or its Russian shorthand — an imperative
 before it counts, the Russian noun as a heading with a colon does not (2.8) → the order to run `/resume` in full before the work;
-a leading "stop" → the order to stop in this turn (2.8, epic OW — an amplifier of "The owner's word mid-turn"); silent on every other message — Claude Code only,
-other systems' prompt field not verified) — plus `settings-fragment.json`, the ready sample config. Each hook carries a predicate; one
+a leading "stop" → the order to stop in this turn (2.8, epic OW — an amplifier of "The owner's word mid-turn"); Codex and Claude Code receive the prompt text,
+other systems' prompt field not verified), `clock-now.mjs` (2.10, epic PT; origin tickets #170 · #172: one context line with the
+machine's local moment on every prompt, and on the owner's own prompt the presence mark `.kaif/owner-presence.json` that lifts the
+contour's quiet hours while fresh (#193); on `PreToolUse` of Write · Edit · MultiEdit a time placeholder — the word NOW, NOW-ISO, DATE
+or TIME between white square brackets — is filled by the clock through `updatedInput`, with no permission decision, outside the code
+spans and fenced blocks of a markdown file; a markdown write bringing the ASCII form `[NOW]` outside code gets one line to the agent
+(`additionalContext`, the text unchanged); silent on a write without one — Claude Code only), `subagent-preamble.mjs` (2.10, epic PT; origin tickets #166 · #168: on `PreToolUse` of `Agent|Task` a
+marked preamble in front of the subagent's task — read step 1 of `/resume`, quote one canon line first, no subagents of its own, no commit,
+no push — through `updatedInput`, with no permission decision; a marked task is left as it is; a journal line in
+`.kaif/subagent-preamble.jsonl` — Claude Code only), `stop-farewell-capture.mjs` (2.10, epic PT; origin ticket #181: on `Stop` of a turn
+that ran `/end-chat-soft` or `/end-chat-force` the turn's last message replaces `FAREWELL_MESSAGE_FROM_THE_PREVIOUS_CHAT.md` at the
+project root — the last stop of the closing turn wins, a one-line answer to another hook's block or to a neighbour session excepted; never a block; `/resume` reads it on the chat's first entry — Claude Code only), `knowledge-moment.mjs` (2.10, epic MM; origin tickets #160 · #159 · #186: one line «write it into
+the project document where it lives, in this turn» on the strong moments — the owner's prompt, a failed tool call
+(`PostToolUseFailure`), a Read of a knowledge document, the first touch of a component that has `NOTES.md`, the first Read of a project
+source file (what the docs say of it is quoted; named nowhere — an order to add one line to the map) — and once per
+twelve plain tool results; state per session in `.kaif/knowledge-moment.json`; never a block — Claude Code only), `context-window.mjs`
+(2.10, epic PT; origin ticket #188: the session's used share of the context window — the last main-thread usage of the transcript
+against the window size by the vendor's model rule or the project's `contextWindow.tokens` — four steps (decision №161 of the origin): at
+`contextWindow.warnPct` (75) one warning line with no closing word, at `cutPct` (80) «bring the work in hand to a logical cut», at
+`closePct` (85) «start `/end-chat-soft`», at `forcePct` (92) «finish the soft closure quickly, or start `/end-chat-force`»; a project that
+sets only `closePct` gets the others at −10 · −5 · +7; once per step (a jump says one line, the highest step), the steps re-armed when a
+compaction lowers the share; state in `.kaif/context-window.json`; never a block, a forced closure only at the forced step — Claude Code only.
+Under Kimi, the steps are 70 · 75 · 80 · 90 % of Kimi's compaction point (decision №167); an ordinary `PreToolUse` at or above a
+closing level is refused REPEATEDLY until the required closing skill is entered. A soft entry never satisfies force; after force only
+STATUS/FAREWELL, date and git/commit handover commands pass. A new owner prompt re-arms an unfinished closure and `PostCompact` only
+rearms measurement — it is not acceptance. A hard auto-compaction prohibition requires the engine's `auto_compact = false`, because
+PreCompact cannot veto — bugs/150),
+`test-after-code.mjs` (2.10, epic HC; origin tickets #175 · #176: a write of a file that changes the product — the project's kinds in
+`.kaif/kaif.json` → `testHook`, else a source file, configs excluded — is a test debt; only a run of its own kind clears it (for a source
+file — an interpreter with the file as its script; its name elsewhere in a command is not a run), a build, a linter, `--check`, `--help`
+and a heredoc body never do; the stop of a turn with debt is refused ONCE per debt with the list, a repeated stop with nothing new
+written passes, in this turn or a later one; `--waive "<why>"` keeps the reason for the judge; state in `.kaif/test-debt.json`; a subagent's events are not
+judged — Claude Code only) — plus
+`settings-fragment.json`, the ready sample config. Each hook carries a predicate; one
 suppression window exists, on the STATUS guard; injections are orders, never document bodies. RETIRED in 2.9 (origin ticket #144, the
 KAIF owner's verdict on the field): `pretool-owner-word.mjs` (2.8, `PreToolUse` — refused the next call after a mid-turn word) and the
 pre-release `stop-owner-answer.mjs` (`Stop` — demanded a last "next step" arrow line); the update retires an untouched copy (§10.5
@@ -620,7 +681,7 @@ which merges the fragment into `.claude/settings.json` additively — the owner'
 the injection differs, so each script takes `--emit <shape>` and the SAMPLE names the shape
 explicitly — never auto-detection, because a hook must exit silently on anything unclear and a
 wrong guess would therefore fail invisibly. Four samples ship beside the reference one:
-`sample-codex-hooks.json` (identical field names — the scripts run unchanged),
+`sample-codex-hooks.json` (the project registrations merged by `wire-hooks --codex`),
 `sample-cursor-hooks.json`, `sample-copilot-hooks.json`, `sample-antigravity-hooks.json`. Grok
 Build needs none — it reads `.claude/settings.json` directly. Where a system's contract carries
 only one hook of three, the sample ships that one and says why in its own `_readme`; where a
@@ -666,7 +727,10 @@ The word was never defined, and a session used it honestly while the owner read 
 all tested" on unit · self-test · mutant, recounted by the owner-QA as 3 of 25). The owner then defined "by hand" for an AI
 agent (origin decision #116, rendered): it writes itself the scenarios from the functionality of the module, the feature, the
 fixed bug, writes itself the machinery, and in the real product — stage or production — walks the application: presses the
-buttons, reads the lines, looks at the screen, reads the logs — as a QA would by hand. KAIF 2.7, epic CL.
+buttons, reads the lines, looks at the screen, reads the logs — as a QA would by hand. KAIF 2.7, epic CL. Point 4, "The stand is
+the agent's", is field-paid too (origin ticket #189): a run closed four cases as "needs a stand" while the project's own stand tools
+could freeze the creature in place; the owner chose that the agent builds the test conditions itself (origin decision #155,
+interview 047, Q3). KAIF 2.10, epic HC.
 
 ### `TESTING_FRAMEWORK.md` → The testing activities — the chain that makes "tested" mean something
 
@@ -706,6 +770,15 @@ instead of any step). The machine hung, and the fuse built for it recorded nothi
 Gates 6–7 and their two placement rules (origin issue #18): three deploys in one night served an application that did not
 start at all, with every local instrument green. KAIF 2.3, epic X. The deploy door and the hook that denies the raw deploy
 command exist because a rule that lives only in a document is a rule the shipping session skips under pressure.
+
+### `TESTING_FRAMEWORK.md` → Red is a claim too — earn it like green
+
+Field-paid (origin #87, a QA deployment): every trust mechanism of the canon pointed one way — at the false green — while the red
+produced by the APPARATUS rather than the subject was no class anywhere, and in spheres where the agent builds the measuring rig it
+was the dominant cost. The KAIF owner, taking the ticket into 2.10 (origin decision #149, rendered): the agent must doubt the green
+and the red alike; many reds that turned red together point at the tools or the method, not at many broken screens. KAIF 2.10, epic HC. The positive smoke first and its marker sentence (activities chain step 4,
+marker rule 7) are field-paid too (origin #173, a QA deployment): the agent checked a template's date window, never pressed the
+template itself, wrote «Tested on build …» with a last line «Not verified: generation by the template …» and moved the ticket to Done.
 
 ### `TESTING_FRAMEWORK.md` → The agent's stand is not the owner's real world — "done" about production comes after the real world
 
@@ -785,10 +858,17 @@ freshly built stand, while the owner's world is accumulated.
 The by-name warning about a re-read core document missing from `/resume` Step 1 (KAIF 2.7, epic TR, origin issue #59): a field
 ritual opened 5 of the 9 core documents, and nothing said a word.
 
+To compact an existing project's `/resume` entry (2.10, origin issue #213), record the `entry cost` line from `node .kaif/kaif-core.mjs check` before editing. Keep the nine Step 1 documents, standing rules in `HOUSE_RULES.md`, the live handover in `STATUS.md` and the topic search in `EXPERIENCE.md`. Move old status entries into `PROJECT_HISTORY.md`. Move tool catalogs, detailed maps, rationale and verbatim provenance into linked references and add pointers to the context router. Preserve local rules, working commands, hook conditions and quoted owner wording. Compare the extracted quote inventory and operative rules before and after the move. Choose English agent-facing prose only where the project uses it. Leave original owner text in its original language. Run the same `check` on the same project again, record the before/after estimates and open a fresh chat to verify the farewell fallback and the owner queue.
+
 ### `AGENT_GUIDE.md` → Context refresh — the re-read rule and its witness
 
 The fourth hook of the refresh-hooks module — the order to run `/resume` when the owner's message opens with the word `resume` —
 arrived in KAIF 2.7 (epic RS).
+
+The terminal closure boundary arrived in 2.10 as field issue #207 / origin decision №178: after a farewell, automatic refresh
+would otherwise read the canon and repeat the creed/prayer in a chat the owner had already closed. The closure is recorded only
+when the farewell is written, not when the closing skill is merely entered; `closedSessionIds` scopes the suppression to each
+closed session and survives a later StopFailure.
 
 ### `AGENT_GUIDE.md` → Languages — routed by AUDIENCE, never by directory
 
@@ -834,6 +914,10 @@ short remarks of the owner were five stops — his verdict (origin ticket #144, 
 Without the hooks the 2.9 release court measured the origin's own sessions: of 16 mid-turn words of the owner, 7 were answered before the
 next tool call. The owner's verdict (rendered from Russian): unless the user explicitly asks the agent to stop, the agent answers the
 question at once and goes on with what it was doing before it — so the rule now says AT ONCE, before any further tool call.
+In 2.10 the clause on how the answer opens — it came with the 2.8 gate and outlived the gate in the rule — was dropped at the owner's word
+(origin ticket #156, rendered from Russian: "do not say where the AI agent should start, let it decide itself"); by his request the rule
+says nothing about the opening, neither a prescription nor a ban, and the build refuses a shipped line that brings the prescription back — in
+its 2.9 wording or in the rephrasings the 2.10 judge tried against the guard.
 
 ### `AGENT_GUIDE.md` → The storefront — text a stranger reads
 

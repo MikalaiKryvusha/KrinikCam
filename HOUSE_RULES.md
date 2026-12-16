@@ -189,7 +189,9 @@ git push origin main # дальше пушит без интерактива, т
 - Это НЕ про 2FA: двухфакторка HTTPS-пуш не чинит и не ломает — нужен именно токен/credential-helper.
 - Если снова `could not read Username` — повтори `gh auth setup-git`; проверь `gh auth status`.
 - При `non-fast-forward` — `git pull --rebase`, затем повтор `git push`.
-- `node tools/commit.mjs "..."` бампит build-номер, коммитит и пушит (использует тот же git/gh).
+- `node tools/commit.mjs "..." -- <пути>` повышает build-номер и проверяет индекс перед коммитом.
+  При закрытии и подготовке релиза перечисли файлы, включая оба пути при переносе. Релизный
+  `tools/release.mjs` добавляет в индекс только `version.json`. Решение Криника — интервью 026.
 
 **Состояние на Windows-машине (проба 2026-10-17):** `gh auth status` → вошёл как `MikalaiKryvusha` (keyring), протокол
 https; `~/.gitconfig` уже держит `gh auth git-credential` для `https://github.com` — `gh auth setup-git` здесь сделан.

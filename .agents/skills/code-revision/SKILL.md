@@ -1,6 +1,7 @@
 ---
 name: code-revision
-description: A periodic READING revision of the codebase by the strongest available model — the complement to gates and judges, which only check what was CLAIMED: zone the code (and the canon that promises what the code must do) by axis, run parallel reviewers each armed with a written brief and the project's own PAID-FOR failure classes (EXPERIENCE + bugs), demand a verbatim quote for every finding, then send every finding through an INDEPENDENT adversarial skeptic whose default verdict is "not a defect"; survivors become bug docs and their lessons feed the guardrails weak models run on. The run leaves audit reports in `reports/KAIF_AUDIT/` grouped by finding family, each finding written as a contract a weaker model can execute, and the newest summary is the next run's baseline. Use when the human says "run a code revision", "прогони ревизию кода", "audit the codebase", or when the newest summary is older than the project's cadence; distilled from two field audits (two different projects) that found every real defect OUTSIDE what gates could see, and rewritten by the model that executes it (KAIF 2.7). Trigger aliases (ru): «прогони ревизию кода», «ревизия кода», «аудит кодовой базы», «вычитай код»
+description: >-
+  A periodic READING revision of the codebase by the strongest available model — the complement to gates and judges, which only check what was CLAIMED: zone the code (and the canon that promises what the code must do) by axis, run parallel reviewers each armed with a written brief and the project's own PAID-FOR failure classes (EXPERIENCE + bugs), demand a verbatim quote for every finding, then send every finding through an INDEPENDENT adversarial skeptic whose default verdict is "not a defect"; survivors become bug docs and their lessons feed the guardrails weak models run on. The run leaves audit reports in `reports/KAIF_AUDIT/` grouped by finding family, each finding written as a contract a weaker model can execute, and the newest summary is the next run's baseline. Use when the human says "run a code revision", "прогони ревизию кода", "audit the codebase", or when the newest summary is older than the project's cadence; distilled from two field audits (two different projects) that found every real defect OUTSIDE what gates could see, and rewritten by the model that executes it (KAIF 2.7).
 ---
 
 # /code-revision — the periodic reading revision
@@ -51,7 +52,7 @@ afterwards.
 6. **Run the code first** *[mechanical]*: `node .kaif/kaif-core.mjs check`, the `.kaif/tools/*`
    modules WHOSE SCOPE CROSSES THE ZONE (`check` and `selftest`; a module that reads nothing in the
    zone is not run for it, and the summary names which were run), the project's own guards (the
-   tools table of `AGENT_GUIDE.md`), the pairs registry, and the greps of the paid classes — the
+   tools table of `HOUSE_RULES.md` → "Tools of this project"), the pairs registry, and the greps of the paid classes — the
    `Repro:` lines of the `EXPERIENCE.md` entries tagged with the zone's tags. A repository that
    BUILDS the framework instead of deploying it has no `.kaif/`: the same modules live where its
    tools table says. Their output is evidence (`BUG_FIXING_FRAMEWORK.md` → "A finding is not a

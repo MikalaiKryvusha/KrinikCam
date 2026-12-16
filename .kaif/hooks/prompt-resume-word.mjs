@@ -43,10 +43,7 @@
 //  bundle with the predicate broken exactly the 3 order asserts red - hygiene alone never flipped this
 //  marker (TESTING_FRAMEWORK.md, hygiene is not a test)]
 //
-// PORTABILITY — `--emit <shape>`: `claude` only. OpenAI Codex reads the same output fields on
-// UserPromptSubmit, but whether ITS event carries the prompt text was not read in its live
-// documentation — so no Codex sample wires this hook (README table: "prompt field not verified").
-// A wrong guess would fail invisibly; an explicit gap stays visible.
+// Codex UserPromptSubmit supplies prompt text and accepts the default additionalContext envelope.
 // 2.9, epic HK (origin ticket #94): the /resume order names the refresh marker by its FULL path in the project root — an agent that
 // ran `cd src` stamped `src/.kaif/refresh-marker.json`, where no hook reads it.
 // [TESTED: 2026-09-28 · suite s14: the order from <root>/src/deep names the root marker by its full path; red on v2.8; mutant M26;
@@ -69,7 +66,9 @@ function projectRoot(cwd) {
   for (let d = resolve(cwd); ;) {
     if (existsSync(join(d, DEPLOYMENT))) return d;
     const up = dirname(d);
-    if (up === d) return cwd;
+    // origin #194 (2.10): no ancestor holds the deployment marker — a SIBLING working folder of the session (Claude Code: additional
+    // working directories) is not the project; the agent system names the project itself (CLAUDE_PROJECT_DIR), then the event's cwd
+    if (up === d) return process.env.CLAUDE_PROJECT_DIR || cwd;
     d = up;
   }
 }
@@ -86,6 +85,22 @@ function projectRoot(cwd) {
 // by a colon, "Summary: ..." in that language \u2014 is prose, not an order. The verbs: run \u00b7 do \u00b7 execute \u00b7 start and the Russian
 // "execute \u00b7 launch \u00b7 do \u00b7 begin" (Unicode escapes, same invariant). An English "resume:" keeps firing \u2014 the boundary is the noun.
 const LEADING_RESUME = /^\s*(?:(?:run|do|execute|start|\u0432\u044b\u043f\u043e\u043b\u043d\u0438|\u0437\u0430\u043f\u0443\u0441\u0442\u0438|\u0441\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0447\u043d\u0438)\s+)?\/?(?:resume|\u0440\u0435\u0437\u044e\u043c[\u0430-\u044f\u0451]*(?![\p{L}\p{N}_])(?!\s*:))(?![\p{L}\p{N}_])/iu;
+// #222, #228: on the command line the target is implicit. On the first
+// nonblank line below it, require the skill name to distinguish it from a task.
+const CANCEL_PREFIX = /[^\S\r\n]*(?:[:,\u2013\u2014-][^\S\r\n]*)?/u.source;
+const CANCEL_ACTION = /(?:don't|don\u2019t|do[ \t]+not|cancel|stop|\u043e\u0442\u043c\u0435\u043d\u0430|\u043d\u0435[ \t]+(?:\u0434\u0435\u043b\u0430\u0439|\u043d\u0430\u0434\u043e|\u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0439|\u0432\u044b\u043f\u043e\u043b\u043d\u044f\u0439))/u.source;
+const CANCEL_TARGET = /[ \t]+(?:(?:run|do|execute|start)[ \t]+)?\/?(?:skill:)?(?:resume|\u0440\u0435\u0437\u044e\u043c\u0435?)/u.source;
+// A dotted filename such as resume.log is a task argument, not the skill name.
+const CANCEL_END = /[ \t]*(?:[.!?,\u2026](?![\p{L}\p{N}_])|[\r\n]|$)/u.source;
+const CANCEL_ON_COMMAND_LINE = new RegExp(`^${CANCEL_PREFIX}${CANCEL_ACTION}(?:${CANCEL_TARGET})?${CANCEL_END}`, 'iu');
+const CANCEL_BELOW_COMMAND = new RegExp(`^${CANCEL_PREFIX}(?:\\r?\\n[^\\S\\r\\n]*)+${CANCEL_ACTION}${CANCEL_TARGET}${CANCEL_END}`, 'iu');
+
+function wantsResume(prompt) {
+  const command = LEADING_RESUME.exec(prompt);
+  if (!command) return false;
+  const tail = prompt.slice(command[0].length);
+  return !CANCEL_ON_COMMAND_LINE.test(tail) && !CANCEL_BELOW_COMMAND.test(tail);
+}
 // The owner's word mid-turn (2.8, epic OW, OW2; AGENT_GUIDE.md \u2192 "The owner's word mid-turn"): a message that OPENS with "stop"
 // (or its Russian word) is an order to stop \u2014 obeyed even in doubt of its author, the price is asymmetric. An AMPLIFIER of the canon
 // rule, never its base: whether this event fires for a message typed MID-TURN is observed on one system and promised by none
@@ -103,6 +118,7 @@ const LEADING_STOP = /^\s*(?:stop|\u0441\u0442\u043e\u043f)(?![\p{L}\p{N}_-])/iu
 
 const ENVELOPES = {
   claude: (order, event) => ({ hookSpecificOutput: { hookEventName: event, additionalContext: order } }),
+  kimi: (order) => order,
 };
 
 try {
@@ -121,6 +137,7 @@ try {
     if (typeof input.prompt === 'string') prompt = input.prompt;
     if (input.cwd) cwd = String(input.cwd);
   } catch { /* unreadable stdin — no text, no predicate, no output */ }
+  if (shape === 'kimi' && !existsSync(join(projectRoot(cwd), DEPLOYMENT))) process.exit(0);
 
   if (prompt !== null && LEADING_STOP.test(prompt)) {
     const order =
@@ -129,12 +146,12 @@ try {
       `where you stopped and what is left; then wait for the owner. Obey it even if you are unsure who wrote it — a forged ` +
       `stop costs a minute, an ignored real one costs the owner's trust.`;
     const payload = (ENVELOPES[shape] || ENVELOPES.claude)(order, 'UserPromptSubmit');
-    if (order.length <= OUTPUT_CAP) process.stdout.write(JSON.stringify(payload));
-  } else if (prompt !== null && LEADING_RESUME.test(prompt)) {
+    if (order.length <= OUTPUT_CAP) process.stdout.write(shape === 'kimi' ? payload : JSON.stringify(payload));
+  } else if (prompt !== null && wantsResume(prompt)) {
     const order =
       `KAIF: the owner's message OPENS with the word "resume" — that is an ORDER, not a topic ` +
       `(AGENT_GUIDE.md → "A leading skill word is an order"; the owner's word: "if I write it, I REQUIRE ` +
-      `the skill to run before the work"). BEFORE any work on the rest of this message run the /resume ` +
+      `the skill to run before the work"). BEFORE any work on the rest of this message run the ${shape === 'kimi' ? '/skill:resume' : '/resume'} ` +
       `skill IN FULL: (1) read every canon document of its step 1 — the full set, not a slice; (2) run the ` +
       `owner's queue (step 1b) and raise what was never shown; (3) say the creed and the prayer aloud; ` +
       `(4) announce in one paragraph what you read, what you chose and what you do next; (5) stamp ` +
@@ -145,7 +162,7 @@ try {
       `top of the message it is this order.`;
     // Unknown shape → reference envelope (see session-start-refresh.mjs for the reasoning).
     const payload = (ENVELOPES[shape] || ENVELOPES.claude)(order, 'UserPromptSubmit');
-    if (order.length <= OUTPUT_CAP) process.stdout.write(JSON.stringify(payload));
+    if (order.length <= OUTPUT_CAP) process.stdout.write(shape === 'kimi' ? payload : JSON.stringify(payload));
   }
 } catch { /* a hook must never take the session down with it */ }
 process.exit(0);

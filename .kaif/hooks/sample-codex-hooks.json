@@ -1,30 +1,15 @@
 {
-  "_readme": "SAMPLE OpenAI Codex hooks config for the optional KAIF refresh-hooks module. Destination: <repo>/.codex/hooks.json (per-project) or ~/.codex/hooks.json (per-profile). Not wired by the machinery: this system starts the script by a relative path, verified only from the project root. Since 2.9 the AGENT wires it by hand, without asking the project owner (what KAIF delivers is wired, issue #115): merge the `hooks` object below into the destination additively, then run the smoke of .kaif/hooks/README.md step 3; `\"hooks\": \"off\"` in .kaif/kaif.json opts out. Contract live-fetched 2026-08-07.",
-  "_why_no_emit_flag": "Codex reads the SAME output fields as Claude Code ({\"hookSpecificOutput\": {\"additionalContext\": ...}}) and the SAME snake_case stdin fields, so the scripts run in their default shape — no --emit needed. Its config nesting (event -> matcher group -> \"hooks\" handlers) is identical too; only the file and the entry fields differ (`command` is one string; no `args` array).",
-  "_two_matcher_groups_on_purpose": "Codex matches SessionStart on `source` with values startup|resume|clear|compact. Whether its matcher accepts regex alternation (\"compact|clear\") is NOT verified in the docs, so this sample uses two single-value groups — certainly valid, and it costs three lines.",
-  "_not_covered": "The Stop guard is absent on purpose: Codex documents blocking via exit code 2 + stderr, and the output shape our stop-status-guard.mjs prints (decision/reason) is NOT verified for Codex. Shipping it would be a guess. The two hooks below are the verified ones.",
-  "_context_limit": "Codex truncates injected context at `additionalContextLimit` tokens (default 2500). The refresh order is a few hundred characters, so the default is ample.",
+  "description": "KAIF project hooks for Codex. The install/update task resolves script paths and merges these groups into .codex/hooks.json.",
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "compact",
+        "matcher": "compact|clear",
         "hooks": [
           {
             "type": "command",
             "command": "node .kaif/hooks/session-start-refresh.mjs",
-            "statusMessage": "KAIF: canon re-read order",
-            "timeout": 15
-          }
-        ]
-      },
-      {
-        "matcher": "clear",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node .kaif/hooks/session-start-refresh.mjs",
-            "statusMessage": "KAIF: canon re-read order",
-            "timeout": 15
+            "timeout": 15,
+            "statusMessage": "KAIF: session-start-refresh"
           }
         ]
       }
@@ -35,8 +20,146 @@
           {
             "type": "command",
             "command": "node .kaif/hooks/prompt-refresh-timer.mjs",
-            "statusMessage": "KAIF: refresh timer",
-            "timeout": 15
+            "timeout": 15,
+            "statusMessage": "KAIF: prompt-refresh-timer"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/prompt-resume-word.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: prompt-resume-word"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/clock-now.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: clock-now"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/knowledge-moment.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: knowledge-moment"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/clock-now.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: clock-now"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/subagent-preamble.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: subagent-preamble"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/knowledge-moment.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: knowledge-moment"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/test-after-code.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: test-after-code"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/stop-status-guard.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: stop-status-guard"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/stop-farewell-capture.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: stop-farewell-capture"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/test-after-code.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: test-after-code"
+          },
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 15,
+            "statusMessage": "KAIF: codex-context"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .kaif/hooks/codex-context.mjs",
+            "timeout": 3,
+            "statusMessage": "KAIF: codex-context"
           }
         ]
       }

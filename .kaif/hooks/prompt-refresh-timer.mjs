@@ -12,6 +12,8 @@
 // only the FACT of a refresh (agent re-stamps the marker) resets the clock, so the order
 // repeats on every prompt until obeyed, by design: a reminder that goes away unobeyed teaches
 // that it can be ignored.
+// [TESTED: 2026-11-26 · selftest and real closing-wire replay — testcases/reports/2026-11-26_refresh_after_closure.md] A session id captured in farewell-capture.json → closedSessionIds is the terminal boundary:
+// this automatic order stays silent after closure, while the explicit-resume hook remains independent.
 //
 // Interval: 60 minutes (the canon's "at least once an hour"); override per project with
 // `--minutes N` in the hook's args if the owner wants a different cadence.
@@ -63,15 +65,26 @@ function projectRoot(cwd) {
   for (let d = resolve(cwd); ;) {
     if (existsSync(join(d, DEPLOYMENT))) return d;
     const up = dirname(d);
-    if (up === d) return cwd;
+    // origin #194 (2.10): no ancestor holds the deployment marker — a SIBLING working folder of the session (Claude Code: additional
+    // working directories) is not the project; the agent system names the project itself (CLAUDE_PROJECT_DIR), then the event's cwd
+    if (up === d) return process.env.CLAUDE_PROJECT_DIR || cwd;
     d = up;
   }
+}
+
+function closedSession(root, event) {
+  if (typeof event.session_id !== 'string' || !event.session_id) return false;
+  try {
+    const state = JSON.parse(readFileSync(join(root, '.kaif', 'farewell-capture.json'), 'utf8').replace(/^\uFEFF/, ''));
+    return Array.isArray(state.closedSessionIds) && state.closedSessionIds.includes(event.session_id);
+  } catch { return false; }
 }
 
 // Same order, different envelope per system — see the PORTABILITY note above.
 const ENVELOPES = {
   claude: (order, event) => ({ hookSpecificOutput: { hookEventName: event, additionalContext: order } }),
   antigravity: (order) => ({ injectSteps: [{ ephemeralMessage: order }] }),
+  kimi: (order) => order,
 };
 
 try {
@@ -81,15 +94,19 @@ try {
   const ei = argv.indexOf('--emit');
   const shape = ei !== -1 ? String(argv[ei + 1]) : 'claude';
 
-  let cwd = process.cwd();
+  let cwd = process.cwd(), input = {};
   try {
     // A leading U+FEFF is dropped before the parse (Windows PowerShell 5.1 puts it in front of any
     // string piped into a native command; RFC 8259 §8.1 lets a parser ignore it) — origin bug 119.
-    const input = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
+    const parsed = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
+    input = parsed && typeof parsed === 'object' ? parsed : {};
     if (input.cwd) cwd = String(input.cwd);
   } catch { /* unreadable stdin — fall back to process.cwd() */ }
 
-  const markerPath = join(projectRoot(cwd), MARKER);
+  const root = projectRoot(cwd);
+  if (shape === 'kimi' && !existsSync(join(root, DEPLOYMENT))) process.exit(0);
+  if (closedSession(root, input)) process.exit(0);
+  const markerPath = join(root, MARKER);
   // Age of the last refresh: the marker's own `at` field is the truth; a malformed field falls
   // back to the file mtime; a missing file means "never refreshed" → infinitely stale.
   let ageMin = Infinity;
@@ -104,6 +121,17 @@ try {
 
   const future = ageMin < -FUTURE_TOLERANCE_MIN;
   if (future || ageMin > intervalMin) {
+    if (shape === 'claude' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+      const { skipCodexRefresh } = await import('./codex-window-state.mjs');
+      if (await skipCodexRefresh(root, input)) process.exit(0);
+    }
+    if (shape === 'claude' && !input.turn_id && typeof input.session_id === 'string') {
+      try {
+        const measured = JSON.parse(readFileSync(join(root, '.kaif', 'context-window.json'), 'utf8').replace(/^\uFEFF/, ''))[input.session_id];
+        // Earlier monitors record threshold notices under said; current ones latch the measured cutoff.
+        if (measured?.refreshOff === true || measured?.said?.some(level => level >= 75)) process.exit(0);
+      } catch { /* the ordinary timer remains available until this session has a measurement */ }
+    }
     const ageLabel = future ? `the marker "at" lies ${Math.ceil(-ageMin)} min in the future - no witness`
       : ageMin === Infinity ? 'no refresh witness found this session' : `last refresh ${Math.round(ageMin)} min ago`;
     const order =
@@ -113,7 +141,7 @@ try {
       `line from what you re-read, relevant to the task. This reminder repeats until the marker is actually refreshed.`;
     // Unknown shape → reference envelope (see session-start-refresh.mjs for the reasoning).
     const payload = (ENVELOPES[shape] || ENVELOPES.claude)(order, 'UserPromptSubmit');
-    if (order.length <= OUTPUT_CAP) process.stdout.write(JSON.stringify(payload));
+    if (order.length <= OUTPUT_CAP) process.stdout.write(shape === 'kimi' ? payload : JSON.stringify(payload));
   }
 } catch { /* a hook must never take the session down with it */ }
 process.exit(0);

@@ -38,7 +38,7 @@
 // sample wires no matcher (Cursor, Copilot). The marker is named by its FULL path in the project root.
 // [TESTED: 2026-09-28 · suite s14: startup, resume and an event without `source` - "(re)started" and ritual:session-start, compact
 //  from <root>/src/deep - "compacted", compaction and the root marker by its full path; red on v2.8; mutants M24-M25; report testcases/reports/2026-09-28_hk-hooks-project-root.md (origin repository)]
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 
 const OUTPUT_CAP = 10000; // Claude Code caps hook output strings at 10 000 characters
@@ -52,9 +52,19 @@ function projectRoot(cwd) {
   for (let d = resolve(cwd); ;) {
     if (existsSync(join(d, DEPLOYMENT))) return d;
     const up = dirname(d);
-    if (up === d) return cwd;
+    // origin #194 (2.10): no ancestor holds the deployment marker — a SIBLING working folder of the session (Claude Code: additional
+    // working directories) is not the project; the agent system names the project itself (CLAUDE_PROJECT_DIR), then the event's cwd
+    if (up === d) return process.env.CLAUDE_PROJECT_DIR || cwd;
     d = up;
   }
+}
+
+function closedSession(root, event) {
+  if (typeof event.session_id !== 'string' || !event.session_id) return false;
+  try {
+    const state = JSON.parse(readFileSync(join(root, '.kaif', 'farewell-capture.json'), 'utf8').replace(/^\uFEFF/, ''));
+    return Array.isArray(state.closedSessionIds) && state.closedSessionIds.includes(event.session_id);
+  } catch { return false; }
 }
 
 // One order string, four envelopes. Keeping this table next to the writer (rather than in a
@@ -70,14 +80,39 @@ try {
   const argv = process.argv.slice(2);
   const ei = argv.indexOf('--emit');
   const shape = ei !== -1 ? String(argv[ei + 1]) : 'claude';
+  if (shape === 'kimi') {
+    // SessionStart and PostCompact are observation-only in Kimi: carry a pending mark to the next prompt,
+    // whose UserPromptSubmit contract can append agent-facing context.
+    // [TESTED: 2026-11-26 · selftest and real closing-wire replay — testcases/reports/2026-11-26_refresh_after_closure.md] farewell-capture.json → closedSessionIds suppresses these automatic events and their pending prompt.
+    const ev = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
+    const root = projectRoot(ev.cwd || process.cwd());
+    if (!existsSync(join(root, DEPLOYMENT))) process.exit(0);
+    if (closedSession(root, ev)) process.exit(0);
+    const statePath = join(root, '.kaif', 'kimi-refresh.json');
+    if (ev.hook_event_name === 'SessionStart' || ev.hook_event_name === 'PostCompact') {
+      mkdirSync(dirname(statePath), { recursive: true });
+      writeFileSync(statePath, JSON.stringify({ pending: true, source: ev.hook_event_name, at: new Date().toISOString() }));
+      process.exit(0);
+    }
+    if (ev.hook_event_name !== 'UserPromptSubmit') process.exit(0);
+    let pending = null;
+    try { pending = JSON.parse(readFileSync(statePath, 'utf8').replace(/^\uFEFF/, '')); } catch { /* no pending refresh */ }
+    if (!pending || pending.pending !== true) process.exit(0);
+    pending.pending = false;
+    writeFileSync(statePath, JSON.stringify(pending));
+    process.stdout.write(`KAIF context refresh (${pending.source || 'session start'}). Before task work run /skill:resume in full: ` +
+      `read the re-read core, stamp ${join(root, '.kaif', 'refresh-marker.json')} and quote one relevant canon line in the chat.`);
+    process.exit(0);
+  }
 
   let source = '';   // unreadable event or no `source` field → the neutral wording: an unknown event is not a compaction (bug 120)
-  let cwd = process.cwd();
+  let cwd = process.cwd(), input = {};
   try {
     // A leading U+FEFF is dropped before the parse (Windows PowerShell 5.1 puts it in front of any
     // string piped into a native command; RFC 8259 §8.1 lets a parser ignore it). Unstripped, a
     // `clear` event fell back to the default and ordered the WRONG trigger stamp — origin bug 119.
-    const input = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
+    const parsed = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '') || '{}');
+    input = parsed && typeof parsed === 'object' ? parsed : {};
     if (input.source) source = String(input.source);
     if (input.cwd) cwd = String(input.cwd);
   } catch { /* unreadable stdin — the neutral wording; the order still stands */ }
@@ -85,7 +120,13 @@ try {
   // The words and the trigger value follow the ACTUAL event: a marker stamped "compaction" after a
   // /clear or on a plain session start would misreport why the refresh happened.
   const [happened, trigger] = Object.prototype.hasOwnProperty.call(WORDING, source) ? WORDING[source] : SESSION_START;
-  const markerPath = join(projectRoot(cwd), '.kaif', 'refresh-marker.json');
+  const root = projectRoot(cwd);
+  if (closedSession(root, input)) process.exit(0);
+  if (shape === 'claude' && existsSync(new URL('./codex-window-state.mjs', import.meta.url))) {
+    const { skipCodexRefresh } = await import('./codex-window-state.mjs');
+    if (await skipCodexRefresh(root, input)) process.exit(0);
+  }
+  const markerPath = join(root, '.kaif', 'refresh-marker.json');
   const order =
     `KAIF context refresh (SessionStart${source ? ':' + source : ''}). ${happened}: ` +
     `what this session now remembers of the canon is a retelling, not the canon. BEFORE task work: ` +

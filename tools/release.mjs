@@ -20,10 +20,11 @@
  */
 
 import { execSync } from 'child_process'
-import { existsSync, renameSync, unlinkSync } from 'fs'
+import { existsSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { bumpMinor, bumpMajor, readVersion, formatVersion, formatTag } from './version.mjs'
+import { prepareCommitPaths, stageAndInspect } from './stage.mjs'
 import './env.mjs' // JAVA_HOME / ANDROID_HOME / adb for gradlew — the shared resolver (2026-10-17)
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -61,9 +62,6 @@ if (isDryRun) {
   process.exit(0)
 }
 
-// --- Real run: NOW actually bump + write version.json ---
-const v = isMajor ? bumpMajor() : bumpMinor()
-
 // --- Build ---
 const gradlewPath = resolve(ROOT, gradlew)
 if (!existsSync(gradlewPath)) {
@@ -71,30 +69,41 @@ if (!existsSync(gradlewPath)) {
   process.exit(1)
 }
 
+const versionPath = resolve(ROOT, 'version.json')
+const originalVersion = readFileSync(versionPath)
+const apkSrc = resolve(ROOT, 'app/build/outputs/apk/release/app-release.apk')
+const apkDest = resolve(ROOT, `KrinikCam-${tag}.apk`)
+let writtenVersion
+let committed = false
+let movedApk = false
 try {
+  const releasePaths = prepareCommitPaths(ROOT, ['version.json'])
+  const dirty = execSync('git status --porcelain=v1 --untracked-files=normal', { cwd: ROOT, encoding: 'utf8' })
+  if (dirty.trim()) throw new Error(`The release requires a clean working tree:\n${dirty}`)
+  if (existsSync(apkDest)) throw new Error(`Release APK already exists: ${apkDest}`)
+
+  if (isMajor) bumpMajor()
+  else bumpMinor()
+  writtenVersion = readFileSync(versionPath)
+
   console.log('📦 Building release APK...')
   // absolute quoted path — Windows NoDefaultCurrentDirectoryInExePath (see build.mjs, 2026-10-17)
   execSync(`"${gradlewPath}" assembleRelease`, { cwd: ROOT, stdio: 'inherit' })
-} catch {
-  console.error('\n❌ Gradle build failed.\n')
-  process.exit(1)
-}
+  const buildChanges = execSync('git status --porcelain=v1 --untracked-files=normal -- . ":(exclude)version.json"', {
+    cwd: ROOT,
+    encoding: 'utf8',
+  })
+  if (buildChanges.trim()) throw new Error(`The working tree changed during the release build:\n${buildChanges}`)
+  if (!readFileSync(versionPath).equals(writtenVersion)) throw new Error('version.json changed during the release build.')
+  if (!existsSync(apkSrc)) throw new Error(`APK not found at: ${apkSrc}`)
+  renameSync(apkSrc, apkDest)
+  movedApk = true
 
-// --- Rename APK ---
-const apkSrc = resolve(ROOT, 'app/build/outputs/apk/release/app-release.apk')
-const apkDest = resolve(ROOT, `KrinikCam-${tag}.apk`)
-
-if (!existsSync(apkSrc)) {
-  console.error(`\n❌ APK not found at: ${apkSrc}\n`)
-  process.exit(1)
-}
-renameSync(apkSrc, apkDest)
-
-try {
   // --- Commit version bump ---
   console.log('\n📝 Committing version bump...')
-  execSync('git add -A', { cwd: ROOT, stdio: 'inherit' })
+  stageAndInspect(ROOT, releasePaths)
   execSync(`git commit -m "release: ${vStr}"`, { cwd: ROOT, stdio: 'inherit' })
+  committed = true
   execSync(`git tag ${tag}`, { cwd: ROOT, stdio: 'inherit' })
   execSync('git push && git push --tags', { cwd: ROOT, stdio: 'inherit' })
 
@@ -109,8 +118,12 @@ try {
   console.log(`   → https://github.com/MikalaiKryvusha/KrinikCam/releases/tag/${tag}\n`)
 } catch (e) {
   console.error('\n❌ Release failed:', e.message)
-  process.exit(1)
+  process.exitCode = 1
+  if (!committed && writtenVersion && existsSync(versionPath) && readFileSync(versionPath).equals(writtenVersion)) {
+    execSync('git restore --staged -- version.json', { cwd: ROOT, stdio: 'inherit' })
+    writeFileSync(versionPath, originalVersion)
+  }
 } finally {
   // Clean up the renamed APK from root after upload
-  if (existsSync(apkDest)) unlinkSync(apkDest)
+  if (movedApk && existsSync(apkDest)) unlinkSync(apkDest)
 }
