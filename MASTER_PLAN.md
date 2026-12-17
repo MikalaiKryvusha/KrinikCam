@@ -500,17 +500,13 @@ MainActivity
 - 003 — Phase 2: RTMP и мультистрим
 - 004 — Таймаут источника + USB permission
 - 005 — Мульти-источники (слои)
-- 006 — **⏳ ОТКРЫТО, ждёт Криника:** портрет/ориентация в модели «камера = слой» — гейт Phase 3
+- [AI] [006](interviews/interview_006_portrait_in_compositor.md) — поворот холста и слоя реализован. [/AI]
 
 ---
 
 ## 12. Следующий шаг
 
-> **Сначала:** Криник отвечает на [interview_006](interviews/interview_006_portrait_in_compositor.md)
-> и проходит [homeworks/04_compositor_default.md](homeworks/04_compositor_default.md) (живая сверка
-> USB + YouTube с `compositor on`).
-> **Затем:** Phase 3 — композитор в дефолт (план шага — новым документом в `plans/`), попутно
-> закрываются bugs 15/16/19/20 + idea 17.
+[AI] Текущие задачи и порядок проверок — в [STATUS.md](STATUS.md), раздел «С чего начать новую сессию». [/AI]
 
 ## 13. Стиль кода
 
