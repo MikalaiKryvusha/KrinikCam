@@ -514,7 +514,7 @@ KrinikCam — Android-приложение (Kotlin, Compose) для Mikalai Kryv
 модуль `tools/env.mjs` (его импортируют `build.mjs`, `release.mjs`, `smoke.mjs`, `device.mjs`, `avd.mjs`): JDK 17
 `C:\Android\jdk-17` (`jvmToolchain(17)`, EXP-0020; перебивка — `KCAM_JAVA_HOME`), SDK `C:\Android\Sdk` (`ANDROID_HOME` в
 системе не задан — модуль ставит сам), `platform-tools` SDK ПЕРВЫМ в PATH (голый `adb` — 1.0.41 из SDK, а не древний
-`C:\adb\adb.exe` 1.0.32). Пользовательский `JAVA_HOME` машины указывает на УДАЛЁННЫЙ JDK — руками не выставляй.
+`C:\adb\adb.exe` 1.0.32). Версии в PATH и выбор JDK для Gradle сверяй по `node tools/env.mjs`.
 
 ```bash
 node tools/build.mjs --no-ui        # headless (для скриптов); | grep "^e:" — только ошибки компиляции
@@ -535,22 +535,7 @@ node tools/env.mjs                  # диагностика: какие JAVA_HO
   не падает (release подписывается debug-ключом с WARNING — не публиковать). Значения ключей — никогда в доки, логи,
   коммиты и чат.
 
-**Прежняя машина (macOS, до 2026-10-17)** — оставлено как история и на случай возврата:
-```bash
-# ВАЖНО: system java_home может вернуть Java 25 (Temurin) — она сломает сборку
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-node tools/build.mjs --no-ui        # headless (для скриптов)
-node tools/build.mjs                # с UI прогресс-баром в браузере
-export JAVA_HOME="..." && node tools/build.mjs --no-ui 2>&1 | grep "^e:"   # проверить только ошибки
-```
-
-> ⚠️ **ДВА требования к Java (EXP-0020, 2026-07-25):** `JAVA_HOME=JBR` задаёт JVM ЗАПУСКА Gradle, но
-> проект компилится ТУЛЧЕЙНОМ `jvmToolchain(17)` — нужен ОТДЕЛЬНЫЙ **JDK 17**. Android Studio обновил
-> встроенный JBR до 21 → если сборка падает `Cannot find a Java installation matching {languageVersion=17}`
-> / `No locally installed toolchains match`, значит JDK 17 нет. Поставить без sudo: скачать tar.gz с
-> Adoptium (`api.adoptium.net/v3/binary/latest/17/ga/mac/aarch64/jdk/hotspot/normal/eclipse`) и распаковать
-> в `~/Library/Java/JavaVirtualMachines/` (стандартное место автодетекта — и для CLI, и для VS Code Gradle).
-> Проверка: `/usr/libexec/java_home -V | grep 17`.
+[AI] Архив команд сборки для macOS находится в HOUSE_RULES.md, раздел 4. [/AI]
 
 ---
 

@@ -148,7 +148,7 @@ node tools/build.mjs --no-ui && node tools/adb.mjs install && node tools/adb.mjs
 Одна строка — один факт: **факт → значение → команда пробы**. Факт без пробы пишется `— ещё не снято —`: пропущенный
 факт честен, выдуманный — дефект (`PHILOSOPHY.md` → три двери).
 
-> **Досье окружения.** Снято: 2026-10-17 20:35 +03:00 (Git Bash и Windows PowerShell 5.1, машина `krinikspc`, проект
+> **Досье окружения.** Снято: 2026-12-24 22:51 +03:00 (Git Bash и PowerShell 7.7.1, машина `krinikspc`, проект
 > `D:\work\ai_sandbox\KrinikCam`) · Пересборка: `/refresh-context` → шаг досье (повторить пробы из третьей колонки,
 > переписать значения и эту дату) · **Устаревание: факты старше четырёх недель — ГИПОТЕЗЫ, перед опорой снять заново.**
 > Прежняя машина (macOS, zsh, до 2026-10-17) досье не имела; её известное — `AGENT_GUIDE.md` → «Сборка», EXP-0020.
@@ -157,15 +157,15 @@ node tools/build.mjs --no-ui && node tools/adb.mjs install && node tools/adb.mjs
 |---|---|---|
 | ОС | Windows 11 Pro 25H2, сборка 10.0.26200; имя машины `krinikspc` | PowerShell: `(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').DisplayVersion` и `.CurrentBuild`; Git Bash: `uname -a` → `MINGW64_NT-10.0-26200 krinikspc` |
 | Процессор / память | AMD Ryzen 7 5700G — 8 ядер, 16 потоков; 31,9 ГБ | PowerShell: `(Get-CimInstance Win32_Processor).NumberOfCores`, `(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory`; Git Bash: `nproc` → 16 |
-| Оболочки | Git Bash — bash 5.2.21, MSYS 3.4.9 (инструмент Bash агента); Windows PowerShell 5.1.26100.9444 (инструмент PowerShell агента); PowerShell 7 (`pwsh`) нет | `echo $BASH_VERSION`; `$PSVersionTable.PSVersion`; `pwsh -v` → нет команды |
-| Кодовые страницы | PowerShell агента: `chcp` 65001, `[Console]::OutputEncoding` 65001; cmd, вызванный из Git Bash, — 866 (его вывод в Git Bash — кракозябры, читать через `\| iconv -f CP866 -t UTF-8`); система: ACP 1251, OEMCP 866 | PowerShell: `chcp`, `[Console]::OutputEncoding.CodePage`, `Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage'`; Git Bash: `cmd //c chcp` |
-| Кодировка ANSI по умолчанию | windows-1251: в ней пишут `Set-Content`/`Add-Content` PowerShell 5.1 без `-Encoding` и в ней он читает `.ps1` без BOM | PowerShell: `[System.Text.Encoding]::Default.WebName` |
-| Локаль — Git Bash | `LC_CTYPE=C.UTF-8`, `LANG` не задан | `locale`; `echo $LANG` |
-| Локаль — PowerShell 5.1 | `Get-Culture` ru-RU (дробь через запятую: `31,9`), `Get-UICulture` en-US, `Get-WinSystemLocale` ru-RU | `Get-Culture`, `Get-UICulture`, `Get-WinSystemLocale` |
+| Оболочки | Git Bash 5.2.21, MSYS 3.4.9 и PowerShell 7.7.1 | `echo $BASH_VERSION`; `$PSVersionTable.PSVersion`; `pwsh -v` |
+| Кодовые страницы | PowerShell агента: `chcp` 866, `[Console]::OutputEncoding` 65001; cmd, вызванный из Git Bash, — 866 (его вывод в Git Bash — кракозябры, читать через `\| iconv -f CP866 -t UTF-8`); система: ACP 1251, OEMCP 866 | PowerShell: `chcp`, `[Console]::OutputEncoding.CodePage`, `Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage'`; Git Bash: `cmd //c chcp` |
+| Кодировка .NET по умолчанию | PowerShell 7.7.1 использует UTF-8 по умолчанию | PowerShell: `[System.Text.Encoding]::Default.WebName` |
+| Локаль — Git Bash | `LC_CTYPE=C.UTF-8`, `LANG=C.UTF-8` | `locale`; `echo $LANG` |
+| Локаль — PowerShell 7.7.1 | `Get-Culture` ru-RU (дробь через запятую: `31,9`), `Get-UICulture` ru-RU, `Get-WinSystemLocale` ru-RU | `Get-Culture`, `Get-UICulture`, `Get-WinSystemLocale` |
 | Node.js | v24.15.0, `C:\Program Files\nodejs\node.exe` в обеих оболочках | `node -v`; Git Bash: `type -a node`; PowerShell: `Get-Command node -All` |
-| Java в PATH | первым в обеих оболочках — Microsoft JDK 21.0.11 (`C:\Program Files\Microsoft\jdk-21.0.11.10-hotspot\bin\java.exe`) | `type -a java`; `Get-Command java -All`; `java -version` |
+| Java в PATH | первым в обеих оболочках — Microsoft JDK 25.0.5.1 (`C:\Program Files\Microsoft\jdk-25.0.5.102-hotspot\bin\java.exe`) | `type -a java`; `Get-Command java -All`; `java -version` |
 | JDK 17 для сборки | Temurin 17.0.20.1 в `C:\Android\jdk-17` — его выбирает `tools/env.mjs` (проект: `jvmToolchain(17)`) | `/c/Android/jdk-17/bin/java -version`; `node tools/env.mjs` |
-| `JAVA_HOME` | User: `C:\Users\krinik\.bubblewrap\jdk\jdk-17.0.11+9` — каталога НЕТ, и он перекрывает Machine (`C:\Program Files\Microsoft\jdk-21.0.11.10-hotspot\`); голый `gradlew.bat` с ним падает «JAVA_HOME is set to an invalid directory» | PowerShell: `[Environment]::GetEnvironmentVariable('JAVA_HOME','User')` и `'Machine'`, `Test-Path $env:JAVA_HOME` → False; Git Bash: `echo $JAVA_HOME` |
+| `JAVA_HOME` | User не задан, Machine указывает на Microsoft JDK 25. Для проекта tools/env.mjs выбирает JDK 17 | PowerShell: `[Environment]::GetEnvironmentVariable('JAVA_HOME','User')` и `'Machine'`, `Test-Path $env:JAVA_HOME` → True; Git Bash: `echo $JAVA_HOME` |
 | Android SDK | `C:\Android\Sdk` (`ANDROID_HOME` / `ANDROID_SDK_ROOT` не заданы ни в User, ни в Machine): platforms `android-35`, `android-36`, `android-37.0`; build-tools `34.0.0`, `35.0.0`, `36.0.0`; NDK `27.0.12077973`, `29.0.14206865`; CMake `3.31.6`; `cmdline-tools`, `platform-tools`; **нет `emulator` и `system-images`** | Git Bash: `ls /c/Android/Sdk`, `ls /c/Android/Sdk/{platforms,build-tools,ndk,cmake}`; PowerShell: `[Environment]::GetEnvironmentVariable('ANDROID_HOME','User')` |
 | Gradle и SDK проекта | обёртка Gradle 8.10 (`gradle` в PATH нет); `compileSdk`/`targetSdk` 35, `minSdk` 33, `jvmToolchain(17)` | `gradle/wrapper/gradle-wrapper.properties` → `distributionUrl`; `app/build.gradle.kts`; `type -a gradle` |
 | `adb` в PATH | первым в обеих оболочках — `C:\adb\adb.exe` **1.0.32**; дальше `adb` из scrcpy 3.3.4 (winget) и `C:\Program Files\adb\adb.exe` 1.0.41; рабочий — `C:\Android\Sdk\platform-tools\adb.exe` 1.0.41 (`tools/env.mjs` ставит его первым) | Git Bash: `type -a adb`, `<путь>/adb version`; PowerShell: `Get-Command adb -All` |
@@ -173,13 +173,30 @@ node tools/build.mjs --no-ui && node tools/adb.mjs install && node tools/adb.mjs
 | MSYS: пути в аргументах | Git Bash переписывает `/sdcard/Android/data` в `C:/Program Files/Git/sdcard/Android/data`; `MSYS_NO_PATHCONV=1` отключает переписывание (тогда и локальный `/tmp/x` уходит как `D:\tmp\x`) | Git Bash: `node -e "console.log(process.argv[1])" /sdcard/Android/data` — с `MSYS_NO_PATHCONV=1` и без |
 | Git | 2.43.0.windows.1; `core.autocrlf=true` (системный gitconfig) — рабочее дерево в CRLF; `core.ignorecase=true` (`.git/config`); `core.longpaths` не задан | `git --version`; `git config --show-origin --get core.autocrlf` (и `core.ignorecase`, `core.longpaths`) |
 | Учётные данные Git | системный `credential.helper=manager`; для `https://github.com` и `gist.github.com` — `gh auth git-credential` (`~/.gitconfig`, после `gh auth setup-git`) | `git config --show-origin --get-regexp '^credential'` |
-| GitHub CLI | `gh` 2.95.0; вошёл как `MikalaiKryvusha` (keyring), протокол https, scopes `gist`, `read:org`, `repo`, `workflow` | `gh --version`; `gh auth status` |
-| Python | первым — 3.14.4 (`C:\Python314\python`), дальше 3.10 (`…\AppData\Local\Programs\Python\Python310`) и заглушка WindowsApps; `python3` — только заглушка WindowsApps | Git Bash: `type -a python python3`; PowerShell: `Get-Command python -All`; `python --version` |
+| GitHub CLI | `gh` 2.95.0; вошёл как `MikalaiKryvusha` (keyring), протокол https, scopes `gist`, `read:org`, `repo`, `user`, `workflow` | `gh --version`; `gh auth status` |
+| Python | первым — 3.14.4 (`C:\Python314\python`), дальше заглушка WindowsApps; `python3` — только заглушка WindowsApps | Git Bash: `type -a python python3`; PowerShell: `Get-Command python -All`; `python --version` |
 | `tar` / `curl` / `find` — Git Bash | `/usr/bin/tar` — GNU tar 1.35 · `/mingw64/bin/curl` — curl 8.4.0 · `/usr/bin/find` — GNU findutils 4.9.0 (программы `C:\Windows\system32` стоят в PATH дальше) | `type -a tar curl find`; `tar --version`, `curl --version`, `find --version` |
-| `tar` / `curl` / `find` — PowerShell 5.1 | `tar` → `C:\Windows\system32\tar.exe` (bsdtar 3.8.8) · `curl` → ПСЕВДОНИМ `Invoke-WebRequest`, программа curl 8.21.0 — только как `curl.exe` · `find` → `C:\Windows\system32\find.exe` (поиск строки в файле, НЕ GNU find) | `Get-Command tar,curl,find -All`; `tar --version`; `curl.exe --version` |
-| Медиа-инструменты | `ffprobe`/`ffmpeg` в PATH (пакет winget `yt-dlp.FFmpeg`, сборка N-124279); `scrcpy` 3.3.4 (winget); ImageMagick `magick` 7.1.2; `mediamtx` в PATH нет | Git Bash: `type -a ffprobe ffmpeg scrcpy magick mediamtx` |
-| Пакетные менеджеры | winget v1.29.380; Chocolatey 1.3.0; scoop нет; npm — вместе с Node | `winget --version`; `choco -v`; `scoop --version` → нет команды |
+| `tar` / `curl` / `find` — PowerShell 7.7.1 | `tar` → `C:\Windows\system32\tar.exe` (bsdtar 3.8.9) · `curl` → `curl.exe` 8.21.0 · `find` → `C:\Windows\system32\find.exe` (поиск строки в файле, НЕ GNU find) | `Get-Command tar,curl,find -All`; `tar --version`; `curl.exe --version` |
+| Медиа-инструменты | `ffprobe`/`ffmpeg` в PATH (пакет winget `yt-dlp.FFmpeg`, ffmpeg 8.1.1); `scrcpy` 3.3.4 (winget); ImageMagick `magick` 7.1.2; `mediamtx` в PATH нет | Git Bash: `type -a ffprobe ffmpeg scrcpy magick mediamtx` |
+| Пакетные менеджеры | winget v1.30.320; Chocolatey 1.3.0; scoop нет; npm — вместе с Node | `winget --version`; `choco -v`; `scoop --version` → нет команды |
 | Причуды, оплаченные уроками | два требования к Java (JVM запуска Gradle ≠ тулчейн 17) — EXP-0020; у агента нет чувства времени, время — пробой — EXP-0058; cwd персистит между вызовами Bash — EXP-0015 | `EXPERIENCE.md` (grep по номеру) |
+
+**Прежняя машина (macOS, до 2026-10-17)** — оставлено как история и на случай возврата:
+```bash
+# ВАЖНО: system java_home может вернуть Java 25 (Temurin) — она сломает сборку
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+node tools/build.mjs --no-ui        # headless (для скриптов)
+node tools/build.mjs                # с UI прогресс-баром в браузере
+export JAVA_HOME="..." && node tools/build.mjs --no-ui 2>&1 | grep "^e:"   # проверить только ошибки
+```
+
+> ⚠️ **ДВА требования к Java (EXP-0020, 2026-07-25):** `JAVA_HOME=JBR` задаёт JVM ЗАПУСКА Gradle, но
+> проект компилится ТУЛЧЕЙНОМ `jvmToolchain(17)` — нужен ОТДЕЛЬНЫЙ **JDK 17**. Android Studio обновил
+> встроенный JBR до 21 → если сборка падает `Cannot find a Java installation matching {languageVersion=17}`
+> / `No locally installed toolchains match`, значит JDK 17 нет. Поставить без sudo: скачать tar.gz с
+> Adoptium (`api.adoptium.net/v3/binary/latest/17/ga/mac/aarch64/jdk/hotspot/normal/eclipse`) и распаковать
+> в `~/Library/Java/JavaVirtualMachines/` (стандартное место автодетекта — и для CLI, и для VS Code Gradle).
+> Проверка: `/usr/libexec/java_home -V | grep 17`.
 
 ## 5. Маршруты, рецепты и соглашения — указатель своих работ (Routes, recipes and conventions)
 

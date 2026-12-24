@@ -20,8 +20,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -30,27 +31,25 @@ import javax.inject.Singleton
 class FileLogger @Inject constructor(
     private val context: Context,
 ) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val timeFormat = SimpleDateFormat("HH:mm:ss.SSS", Locale.US)
-    private val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    // One writer per singleton. File I/O stays off the caller's thread. [NOT-TESTED]
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1))
 
     private val logDir: File
         get() = File(context.getExternalFilesDir(null), "logs").also { it.mkdirs() }
 
-    private val currentLogFile: File
-        get() = File(logDir, "kcam_${dateFormat.format(Date())}.log")
+    private fun logFile(day: LocalDate) = File(logDir, "kcam_$day.log")
 
     init {
         pruneOldLogs()
     }
 
     fun log(level: LogLevel, tag: String, msg: String, t: Throwable? = null) {
+        val at = LocalDateTime.now()
         scope.launch {
             try {
-                val time = timeFormat.format(Date())
-                val line = "[$time] [${level.name.padEnd(5)}] [$tag] $msg\n"
-                currentLogFile.appendText(line)
-                t?.let { currentLogFile.appendText(it.stackTraceToString() + "\n") }
+                writeLogRecord(at, level, tag, msg, t) { day, text ->
+                    logFile(day).appendText(text)
+                }
             } catch (_: Exception) {
                 // Never crash the app due to logging failure
             }
@@ -59,7 +58,8 @@ class FileLogger @Inject constructor(
 
     /** Returns a content:// URI suitable for sharing via Intent.ACTION_SEND */
     fun shareIntent(): Intent {
-        val file = currentLogFile
+        val day = LocalDate.now()
+        val file = logFile(day)
         val uri: Uri = FileProvider.getUriForFile(
             context,
             "${context.packageName}.fileprovider",
@@ -68,7 +68,7 @@ class FileLogger @Inject constructor(
         return Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "KrinikCam log ${dateFormat.format(Date())}")
+            putExtra(Intent.EXTRA_SUBJECT, "KrinikCam log $day")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     }
@@ -82,4 +82,20 @@ class FileLogger @Inject constructor(
                 ?.forEach { it.delete() }
         }
     }
+}
+
+private val logTime = DateTimeFormatter.ofPattern("HH:mm:ss.SSS", Locale.US)
+
+/** Use the event time even if a queued write runs after midnight. See LogRecordTest. */
+internal fun writeLogRecord(
+    at: LocalDateTime,
+    level: LogLevel,
+    tag: String,
+    msg: String,
+    error: Throwable?,
+    append: (LocalDate, String) -> Unit,
+) {
+    val line = "[${at.format(logTime)}] [${level.name.padEnd(5)}] [$tag] $msg\n"
+    val record = if (error == null) line else line + error.stackTraceToString() + "\n"
+    append(at.toLocalDate(), record)
 }

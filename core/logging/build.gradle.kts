@@ -30,4 +30,5 @@ dependencies {
     ksp(libs.hilt.compiler)
     api(libs.timber)
     implementation(libs.coroutines.android)
+    testImplementation(libs.junit)
 }
